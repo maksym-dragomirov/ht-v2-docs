@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.*
+inputs/raw-private/
+*.log
+.DS_Store
