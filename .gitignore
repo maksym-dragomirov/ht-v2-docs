@@ -4,3 +4,5 @@ node_modules/
 inputs/raw-private/
 *.log
 .DS_Store
+inputs/raw/*
+!inputs/raw/README.md

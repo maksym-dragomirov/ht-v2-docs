@@ -57,8 +57,8 @@ flowchart TD
 | Path | Purpose |
 |---|---|
 | `AGENTS.md` | Canonical agent instructions: pipeline, evidence rules, skill index. `CLAUDE.md` is a one-line pointer to it. |
-| `inputs/raw/` | Drop customer material here. **Never edit originals** — they are the source of truth for every `S-###`. |
-| `inputs/raw-private/` | Git-ignored. Sensitive or unredacted material. |
+| `inputs/raw/` | Drop customer material here. **Git-ignored** (only its README is tracked), so originals stay local. **Never edit originals** — they are the source of truth for every `S-###`. |
+| `inputs/raw-private/` | Git-ignored. Sensitive or unredacted material; prefer agents work from redacted copies in `inputs/raw/`. |
 | `evidence/` | `evidence-register.md` (sources `S-###`, evidence `E-###`, distinct-customer counts) and `assumptions-register.md` (`A-###`). |
 | `discovery/` | Interview summaries, cross-interview synthesis, JTBD canvases, `ost.md`. |
 | `deliverables/` | The two gated deliverables, `adr/` (`NNNN-title.md`), `c4/` (Mermaid). |
@@ -68,7 +68,7 @@ flowchart TD
 | `.specify/` | Spec Kit config, templates, scripts, and `memory/constitution.md`. |
 | `SETUP_PROMPT.md` | The prompt that built this setup. Re-run with "follow SETUP_PROMPT.md". |
 
-> **Confidentiality:** treat customer data as confidential. Put anything unredacted in `inputs/raw-private/`. Anything in `inputs/raw/` is committed, so only place redacted or shareable material there if this repo is shared or public.
+> **Confidentiality:** treat customer data as confidential. Both `inputs/raw/` and `inputs/raw-private/` are git-ignored, so originals are never committed. Everything *derived* from them (`evidence/`, `discovery/`, `deliverables/`) **is** committed, so quotes and findings there must be redacted of PII (evidence rule 7). Because originals are local-only, back them up separately; `S-###` references point at files that will not exist on a fresh clone.
 
 ---
 
