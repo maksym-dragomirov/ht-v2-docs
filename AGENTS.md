@@ -16,6 +16,7 @@ Never skip a gate. At a gate, stop and ask a human to approve in writing (record
 7. Treat customer data as confidential: no external uploads, no secrets in commits/logs; redact PII in derived docs.
 
 ## Skills & which to use when
+- Business proposals for interactive prototypes: use `proposal-to-prototype` and follow [prototyping/AGENTS.md](prototyping/AGENTS.md), including Gates A and B.
 - Evidence extraction: `bmad-ingest`
 - Interviews: `summarize-interview` (per interview, JTBD), `discover-interview-synthesis` (cross-interview themes)
 - Prioritise problems/solutions: `opportunity-solution-tree`, `define-opportunity-tree`, `define-jtbd-canvas`

@@ -4,6 +4,8 @@ A repo template that takes **raw customer research → Business Statement → Te
 
 > **Placeholders to fill in once:** `<PROJECT NAME>` in `AGENTS.md` and `.specify/memory/constitution.md`.
 
+To turn a business proposal into an interactive prototype, start with [Proposal to prototype in Codex](#proposal-to-prototype-in-codex).
+
 ---
 
 ## 1. The big picture
@@ -65,6 +67,8 @@ flowchart TD
 | `specs/` | Spec Kit feature specs, plans and tasks. |
 | `docs/workflow.md` | Stage table, pod roles, reusable workflows. |
 | `.claude/skills/` | Installed skills (discovery, BMAD, Spec Kit). |
+| `.agents/skills/` | Codex skills for proposal discovery, visual design, implementation and QA. |
+| [`prototyping/`](prototyping/AGENTS.md) | Proposal inbox, reference library instructions, reusable templates and individual prototype projects. |
 | `.specify/` | Spec Kit config, templates, scripts, and `memory/constitution.md`. |
 | `SETUP_PROMPT.md` | The prompt that built this setup. Re-run with "follow SETUP_PROMPT.md". |
 
@@ -137,6 +141,42 @@ Then paste these prompts in order:
 7. **Review** — "Review with an independent reviewer context (bmad-code-review / pm-critic), then generate e2e tests."
 
 Re-run stages 1–3 whenever new raw material arrives. Re-approval is needed at a gate if its deliverable changes materially.
+
+### Proposal to prototype in Codex
+
+Open the repository root in Codex after the one-time BMAD setup above. Use Node.js 22.12+ with npm and a browser for QA. The [`proposal-to-prototype` skill](.agents/skills/proposal-to-prototype/SKILL.md) and its four supporting skills are included. On a fresh clone, [restore the local design library](prototyping/references/README.md) once. Impeccable downloads its verified engine on first use.
+
+**Start a proposal.** Save a redacted brief in the Git-ignored `prototyping/proposals/` folder. Replace the filename below with your own and send this prompt in Codex.
+
+```text
+$proposal-to-prototype Use prototyping/proposals/brief.md to create an interactive prototype.
+```
+
+You can also supply a non-confidential proposal directly in the prompt. Keep customer originals local. Project documents and code can be committed, so use redacted findings and synthetic data.
+
+**Follow the project.** Codex creates `prototyping/projects/<slug>/` and records progress in `prototype-brief.md`.
+
+| Phase | What to expect |
+|---|---|
+| Discovery | `product-design` helps map roles, journeys and requirements in `PRODUCT.md`. The Business Statement needs written Gate A approval. |
+| Visual direction | `anti-ui-slop` and Impeccable inform an original `DESIGN.md`. The Technical Solution Overview needs written Gate B approval. |
+| Implementation and QA | Codex builds the approved workflows with React, TypeScript, Vite, Tailwind CSS and shadcn/ui. It checks responsive layouts and interactions in a browser and records results and assumptions in the brief. |
+
+**Resume after approval.** Record the required approvers and date in the relevant [gate deliverable](#1-the-big-picture). Use the same project slug so Codex continues from the existing brief.
+
+```text
+$proposal-to-prototype Resume prototyping/projects/<slug>/ and check the recorded approvals.
+```
+
+**Run the prototype.** After implementation, replace `<slug>` with the project directory name and run these commands from the repository root. Open the local URL printed by Vite.
+
+```sh
+cd prototyping/projects/<slug>
+npm ci
+npm run dev
+```
+
+Run `npm run build` in the same folder to type-check and build. To check the toolchain before you have a proposal, use `prototyping/templates/starter` instead. It contains a single local-state check.
 
 ---
 

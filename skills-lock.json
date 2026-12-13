@@ -1,6 +1,13 @@
 {
   "version": 2,
   "skills": {
+    "anti-ui-slop": {
+      "source": "uizze/uizze",
+      "commit": "63e3b0903250dcbefbd13dbcd212afadafc52850",
+      "sourceType": "github",
+      "skillPath": "skills/anti-ui-slop/SKILL.md",
+      "computedHash": "c16a8b493925981a5390ef47a5509e577ae14b4cb99c2c38ffc8a3b198005574"
+    },
     "bmad": {
       "source": "bmad-code-org/BMAD-METHOD",
       "commit": "5b9138e610fb5f9d16e302b4be3f5f031f440864",
@@ -260,6 +267,13 @@
       "source": "phuryn/pm-skills",
       "sourceType": "github"
     },
+    "impeccable": {
+      "source": "pbakaus/impeccable",
+      "commit": "6a5c946804d4429fbc04662917b5f1d1cd276be9",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "computedHash": "0634d05b0db7b63057386f22005717c2a4757426b2e719817d6092c738cb6cd2"
+    },
     "measure-experiment-design": {
       "commit": "3c3f17a1ca290f05b6aca5c7be0012711756be14",
       "computedHash": "1ab29975f273a366e95fcf0a533c08ff9ec635f04a9d050df6dd4d0956251e10",
@@ -280,6 +294,20 @@
       "skillPath": "pm-product-discovery/skills/prioritize-assumptions/SKILL.md",
       "source": "phuryn/pm-skills",
       "sourceType": "github"
+    },
+    "product-design": {
+      "source": "mblode/agent-skills",
+      "commit": "33b3d82cc63d8dc0dfc6d8abab83d22551b6854a",
+      "sourceType": "github",
+      "skillPath": "skills/product-design/SKILL.md",
+      "computedHash": "1618cf0177745d8cf9777c42e45aa6beaf685ac75feb7053729923e586a806a6"
+    },
+    "shadcn": {
+      "source": "shadcn-ui/ui",
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "sourceType": "github",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed"
     },
     "summarize-interview": {
       "commit": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
