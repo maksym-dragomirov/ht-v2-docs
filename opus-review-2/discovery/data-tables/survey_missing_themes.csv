@@ -1,0 +1,11 @@
+miss_theme,n,pct,mean_prepared_score,top2_pct,n_first_season,n_returner
+Nothing / blank / non-informative,603.0,0.2412,3.660033167495854,0.6550580431177446,197.0,385.0
+"Station / machine-specific training (safety, setup, board revisions, FORGE)",429.0,0.1716,2.8624708624708624,0.20279720279720279,193.0,214.0
+"Hall-specific orientation (hall rules, map, where things are)",321.0,0.1284,2.9221183800623054,0.19626168224299065,93.0,206.0
+Veteran time / who to ask / feeling in the way,309.0,0.1236,3.5533980582524274,0.5663430420711975,114.0,183.0
+Returners repeat the same 3 days,232.0,0.0928,3.086206896551724,0.3146551724137931,39.0,181.0
+Placement: not back in known hall,211.0,0.0844,2.867298578199052,0.1895734597156398,34.0,171.0
+Look-up access & wiki currency (no screens; Hollow out of date),158.0,0.0632,2.848101265822785,0.20253164556962025,69.0,84.0
+Language,92.0,0.0368,2.641304347826087,0.21739130434782608,41.0,49.0
+Other (breaks),73.0,0.0292,2.7260273972602738,0.1780821917808219,34.0,38.0
+Late start / one-day course,72.0,0.0288,2.7916666666666665,0.16666666666666666,29.0,40.0

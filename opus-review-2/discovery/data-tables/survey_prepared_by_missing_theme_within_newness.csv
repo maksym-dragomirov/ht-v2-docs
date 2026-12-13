@@ -1,0 +1,21 @@
+grp,miss_theme,count,mean
+first-season,"Hall-specific orientation (hall rules, map, where things are)",93,2.76
+first-season,Language,41,2.41
+first-season,Late start / one-day course,29,2.41
+first-season,Look-up access & wiki currency (no screens; Hollow out of date),69,2.7
+first-season,Nothing / blank / non-informative,197,3.31
+first-season,Other (breaks),34,2.65
+first-season,Placement: not back in known hall,34,2.68
+first-season,Returners repeat the same 3 days,39,2.69
+first-season,"Station / machine-specific training (safety, setup, board revisions, FORGE)",193,2.64
+first-season,Veteran time / who to ask / feeling in the way,114,3.18
+returner,"Hall-specific orientation (hall rules, map, where things are)",206,3.0
+returner,Language,49,2.8
+returner,Late start / one-day course,40,3.02
+returner,Look-up access & wiki currency (no screens; Hollow out of date),84,2.95
+returner,Nothing / blank / non-informative,385,3.84
+returner,Other (breaks),38,2.84
+returner,Placement: not back in known hall,171,2.89
+returner,Returners repeat the same 3 days,181,3.16
+returner,"Station / machine-specific training (safety, setup, board revisions, FORGE)",214,3.02
+returner,Veteran time / who to ask / feeling in the way,183,3.8

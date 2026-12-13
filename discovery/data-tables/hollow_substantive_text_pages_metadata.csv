@@ -1,0 +1,30 @@
+page_id,title,space,created,last_edited,views,text
+HOL-04316,How to request the lathe guard,Family Relations,2023-10-07,2023-10-07,5.0,Guards were upgraded in 2020. Old instructions do not apply.
+HOL-07675,Process: board revisions,Quality,2017-10-03,2019-04-25,7.0,"Glowbot boards: rev C has a blue dot, rev D has two dots."
+HOL-02844,board revisions troubleshooting,Books & Games,2025-04-25,2025-06-17,0.0,Rev D boards are no longer used.
+HOL-02691,Copy of How to order the soldering station,Books & Games,2015-05-23,2019-06-29,0.0,Set the iron to 320C. Use the wet sponge.
+HOL-03545,FAQ - a safety incident,Letters Office,2013-01-10,2024-04-01,4.0,Report to the Safety Office in Building 2.
+HOL-08524,Season 2025 retrospective,Archive,2020-02-23,2023-04-08,1.0,Action: write down station setups before the veterans retire. Owner: TBD.
+HOL-02079,Copy of How to set up battery trays,Woodcraft,2017-11-25,2018-11-27,0.0,Battery trays moved to the stores cage in 2023.
+HOL-08377,Policy: a roster swap,Archive,2017-03-21,2022-02-15,0.0,Use the swap sheet on the hall noticeboard.
+HOL-00071,Season 2014 retrospective,Workshops,2021-04-21,2025-09-18,0.0,"Went well: the Night. Didn't go well: October onboarding, too many new elves at once."
+HOL-06577,Season 2024 retrospective,Elf People,2018-12-19,2022-10-20,0.0,Action: write down station setups before the veterans retire. Owner: TBD.
+HOL-06021,board revisions: user guide,IT,2024-06-01,2024-06-01,15.0,Rev D boards are no longer used.
+HOL-02823,board revisions: user guide,Books & Games,2022-11-26,2022-11-28,10.0,Rev D boards are no longer used.
+HOL-08043,the lathe guard v2,Finance,2013-12-20,2017-11-06,0.0,Guards were upgraded in 2020. Old instructions do not apply.
+HOL-01534,How to log a reject in FORGE,Electronics,2020-11-23,2021-12-21,22.0,Rejects are logged on the paper sheet at the end of the line. The hall clerk types them into FORGE on Fridays.
+HOL-02551,Policy: board revisions,Textiles,2020-02-26,2021-02-18,13.0,"Glowbot boards: rev C has a blue dot, rev D has two dots."
+HOL-00837,a roster swap troubleshooting,Workshops,2016-07-09,2022-03-28,0.0,Ask your hall lead. Swaps are entered in ElfHR.
+HOL-03212,Season 2023 retrospective,Assembly & Wrapping,2014-10-06,2015-06-16,1.0,Action: write down station setups before the veterans retire. Owner: TBD.
+HOL-05960,Policy: the lathe guard,IT,2017-02-15,2019-01-29,6.0,Guards were upgraded in 2020. Old instructions do not apply.
+HOL-06562,Season 2025 retrospective,Elf People,2014-11-04,2019-01-23,3.0,"Went well: the Night. Didn't go well: October onboarding, too many new elves at once."
+HOL-02883,Process: board revisions,Books & Games,2022-09-07,2022-10-12,0.0,Rev D boards are no longer used.
+HOL-08679,a roster swap v2,Archive,2016-10-14,2019-05-11,24.0,Use the swap sheet on the hall noticeboard.
+HOL-05569,Onboarding: battery trays,IT,2017-06-04,2018-06-29,0.0,Spare battery trays are in cupboard E-14.
+HOL-01973,a roster swap checklist,Woodcraft,2018-07-05,2022-04-17,6.0,Use the swap sheet on the hall noticeboard.
+HOL-00239,board revisions checklist,Workshops,2013-06-13,2018-11-28,0.0,"Glowbot boards: rev C has a blue dot, rev D has two dots."
+HOL-06518,Season 2020 retrospective,Elf People,2021-12-14,2023-11-01,2.0,Action: write down station setups before the veterans retire. Owner: TBD.
+HOL-04829,How to check a safety incident,Family Relations,2016-07-19,2018-10-28,2.0,Report to the Safety Office in Building 2.
+HOL-90000,How to log a reject in FORGE,,,,,"Open FORGE, go to Orders > Rejects, choose the reason code and press F9."
+HOL-90001,How to log a reject in FORGE (old),,,,,Rejects are logged on the paper sheet at the end of the line. The hall clerk types them into FORGE on Fridays.
+HOL-90002,How to log a reject in FORGE v2,,,,,"Since 2021 rejects are logged in the hall spreadsheet, not FORGE."

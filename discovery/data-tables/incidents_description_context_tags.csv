@@ -1,0 +1,8 @@
+Unnamed: 0,incidents,pct_of_190,seasons_median,lost_time_or_serious
+"New elf, shadowing",21.0,0.11052631578947368,1.0,<5
+Veteran was with another new elf,12.0,0.06315789473684211,1.0,<5
+First week on the station,13.0,0.06842105263157895,1.0,<5
+"Experienced elf, new to this hall",11.0,0.05789473684210526,6.0,<5
+Normally works in <other hall>,9.0,0.04736842105263158,4.0,<5
+"Returning elf, first season in <hall> (usually <other>)",9.0,0.04736842105263158,3.0,<5
+no context tag in description,115.0,0.6052631578947368,1.0,26.0

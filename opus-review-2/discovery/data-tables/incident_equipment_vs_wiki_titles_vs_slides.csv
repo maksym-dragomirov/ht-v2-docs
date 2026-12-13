@@ -1,0 +1,22 @@
+equipment,incidents,wiki_pages_with_equipment_in_title,slides_mentioning,wiki_title_match
+lathe,32,310,0,yes
+soldering station,31,360,0,yes
+tape gun,13,0,0,no
+sewing machine,11,240,0,yes
+sander,11,0,0,no
+band saw,10,0,0,no
+pallet jack,9,0,0,no
+shrink wrapper,9,0,0,no
+conveyor,8,293,0,yes
+guillotine,8,0,0,no
+cutting table,7,0,0,no
+grinder,6,0,0,no
+hot air rework,6,0,0,no
+steam press,6,0,0,no
+printing press,5,0,0,no
+battery tester,5,0,0,no
+battery charger,4,0,0,no
+workbench,4,0,0,no
+test bench,3,0,0,no
+chisel bench,1,0,0,no
+binding machine,1,0,0,no
