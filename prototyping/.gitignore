@@ -1,0 +1,6 @@
+/references/awesome-design-md/
+/proposals/*
+!/proposals/.gitkeep
+**/dist/
+**/.impeccable/
+**/qa/captures/
