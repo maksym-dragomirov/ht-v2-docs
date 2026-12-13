@@ -1,0 +1,6 @@
+# Preserve upstream checksums and the Unix launcher's shebang on Windows.
+.agents/skills/anti-ui-slop/** text eol=lf linguist-vendored
+.agents/skills/impeccable/** linguist-vendored
+.agents/skills/impeccable/scripts/impeccable text eol=lf
+.agents/skills/product-design/** linguist-vendored
+.agents/skills/shadcn/** linguist-vendored
