@@ -1,0 +1,8 @@
+# Independent QA and security
+
+Use a fresh reviewer session when authorized. Give it the approved spec, run instructions, diff and outcome contract. Ask it to derive one new boundary or failure scenario independently before seeing the builder's verdict. If independent review is unavailable, flag it as pending. Do not claim independence for self-review.
+
+- Diff the approved cases against the story and generated matrix. Inspect assertions for observable business outcomes, tag accuracy, mocked-away paths, changed gates, ignored tests and false positives. A green matrix proves execution of tagged tests only.
+- Exercise one failure and recovery live. Check isolation, accessibility, input validation, authentication, role boundaries, safe error responses, logs, dependency changes and secret handling against the actual threat model. Add regression tests for material findings. Use authorized local fixtures only. Scope checks using [OWASP ASVS](https://asvs.owasp.org/).
+- Run `python <skill>/run.py verify <story.json> <checks.json>` from the application root after reviewing the commands as code. Follow [the adapter contract](contract.md). Use a clean checkout in CI. Fail closed on missing tools, findings above policy, missing evidence, failures, retries or changed requirements. Never substitute demo checks for real scanners.
+- Review test artifacts for private data, paths, storage state, cookies, headers and identifiers before sharing. Keep raw logs private. Re-run after changes, including to tests. Record reviewer, exact revision, environment, commands, new scenario, result and unresolved risks. Request human QA sign-off before release.

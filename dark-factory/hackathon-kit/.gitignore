@@ -1,0 +1,7 @@
+node_modules/
+.delivery/
+__pycache__/
+.env*
+playwright-report/
+test-results/
+.venv/

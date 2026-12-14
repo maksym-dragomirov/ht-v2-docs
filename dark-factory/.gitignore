@@ -1,0 +1,6 @@
+/proof/
+.env
+.env.*
+__pycache__/
+.delivery/
+node_modules/
