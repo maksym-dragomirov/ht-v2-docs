@@ -1,0 +1,7 @@
+daymark/
+blind/stories/*/business.md
+blind/stories/*/technical.md
+.delivery/
+__pycache__/
+**/test-results/
+**/playwright-report/

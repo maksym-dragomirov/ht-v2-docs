@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testcase name="[AC-01] trims padded titles and accepts each allowed area" time="0.001614" classname="test" />
+  <testcase name="[AC-02] rejects blank and whitespace-only titles" time="0.000205" classname="test" />
+  <testcase name="[AC-02] applies the 80-unit limit after trimming" time="0.000141" classname="test" />
+  <testcase name="[AC-02] counts UTF-16 code units, not code points" time="0.000949" classname="test" />
+  <testcase name="[AC-02] rejects unknown or near-miss areas" time="0.000234" classname="test" />
+  <testcase name="[AC-02] rejects extra, missing, inherited or non-object input" time="0.000301" classname="test" />
+  <testcase name="[AC-21] starring keeps completed state" time="0.001967" classname="test" />
+  <testcase name="[AC-22] focus keeps only starred rows in order" time="0.000285" classname="test" />
+  <testcase name="[AC-23] rejects invalid flags without changing input" time="0.000290" classname="test" />
+  <testcase name="[AC-11] done true completes a copy" time="0.001827" classname="test" />
+  <testcase name="[AC-11] repeated done true stays complete" time="0.000222" classname="test" />
+  <testcase name="[AC-12] done false reopens a finished task" time="0.000176" classname="test" />
+  <testcase name="[AC-13] rejects string flag without mutation" time="0.000207" classname="test" />
+  <testcase name="[AC-13] rejects numeric flag without mutation" time="0.000160" classname="test" />
+  <testcase name="[AC-13] rejects undefined flag without mutation" time="0.000117" classname="test" />
+  <testcase name="[AC-13] rejects missing flag without mutation" time="0.000125" classname="test" />
+  <testcase name="[AC-13] rejects extra key without mutation" time="0.000131" classname="test" />
+  <testcase name="[AC-13] rejects array without mutation" time="0.000167" classname="test" />
+  <testcase name="[AC-13] rejects null without mutation" time="0.000265" classname="test" />
+  <testcase name="[AC-13] rejects inherited flag without mutation" time="0.000176" classname="test" />
+</testsuites>

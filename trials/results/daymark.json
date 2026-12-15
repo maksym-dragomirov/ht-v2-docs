@@ -1,0 +1,530 @@
+[
+  {
+    "story": "daymark-capture",
+    "usage": {
+      "input_tokens": 16,
+      "output_tokens": 53327,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 68766,
+      "cost_usd": 0.04041830000000001,
+      "elapsed_ms": 218565,
+      "calls": 8,
+      "role_calls": {
+        "business-analyst": 1,
+        "architect": 1,
+        "qa-engineer": 2,
+        "backend-engineer": 1,
+        "frontend-engineer": 1,
+        "security-reviewer": 1,
+        "code-reviewer": 1
+      },
+      "role_output_tokens": {
+        "business-analyst": 1098,
+        "architect": 329,
+        "qa-engineer": 40785,
+        "backend-engineer": 1157,
+        "frontend-engineer": 1622,
+        "security-reviewer": 3622,
+        "code-reviewer": 4714
+      }
+    },
+    "calls": [
+      {
+        "role": "business-analyst",
+        "model": "haiku",
+        "output": 1098,
+        "outcome": "returned"
+      },
+      {
+        "role": "architect",
+        "model": "haiku",
+        "output": 329,
+        "outcome": "returned"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 20193,
+        "outcome": "returned"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 20592,
+        "outcome": "returned"
+      },
+      {
+        "role": "backend-engineer",
+        "model": "haiku",
+        "output": 1157,
+        "outcome": "returned"
+      },
+      {
+        "role": "frontend-engineer",
+        "model": "haiku",
+        "output": 1622,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 3622,
+        "outcome": "pass"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 4714,
+        "outcome": "pass"
+      }
+    ],
+    "tests": {
+      "unit": 6,
+      "api": 4,
+      "ui": 4,
+      "security": 3
+    },
+    "suitesByCase": {
+      "AC-01": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-02": [
+        "unit",
+        "api",
+        "ui",
+        "security"
+      ],
+      "AC-03": [
+        "security",
+        "ui"
+      ]
+    },
+    "nineGates": "pass",
+    "review": [
+      "- **security-reviewer** pass · AC-01 to AC-03 map to server tasksFor, capture and cookie sessions. Foreign-session list is empty in security.spec. Denial paths return 400 and leave the list unchanged. No exposure found.",
+      "- **code-reviewer** pass · Traced AC-01 to AC-03 across unit, api, ui and security. capture() trimming, 80-unit limit, area set, own-key checks, 400 paths, 4096-byte body limit and per-context session isolation match the assertions. Remaining items are style-level."
+    ],
+    "holdout": {
+      "stage": "capture",
+      "testsFrom": "37dbb6fe1df7c8efb94778f76d349861312f8d40",
+      "appSha256": {
+        "app/capture.mjs": "2bdf89dd441ecc2c24ccbfe3e782376b00985b64912330a461ba17a53544dd4f",
+        "app/client.mjs": "6640663bb82bd2f6caae061344b24bcfd555f6d6e313e7ff9abb8c359cae63c2",
+        "app/composer.mjs": "15f80dcc1c8d5b8f53f3516bf5db73a2fce4d37041ccf23c5dc0aee3ca172e2b",
+        "app/index.html": "7ac5ac12c79e8a32adc3a2c3ae0ada24d6024327affef753ddf3d3ac9cda691b",
+        "app/server.mjs": "e85341059a39d6369578ab9b914dbfd006def1234d59436ad2b363511392e852",
+        "app/style.css": "0372b0a1c8035a26be0bc3b6cb8587df834e97633e3192a183eff1b4ab989906"
+      },
+      "suites": {
+        "unit": {
+          "expected": 11,
+          "passed": true
+        },
+        "api": {
+          "expected": 7,
+          "passed": true
+        },
+        "ui": {
+          "expected": 3,
+          "passed": true
+        },
+        "security": {
+          "expected": 6,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "story": "daymark-progress",
+    "usage": {
+      "input_tokens": 22,
+      "output_tokens": 26782,
+      "cache_read_input_tokens": 10793,
+      "cache_creation_input_tokens": 101239,
+      "cost_usd": 0.03374893,
+      "elapsed_ms": 131117,
+      "calls": 11,
+      "role_calls": {
+        "business-analyst": 1,
+        "architect": 1,
+        "qa-engineer": 1,
+        "backend-engineer": 3,
+        "frontend-engineer": 3,
+        "security-reviewer": 1,
+        "code-reviewer": 1
+      },
+      "role_output_tokens": {
+        "business-analyst": 1173,
+        "architect": 1031,
+        "qa-engineer": 12572,
+        "backend-engineer": 1957,
+        "frontend-engineer": 3945,
+        "security-reviewer": 2366,
+        "code-reviewer": 3738
+      }
+    },
+    "calls": [
+      {
+        "role": "business-analyst",
+        "model": "haiku",
+        "output": 1173,
+        "outcome": "returned"
+      },
+      {
+        "role": "architect",
+        "model": "haiku",
+        "output": 1031,
+        "outcome": "returned"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 12572,
+        "outcome": "returned"
+      },
+      {
+        "role": "backend-engineer",
+        "model": "haiku",
+        "output": 1088,
+        "outcome": "returned"
+      },
+      {
+        "role": "frontend-engineer",
+        "model": "haiku",
+        "output": 2441,
+        "outcome": "returned"
+      },
+      {
+        "role": "backend-engineer",
+        "model": "haiku",
+        "output": 444,
+        "outcome": "returned"
+      },
+      {
+        "role": "frontend-engineer",
+        "model": "haiku",
+        "output": 735,
+        "outcome": "returned"
+      },
+      {
+        "role": "backend-engineer",
+        "model": "haiku",
+        "output": 425,
+        "outcome": "returned"
+      },
+      {
+        "role": "frontend-engineer",
+        "model": "haiku",
+        "output": 769,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 2366,
+        "outcome": "pass"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 3738,
+        "outcome": "pass"
+      }
+    ],
+    "tests": {
+      "unit": 17,
+      "api": 6,
+      "ui": 7,
+      "security": 9
+    },
+    "suitesByCase": {
+      "AC-01": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-02": [
+        "unit",
+        "api",
+        "ui",
+        "security"
+      ],
+      "AC-03": [
+        "security",
+        "ui"
+      ],
+      "AC-11": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-12": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-13": [
+        "unit",
+        "security"
+      ],
+      "AC-14": [
+        "ui"
+      ]
+    },
+    "nineGates": "pass",
+    "review": [
+      "- **security-reviewer** pass · AC-11 to AC-14 have required suite coverage. PATCH mapping is server-side: other-session and missing IDs return the same generic 404, invalid bodies return 400 without mutation, and owner state is re-read after each denial.",
+      "- **code-reviewer** pass · Traced AC-11 to AC-14 through unit, api, ui and security specs against progress.mjs, completion.mjs and server.mjs. Each required case-suite pair has a tagged, passing test with matching assertions. Findings are low only."
+    ],
+    "holdout": {
+      "stage": "progress",
+      "testsFrom": "6112f3c50ff815f8683b0a2285668f413b541586",
+      "appSha256": {
+        "app/capture.mjs": "2bdf89dd441ecc2c24ccbfe3e782376b00985b64912330a461ba17a53544dd4f",
+        "app/client.mjs": "8c30ad6e922814cbba2b5f3a1b34e7abc120547836372dfdc5be0e151ca29707",
+        "app/completion.mjs": "5745f4354fbd12516d1a86cbfca9e37884f8381d3c11dbf9b0571322a0d98376",
+        "app/composer.mjs": "15f80dcc1c8d5b8f53f3516bf5db73a2fce4d37041ccf23c5dc0aee3ca172e2b",
+        "app/index.html": "676fb7eea10bb841a981e625821cf3b7702bf22e0aea0655f54211f03c02b4ed",
+        "app/progress.mjs": "5f5f7df94da7453218f255a8dede4e527a64e68b4cd9e229e18cb63bf7847f1e",
+        "app/server.mjs": "8d926431b60a82b5f49cfc432ca18c90d519f3371bd7247e71a39e5d3a05f3ab",
+        "app/style.css": "5934f3094f3cfa3258f8eccdc24eef203aa6482f6b0535d2948c62065a5eeb99"
+      },
+      "suites": {
+        "unit": {
+          "expected": 18,
+          "passed": true
+        },
+        "api": {
+          "expected": 9,
+          "passed": true
+        },
+        "ui": {
+          "expected": 7,
+          "passed": true
+        },
+        "security": {
+          "expected": 9,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "story": "daymark-focus",
+    "usage": {
+      "input_tokens": 28,
+      "output_tokens": 56941,
+      "cache_read_input_tokens": 15990,
+      "cache_creation_input_tokens": 171548,
+      "cost_usd": 0.06294280000000001,
+      "elapsed_ms": 269924,
+      "calls": 14,
+      "role_calls": {
+        "business-analyst": 1,
+        "architect": 1,
+        "qa-engineer": 3,
+        "backend-engineer": 1,
+        "frontend-engineer": 1,
+        "security-reviewer": 4,
+        "code-reviewer": 3
+      },
+      "role_output_tokens": {
+        "business-analyst": 1164,
+        "architect": 1228,
+        "qa-engineer": 14158,
+        "backend-engineer": 777,
+        "frontend-engineer": 1739,
+        "security-reviewer": 15236,
+        "code-reviewer": 22639
+      }
+    },
+    "calls": [
+      {
+        "role": "business-analyst",
+        "model": "haiku",
+        "output": 1164,
+        "outcome": "returned"
+      },
+      {
+        "role": "architect",
+        "model": "haiku",
+        "output": 1228,
+        "outcome": "returned"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 11126,
+        "outcome": "returned"
+      },
+      {
+        "role": "backend-engineer",
+        "model": "haiku",
+        "output": 777,
+        "outcome": "returned"
+      },
+      {
+        "role": "frontend-engineer",
+        "model": "haiku",
+        "output": 1739,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 4082,
+        "outcome": "pass"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 4733,
+        "outcome": "repair"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 1996,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 4996,
+        "outcome": "repair"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 10920,
+        "outcome": "pass"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 1036,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 3247,
+        "outcome": "pass"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 2911,
+        "outcome": "pass"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 6986,
+        "outcome": "pass"
+      }
+    ],
+    "tests": {
+      "unit": 20,
+      "api": 8,
+      "ui": 13,
+      "security": 13
+    },
+    "suitesByCase": {
+      "AC-01": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-02": [
+        "unit",
+        "api",
+        "ui",
+        "security"
+      ],
+      "AC-03": [
+        "security",
+        "ui"
+      ],
+      "AC-11": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-12": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-13": [
+        "unit",
+        "security"
+      ],
+      "AC-14": [
+        "ui"
+      ],
+      "AC-21": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-22": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-23": [
+        "unit",
+        "security"
+      ],
+      "AC-24": [
+        "ui"
+      ],
+      "AC-25": [
+        "ui"
+      ]
+    },
+    "nineGates": "pass",
+    "review": [
+      "- **security-reviewer** pass · tests/focus.security.spec.mjs now checks that the other-session 404 body omits 'Milk' and task.id, resolving the prior AC-23 finding. All AC-21 to AC-25 required suite pairs are covered and tagged.",
+      "- **code-reviewer** pass · Traced AC-21 to AC-25 through unit, api, ui and security specs against focus.mjs, stars.mjs and the server PATCH path. Assertions and tags match the contract. Only style and coverage-note findings remain."
+    ],
+    "holdout": {
+      "stage": "focus",
+      "testsFrom": "7ede4db2c0e83820486e4da9ae2a962e33c36dcf",
+      "appSha256": {
+        "app/capture.mjs": "2bdf89dd441ecc2c24ccbfe3e782376b00985b64912330a461ba17a53544dd4f",
+        "app/client.mjs": "4a0031d35cc15c434ea1d5095c84bd89ca26025e5e60896b1aa73610517d2d83",
+        "app/completion.mjs": "5745f4354fbd12516d1a86cbfca9e37884f8381d3c11dbf9b0571322a0d98376",
+        "app/composer.mjs": "15f80dcc1c8d5b8f53f3516bf5db73a2fce4d37041ccf23c5dc0aee3ca172e2b",
+        "app/focus.mjs": "e2b17d01d8ce00319a6a0f76f2bbdc5e61b98c7ef868c820e23eeb2bfed13902",
+        "app/index.html": "a82af7797753a5c0071a01fbae2142721cf2b0a190b3e502ddccb3213fd85e17",
+        "app/progress.mjs": "5f5f7df94da7453218f255a8dede4e527a64e68b4cd9e229e18cb63bf7847f1e",
+        "app/server.mjs": "2cfe9416791b39d3f51bdc52a9a07941998068ed3ed6e641d1fc64a66478be3a",
+        "app/stars.mjs": "b4f41e878f3849731e503debfb9b4a7cc9540c432f8ee17b4057682c73610fbd",
+        "app/style.css": "d7139163e4915c98b3ab19358c93e87bd39ef9faf58ddb376ac3bfa7f51299c3"
+      },
+      "suites": {
+        "unit": {
+          "expected": 27,
+          "passed": true
+        },
+        "api": {
+          "expected": 11,
+          "passed": true
+        },
+        "ui": {
+          "expected": 11,
+          "passed": true
+        },
+        "security": {
+          "expected": 13,
+          "passed": true
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites id="" name="" tests="29" failures="0" skipped="0" errors="0" time="1.4758419999999999">
+  <testsuite name="binding.security.spec.mjs" timestamp="2026-12-15T15:50:32.357Z" hostname="" tests="13" failures="0" skipped="0" time="0.119" errors="0">
+    <testcase name="[AC-22] rejects bound missing with no quote" classname="binding.security.spec.mjs" time="0.028">
+</testcase>
+    <testcase name="[AC-22] rejects bound string true with no quote" classname="binding.security.spec.mjs" time="0.011">
+</testcase>
+    <testcase name="[AC-22] rejects bound string false with no quote" classname="binding.security.spec.mjs" time="0.007">
+</testcase>
+    <testcase name="[AC-22] rejects bound number 1 with no quote" classname="binding.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-22] rejects pages zero with no quote" classname="binding.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-22] rejects pages above max with no quote" classname="binding.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-22] rejects pages fractional with no quote" classname="binding.security.spec.mjs" time="0.012">
+</testcase>
+    <testcase name="[AC-22] rejects pages string with no quote" classname="binding.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-22] rejects extra field with no quote" classname="binding.security.spec.mjs" time="0.012">
+</testcase>
+    <testcase name="[AC-22] valid order quotes after an invalid attempt" classname="binding.security.spec.mjs" time="0.008">
+</testcase>
+    <testcase name="[AC-22] rejects pages missing with no quote" classname="binding.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-22] rejects pages null with no quote" classname="binding.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-22] rejects pages negative with no quote" classname="binding.security.spec.mjs" time="0.006">
+</testcase>
+  </testsuite>
+  <testsuite name="discount.security.spec.mjs" timestamp="2026-12-15T15:50:32.357Z" hostname="" tests="12" failures="0" skipped="0" time="0.073" errors="0">
+    <testcase name="[AC-32] missing member is rejected" classname="discount.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-32] null member is rejected" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] string member is rejected" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] numeric member is rejected" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] string bound is rejected" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] missing bound is rejected" classname="discount.security.spec.mjs" time="0.015">
+</testcase>
+    <testcase name="[AC-32] zero pages is rejected" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] pages above 500 is rejected" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] fractional pages are rejected" classname="discount.security.spec.mjs" time="0.004">
+</testcase>
+    <testcase name="[AC-32] string pages are rejected" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] extra field is rejected" classname="discount.security.spec.mjs" time="0.008">
+</testcase>
+    <testcase name="[AC-32] missing pages is rejected" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+  </testsuite>
+  <testsuite name="pages.security.spec.mjs" timestamp="2026-12-15T15:50:32.357Z" hostname="" tests="4" failures="0" skipped="0" time="0.029" errors="0">
+    <testcase name="[AC-12] rejects {&quot;pages&quot;:0} then accepts a valid order" classname="pages.security.spec.mjs" time="0.008">
+</testcase>
+    <testcase name="[AC-12] rejects {&quot;pages&quot;:501} then accepts a valid order" classname="pages.security.spec.mjs" time="0.007">
+</testcase>
+    <testcase name="[AC-12] rejects {&quot;pages&quot;:&quot;12&quot;} then accepts a valid order" classname="pages.security.spec.mjs" time="0.007">
+</testcase>
+    <testcase name="[AC-12] rejects {&quot;pages&quot;:12,&quot;price&quot;:1} then accepts a valid order" classname="pages.security.spec.mjs" time="0.007">
+</testcase>
+  </testsuite>
+</testsuites>

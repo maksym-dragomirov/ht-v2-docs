@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testcase name="[AC-21] prices 1 pages with bound=false at 10 cents" time="0.001328" classname="test" />
+  <testcase name="[AC-21] prices 1 pages with bound=true at 210 cents" time="0.001115" classname="test" />
+  <testcase name="[AC-21] prices 12 pages with bound=false at 120 cents" time="0.000142" classname="test" />
+  <testcase name="[AC-21] prices 12 pages with bound=true at 320 cents" time="0.000201" classname="test" />
+  <testcase name="[AC-21] prices 500 pages with bound=false at 5000 cents" time="0.000165" classname="test" />
+  <testcase name="[AC-21] prices 500 pages with bound=true at 5200 cents" time="0.000124" classname="test" />
+  <testcase name="[AC-21] returns null just outside the page bounds" time="0.000189" classname="test" />
+  <testcase name="[AC-21] leaves the order object unchanged" time="0.001033" classname="test" />
+  <testcase name="[AC-31] member at 1000 cents with binding gets 100 off" time="0.001724" classname="test" />
+  <testcase name="[AC-31] member at 990 cents with binding is full price" time="0.000211" classname="test" />
+  <testcase name="[AC-31] nonmember at 1000 cents with binding is full price" time="0.001079" classname="test" />
+  <testcase name="[AC-31] member without binding under 1000 cents is full price" time="0.000128" classname="test" />
+  <testcase name="[AC-31] member discount is subtracted once above threshold" time="0.000159" classname="test" />
+  <testcase name="[AC-11] 12 pages quote 120 cents" time="0.001491" classname="test" />
+  <testcase name="[AC-11] lower boundary of 1 page quotes 10 cents" time="0.000246" classname="test" />
+  <testcase name="[AC-11] upper boundary of 500 pages quotes 5000 cents" time="0.000282" classname="test" />
+</testsuites>

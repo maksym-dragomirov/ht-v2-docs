@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites id="" name="" tests="30" failures="0" skipped="0" errors="0" time="1.5782189999999998">
+  <testsuite name="binding.security.spec.mjs" timestamp="2026-12-15T15:39:59.925Z" hostname="" tests="9" failures="0" skipped="0" time="0.1" errors="0">
+    <testcase name="[AC-22] rejects missing bound without a quote" classname="binding.security.spec.mjs" time="0.033">
+</testcase>
+    <testcase name="[AC-22] rejects bound null without a quote" classname="binding.security.spec.mjs" time="0.011">
+</testcase>
+    <testcase name="[AC-22] rejects bound string without a quote" classname="binding.security.spec.mjs" time="0.007">
+</testcase>
+    <testcase name="[AC-22] rejects bound number without a quote" classname="binding.security.spec.mjs" time="0.007">
+</testcase>
+    <testcase name="[AC-22] rejects pages zero without a quote" classname="binding.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-22] rejects pages above 500 without a quote" classname="binding.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-22] rejects pages string without a quote" classname="binding.security.spec.mjs" time="0.012">
+</testcase>
+    <testcase name="[AC-22] rejects pages fractional without a quote" classname="binding.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-22] rejects extra field without a quote" classname="binding.security.spec.mjs" time="0.012">
+</testcase>
+  </testsuite>
+  <testsuite name="discount.security.spec.mjs" timestamp="2026-12-15T15:39:59.925Z" hostname="" tests="10" failures="0" skipped="0" time="0.063" errors="0">
+    <testcase name="[AC-32] rejects missing member with no quote" classname="discount.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-32] rejects string member with no quote" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] rejects non-boolean bound with no quote" classname="discount.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-32] rejects pages below minimum with no quote" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] rejects pages above maximum with no quote" classname="discount.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-32] rejects fractional pages with no quote" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] rejects extra field with no quote" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] rejects missing bound with no quote" classname="discount.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-32] rejects missing pages with no quote" classname="discount.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-32] rejects string pages with no quote" classname="discount.security.spec.mjs" time="0.014">
+</testcase>
+  </testsuite>
+  <testsuite name="pages.security.spec.mjs" timestamp="2026-12-15T15:39:59.925Z" hostname="" tests="11" failures="0" skipped="0" time="0.06" errors="0">
+    <testcase name="[AC-12] rejects 0 pages with no quote" classname="pages.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-12] rejects 501 pages with no quote" classname="pages.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-12] rejects negative pages with no quote" classname="pages.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-12] rejects fractional pages with no quote" classname="pages.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-12] rejects string count with no quote" classname="pages.security.spec.mjs" time="0.01">
+</testcase>
+    <testcase name="[AC-12] rejects null pages with no quote" classname="pages.security.spec.mjs" time="0.004">
+</testcase>
+    <testcase name="[AC-12] rejects missing pages with no quote" classname="pages.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-12] rejects added price field with no quote" classname="pages.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-12] rejects boolean pages with no quote" classname="pages.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-12] rejects array pages with no quote" classname="pages.security.spec.mjs" time="0.005">
+</testcase>
+    <testcase name="[AC-12] rejects object pages with no quote" classname="pages.security.spec.mjs" time="0.006">
+</testcase>
+  </testsuite>
+</testsuites>

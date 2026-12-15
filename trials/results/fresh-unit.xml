@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites>
+  <testcase name="[AC-21] 12 pages cost 320 cents with binding and 120 without" time="0.001017" classname="test" />
+  <testcase name="[AC-21] binding adds 200 cents once, not per page" time="0.000201" classname="test" />
+  <testcase name="[AC-21] page pricing is unchanged at the lower bound" time="0.000170" classname="test" />
+  <testcase name="[AC-31] member at 80 pages with binding quotes 900 cents" time="0.000927" classname="test" />
+  <testcase name="[AC-31] member at 79 pages with binding quotes 990 cents" time="0.000187" classname="test" />
+  <testcase name="[AC-31] nonmember at 80 pages with binding quotes 1000 cents" time="0.001200" classname="test" />
+  <testcase name="[AC-31] member at 81 pages with binding quotes 910 cents" time="0.000124" classname="test" />
+  <testcase name="[AC-11] prices 1 pages at 10 cents" time="0.000892" classname="test" />
+  <testcase name="[AC-11] prices 12 pages at 120 cents" time="0.000128" classname="test" />
+  <testcase name="[AC-11] prices 500 pages at 5000 cents" time="0.000092" classname="test" />
+</testsuites>

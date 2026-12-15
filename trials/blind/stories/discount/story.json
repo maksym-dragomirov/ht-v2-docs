@@ -1,0 +1,48 @@
+{
+  "id": "print-discount",
+  "synthetic": true,
+  "title": "Apply the member discount",
+  "user": "As a print clerk I can apply the member discount when the subtotal qualifies.",
+  "opportunity": "O-03 · Make discount decisions consistent",
+  "hypothesis": "H-03 · Checking the subtotal automatically may reduce incorrect discounts.",
+  "requirement": "MVP-03 · Keep page and binding rules. Require exactly pages, bound and member, where member must be boolean. For member=true and subtotal INCLUDING binding at least 1000 cents, subtract 100 cents once. Otherwise use full subtotal. Reject invalid or missing values and extra fields.",
+  "sources": [
+    "S-001 · brief.md",
+    "S-002 · brief.md",
+    "S-003 · brief.md"
+  ],
+  "metric": {
+    "name": "Incorrect quotes per order",
+    "baseline": "UNKNOWN — observe manual quotes",
+    "target": "UNKNOWN — agree with shop owner",
+    "timeframe": "UNKNOWN — schedule trial",
+    "method": "Compare clerk quotes to the price sheet before and during trial."
+  },
+  "architecture": "Stateless browser form → loopback quote calculation in integer cents.",
+  "demo": "Given binding selected, I quote 80 pages for a member, 79 for a member and 80 for a nonmember. I see $9.00 (900 cents), $9.90 (990 cents) and $10.00 (1000 cents) respectively.",
+  "blockedBy": [
+    "print-binding"
+  ],
+  "cases": [
+    {
+      "id": "AC-31",
+      "given": "binding selected",
+      "when": "I quote 80 pages for a member, 79 for a member and 80 for a nonmember",
+      "then": "I see $9.00 (900 cents), $9.90 (990 cents) and $10.00 (1000 cents) respectively",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-32",
+      "given": "member missing or a string, invalid bound or pages, or extra fields",
+      "when": "I submit a quote request",
+      "then": "the server rejects each invalid order with no quote",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

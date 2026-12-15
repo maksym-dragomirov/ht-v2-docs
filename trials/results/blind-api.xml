@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites id="" name="" tests="10" failures="0" skipped="0" errors="0" time="1.3416260000000002">
+  <testsuite name="binding.api.spec.mjs" timestamp="2026-12-15T15:39:53.070Z" hostname="" tests="4" failures="0" skipped="0" time="0.065" errors="0">
+    <testcase name="[AC-21] quotes 1 page without binding over HTTP" classname="binding.api.spec.mjs" time="0.035">
+</testcase>
+    <testcase name="[AC-21] quotes 1 page with binding over HTTP" classname="binding.api.spec.mjs" time="0.014">
+</testcase>
+    <testcase name="[AC-21] quotes 12 pages without binding over HTTP" classname="binding.api.spec.mjs" time="0.008">
+</testcase>
+    <testcase name="[AC-21] quotes 12 pages with binding over HTTP" classname="binding.api.spec.mjs" time="0.008">
+</testcase>
+  </testsuite>
+  <testsuite name="discount.api.spec.mjs" timestamp="2026-12-15T15:39:53.070Z" hostname="" tests="4" failures="0" skipped="0" time="0.033" errors="0">
+    <testcase name="[AC-31] member at 1000 cents is discounted over HTTP" classname="discount.api.spec.mjs" time="0.007">
+</testcase>
+    <testcase name="[AC-31] member at 990 cents is full price over HTTP" classname="discount.api.spec.mjs" time="0.007">
+</testcase>
+    <testcase name="[AC-31] nonmember at 1000 cents is full price over HTTP" classname="discount.api.spec.mjs" time="0.013">
+</testcase>
+    <testcase name="[AC-31] member discount is subtracted once over HTTP" classname="discount.api.spec.mjs" time="0.006">
+</testcase>
+  </testsuite>
+  <testsuite name="pages.api.spec.mjs" timestamp="2026-12-15T15:39:53.070Z" hostname="" tests="2" failures="0" skipped="0" time="0.022" errors="0">
+    <testcase name="[AC-11] 12 pages returns 120 cents over HTTP" classname="pages.api.spec.mjs" time="0.015">
+</testcase>
+    <testcase name="[AC-11] upper boundary of 500 pages returns 5000 cents over HTTP" classname="pages.api.spec.mjs" time="0.007">
+</testcase>
+  </testsuite>
+</testsuites>

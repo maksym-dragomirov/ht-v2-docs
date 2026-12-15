@@ -67,6 +67,7 @@ def main():
         gates.check_approvals(story, args.path.with_name("approvals.json"))
         if not args.publish:
             return print(gates.ticket(story))
+        require(not story["synthetic"], "Do not publish rehearsal stories")
         require(args.site and args.project, "Specify approved site and project")
         require(not story["blockedBy"], "Resolve dependencies before publishing")
         ledger = Path(".delivery")
