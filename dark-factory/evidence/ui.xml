@@ -1,0 +1,18 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="3.108584">
+<testsuite name="ui.spec.mjs" timestamp="2026-12-15T09:08:34.520Z" hostname="" tests="2" failures="0" skipped="0" time="1.571" errors="0">
+<testcase name="[AC-01] whole group fits" classname="ui.spec.mjs" time="1.249">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|ui-html/data/a949cc0736c878b1c98fa67d302a45633d395668.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-02] recover from a large group" classname="ui.spec.mjs" time="0.322">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|ui-html/data/fdc208b6ab9ddd26d5db558935d31d6605fbe4a5.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

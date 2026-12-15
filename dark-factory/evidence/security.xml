@@ -1,0 +1,8 @@
+<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="0.998441">
+<testsuite name="security.spec.mjs" timestamp="2026-12-15T09:08:38.316Z" hostname="" tests="2" failures="0" skipped="0" time="0.054" errors="0">
+<testcase name="[AC-03] reject client overrides and invalid inputs" classname="security.spec.mjs" time="0.041">
+</testcase>
+<testcase name="[AC-04] reject non-JSON, malformed and oversized requests" classname="security.spec.mjs" time="0.013">
+</testcase>
+</testsuite>
+</testsuites>
