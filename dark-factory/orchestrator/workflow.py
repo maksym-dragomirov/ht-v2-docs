@@ -2,12 +2,9 @@
 import json
 import shutil
 from pathlib import Path
-import sys
 import uuid
 
 from dispatch import BUILDERS, REVIEWERS, ROOT, Session, load, read, require, save
-
-sys.path.insert(0, str(ROOT / "hackathon-kit" / "hackathon"))
 import run as gates
 from evidence import digest, proof_files
 
@@ -40,7 +37,7 @@ def prepare(session, folder):
         documents[key] = read(path)
     path = folder / "story.json"
     if not path.exists():
-        example = load(ROOT / "hackathon-kit/demo/story.json")
+        example = load(ROOT / "demo/story.json")
         answer = session.ask("business-analyst",
                              "Write one complete vertical story matching the example schema. "
                              "Use the supplied approved documents only. Use synthetic=false.",

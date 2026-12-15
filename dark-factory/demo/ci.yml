@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: dark-factory/hackathon-kit/demo
+        working-directory: dark-factory/demo
     steps:
       - uses: actions/checkout@v6
         with:
@@ -22,11 +22,10 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
-      - run: python -m unittest discover -s ../../tests
       - run: python -m unittest discover -s ../tests
       - run: npm ci --ignore-scripts --no-audit
       - run: npx playwright install --with-deps chromium
-      - run: python ../hackathon/run.py verify story.json checks.json
+      - run: python ../quality-gates/run.py verify story.json checks.json
       - name: Collect only synthetic evidence
         run: |
           mkdir -p proof
@@ -36,6 +35,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: proof-${{ github.sha }}
-          path: dark-factory/hackathon-kit/demo/proof/
+          path: dark-factory/demo/proof/
           retention-days: 7
           if-no-files-found: error

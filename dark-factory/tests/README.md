@@ -1,20 +1,33 @@
-# Testing the factory
+# Three independent test cycles
 
-Run from dark-factory with Python 3.11+. The offline suites use disposable folders and make no remote writes.
+Run each cycle in a fresh copy of the same commit with a separate agent. Start in `dark-factory/`. Give each agent only its inputs and access. Record the commit, agent and model if used, UTC time, commands, exit codes, failed cases, evidence links and verdict. Mark steps that were skipped or blocked explicitly. Keep credentials, raw inputs and local paths out of shared artifacts.
+
+## 1. Onboarding and approvals
+
+**Owner** · A teammate or agent with no prior context, tokens, Node installation or model login. Extract only the factory and use Python 3.11+.
 
 ```sh
+python factory.py --help
 python -m unittest discover -s tests -v
-python -m unittest discover -s hackathon-kit/tests -v
+python factory.py jira demo/story.json
 ```
 
-[Coordinator tests](test_factory.py) exercise separate provider processes, a failed first attempt and successful repair, independent rejection, test-specific repair, approval stages, budgets, path ownership, artifact changes and simulated connector responses. The [fixture](fixture_worker.py) generates fake XML solely for runner tests. Those reports never qualify as app proof.
+**Pass** · All commands exit zero. The local Jira preview contains AC-01 through AC-04. The [offline tests](test_factory.py) demonstrate separate approval stops, file boundaries, context and call limits, independent reviews and bounded repairs. Confirm the checkout stays clean. Save the test summary and redacted preview. Stop if anything requires credentials or publishes data.
 
-[The opt-in live test](live_rehearsal.py) uses the public shuttle example with a deliberately broken comparison. See the [CLI setup](../README.md#live-five-agent-rehearsal). It consumes model quota, checks the initial failure, enforces an exact expected source comparison before execution and collects real unit and Playwright results. The test removes its temporary project after the run. Its small local event receipt is separate from the sample report bundle.
+The [fixture worker](fixture_worker.py) simulates model and check responses. Its XML cannot serve as application evidence.
 
-This does not test Jira or Confluence against a real tenant, push a branch, or execute a hosted CI or Docker build.
+## 2. Delivery and recovery
 
-## What the roles actually do
+**Owner** · A separate delivery agent in a disposable copy. Run the [demo checks](../demo/README.md) first. Require all nine commands to pass and inspect the four cases in JUnit and Playwright. Manually try a second recovery sequence, such as 5 → 4 → 5. Expect decline, accept, decline without changing availability.
 
-The live boundary trial exercises five independent model calls with the original tests and frontend restricted to read-only inspection. The backend may change one file. It is a targeted repair experiment, not evidence that the models can implement an arbitrary greenfield application. The analyst and architect paths, retry behavior and publication boundaries are exercised with offline doubles.
+**Optional model run** · With an authorized quota, Chromium and a signed-in Claude CLI, run `python tests/live_rehearsal.py` from the factory root. The [harness](live_rehearsal.py) introduces a strict comparison so a group of four fails AC-01. It uses the [economy profile](../orchestrator/economy.yaml) and compares all assigned files to the trusted fixture before executing changes.
 
-A failed source comparison stops the trial before running changed application code. If a trial fails, inspect the reported path or model status. Do not remove the comparison to make the test pass.
+**Pass** · Observe the initial failure, only `app/rule.mjs` edited, all checks green and two independent reviewer passes. Save the clean demo's report separately from the model receipt at `.delivery/flow-*/trial.json`. The temporary model workspace is discarded. Stop on unexpected writes, exhausted repairs, missing proof or a blocked review. Never relax the guard. This tests a bounded repair.
+
+## 3. Integrations and publication
+
+**Owner** · An independent integration agent. First run the offline suite from cycle 1. Inspect the Confluence overwrite refusal, Jira create/readback/reuse, uncertain-write stop and GitHub artifact and revision checks in [test_factory.py](test_factory.py).
+
+**Optional live sandbox** · Follow the [connector guide](../integrations/README.md) only with explicit authorization for the destination and content. Import one versioned page into a fresh path, verify its ID and version, redact the brief and obtain written Gates A and B. Use an approved, unblocked real test project story. Synthetic rehearsal results cannot be published.
+
+**Pass** · Two authorized Jira syncs return one key. After clean verification and independent reviews, two authorized draft requests return one PR with the correct local and remote SHA and evidence hashes. Retain the page revision, issue key, draft URL and hashes. Stop on ambiguity, duplicate matches or a timeout. Reconcile manually before retrying. Leave merging and deployment to the team.

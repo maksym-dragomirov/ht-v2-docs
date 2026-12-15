@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "node app/server.mjs",
-    "verify": "python ../hackathon/run.py verify story.json checks.json",
+    "verify": "python ../quality-gates/run.py verify story.json checks.json",
     "lint": "eslint app tests playwright.config.mjs strict-reporter.mjs --max-warnings=0"
   },
   "devDependencies": {

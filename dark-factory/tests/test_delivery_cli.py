@@ -18,7 +18,7 @@ class DeliveryContract(unittest.TestCase):
 
     def invoke(self, mode='plan'):
         (self.root / 'story.json').write_text(json.dumps(self.story), encoding='utf-8')
-        args = [sys.executable, str(KIT / 'hackathon/run.py'), mode, 'story.json']
+        args = [sys.executable, str(KIT / 'quality-gates/run.py'), mode, 'story.json']
         if mode == 'verify':
             args.append('checks.json')
         return subprocess.run(args, cwd=self.root, capture_output=True, timeout=30)
@@ -48,7 +48,9 @@ class DeliveryContract(unittest.TestCase):
         old = self.root / '.delivery' / 'previous'
         old.mkdir(parents=True)
         for suite in ['unit', 'api', 'ui', 'security']:
-            (old / (suite + '.xml')).write_bytes((KIT / 'sample-proof' / (suite + '.xml')).read_bytes())
+            cases = ''.join('<testcase name="[{}] old pass"/>'.format(case['id'])
+                            for case in self.story['cases'] if suite in case['suites'])
+            (old / (suite + '.xml')).write_text(f'<testsuite>{cases}</testsuite>', encoding='utf-8')
         gates = json.loads((KIT / 'demo/checks.json').read_text(encoding='utf-8-sig'))
         (self.root / 'checks.json').write_text(json.dumps(dict.fromkeys(gates, ['{python}', '-c', 'pass'])))
         result = self.invoke('verify')

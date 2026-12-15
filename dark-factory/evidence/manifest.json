@@ -1,0 +1,14 @@
+{
+  "tested_commit": "6be26e452889bfeccebb9c3db0938111d09f28e6",
+  "run": "pickup-001-27d9706ea29f",
+  "sha256": {
+    "api.xml": "5ee5108850ef693535c9478e4f09ac1257cf193b47799676406b8c60c9e52138",
+    "pr.md": "296301a4112c7bfa5906d77bbfeed98bc20fe8c3628974a0c458def83cf82eec",
+    "security.xml": "e28b841ca679cea2f5e8edbecede8581f264121fc6fbd4a0eaa21e75926a06ac",
+    "ui-html/data/a949cc0736c878b1c98fa67d302a45633d395668.png": "844e5d26c20ee899e9326d10145ad0bbbb6eed498198108ab746ec847d76a14f",
+    "ui-html/data/fdc208b6ab9ddd26d5db558935d31d6605fbe4a5.png": "33d6ed22c0b56107576bffc4f0aea166e69470686213862ffb1cc405df86c0f9",
+    "ui-html/index.html": "c5bb7d3d8794638f687155755649571072c12deb61faa201d01e986d33170cf2",
+    "ui.xml": "4b208c4b226f13bc6be5fab10a34a78ad53e38eab074da2b6744371988921d33",
+    "unit.xml": "95e31ba2bb2314b84bfcc8ffc22903a13e0fd28ba2a99b11f1591dafac797e15"
+  }
+}
