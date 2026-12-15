@@ -16,7 +16,7 @@ from dispatch import load, save, require, read
 
 
 def main():
-    demo = ROOT / "hackathon-kit/demo"
+    demo = ROOT / "demo"
     job = load(demo / "flow.json")
     job["editable"] = ["app/rule.mjs"]
     job["contract"] += (

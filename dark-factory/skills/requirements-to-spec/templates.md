@@ -21,7 +21,7 @@ Use one folder per approved feature. Reuse existing project equivalents. Keep th
 
 | Task | Owner | Depends on | Completion evidence |
 |---|---|---|---|
-| Write the failing case | Builder | Approved spec | Failure and expected reason |
+| Write the failing case | QA engineer | Approved spec | Failure and expected reason |
 | Implement the smallest working path | Builder | Failing case | Green unit, API and UI checks |
 | Challenge the path independently | Reviewer | Working path | New scenario, security findings, resolved gaps |
 | Rehearse and prepare PR | Delivery lead | Clean verification | Case matrix, screenshot and rollback |

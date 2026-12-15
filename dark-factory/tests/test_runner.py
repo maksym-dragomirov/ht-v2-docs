@@ -9,7 +9,7 @@ import io
 import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "hackathon"))
+sys.path.insert(0, str(ROOT / "quality-gates"))
 import run
 
 

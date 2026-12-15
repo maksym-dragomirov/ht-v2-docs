@@ -1,6 +1,6 @@
 # Story and checks contract
 
-Run from the target app root. Replace `<skill>` with the directory containing SKILL.md. The included Python 3.11+ helper has no third-party imports. Any programming language and application framework can supply these outputs.
+Run from the target app root. Use `python <factory>/quality-gates/run.py verify story.json checks.json` with the path to your factory. The included Python 3.11+ helper has no third-party imports. Any programming language and application framework can supply these outputs.
 
 ## One story per JSON file
 
@@ -28,8 +28,8 @@ For `synthetic: false`, both plan and verify read `approvals.json` beside the st
 
 ```json
 {
-  "A": {"approved":false,"pm":"","customerFacing":"","date":"","file":"../../deliverables/01-business-statement.md","sha256":""},
-  "B": {"approved":false,"pm":"","techLead":"","date":"","file":"../../deliverables/02-technical-solution-overview.md","sha256":""}
+  "A": {"approved":false,"pm":"","customerFacing":"","date":"","file":"business.md","sha256":""},
+  "B": {"approved":false,"pm":"","techLead":"","date":"","file":"technical.md","sha256":""}
 }
 ```
 

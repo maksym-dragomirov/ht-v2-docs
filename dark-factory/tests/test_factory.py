@@ -29,7 +29,7 @@ class Flow(unittest.TestCase):
         self.temp = Path(stack.enter_context(tempfile.TemporaryDirectory()))
         stack.enter_context(contextlib.chdir(self.temp))
         stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
-        self.story = load(ROOT / "hackathon-kit/demo/story.json")
+        self.story = load(ROOT / "demo/story.json")
         save("story.json", self.story)
         self.route = {"provider": "command", "models": {role: "low-" + role for role in dispatch.SKILLS},
                       "command": [sys.executable, WORKER, "model", "{model}"],

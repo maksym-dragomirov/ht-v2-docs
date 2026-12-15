@@ -1,6 +1,6 @@
 # Backlog and Jira
 
-Use [the story format](contract.md). From the application root run `python <skill>/run.py plan <story.json>` for each slice. Keep the generated Markdown locally until its content and destination are authorized. Order by dependencies, reject cycles or missing blockers, then pick the smallest unblocked, unclaimed end-to-end demo. A local story works offline.
+Use [the story format](../../quality-gates/contract.md). From the application root run `python <factory>/quality-gates/run.py plan <story.json>` for each slice. Keep the generated Markdown locally until its content and destination are authorized. Order by dependencies, reject cycles or missing blockers, then pick the smallest unblocked, unclaimed end-to-end demo. A local story works offline.
 
 ## Jira Cloud
 

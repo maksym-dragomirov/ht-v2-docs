@@ -1,8 +1,0 @@
-<testsuites id="" name="" tests="2" failures="0" skipped="0" errors="0" time="0.9998769999999999">
-<testsuite name="api.spec.mjs" timestamp="2026-12-14T21:33:23.884Z" hostname="" tests="2" failures="0" skipped="0" time="0.045" errors="0">
-<testcase name="[AC-01] exact capacity" classname="api.spec.mjs" time="0.03">
-</testcase>
-<testcase name="[AC-02] availability is unchanged" classname="api.spec.mjs" time="0.015">
-</testcase>
-</testsuite>
-</testsuites>
