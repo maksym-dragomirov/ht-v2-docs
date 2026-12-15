@@ -11,5 +11,17 @@
   },
   "max_calls": 10,
   "max_repairs": 2,
-  "max_input_chars": 45000
+  "max_input_chars": 45000,
+  "story_calls": 12,
+  "story_output_tokens": 42000,
+  "role_output_tokens": {
+    "business-analyst": 20000,
+    "architect": 20000,
+    "backend-engineer": 20000,
+    "frontend-engineer": 20000,
+    "qa-engineer": 20000,
+    "security-reviewer": 20000,
+    "code-reviewer": 20000
+  },
+  "disable_thinking": true
 }

@@ -1,4 +1,5 @@
 """One ticket per run. Role prompts do not own the state machine."""
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -9,11 +10,17 @@ import run as gates
 from evidence import digest, proof_files
 
 
-def new_session(routing):
+def ledger_for(feature):
+    # One stable scope across prepare, run, review and retries in the same workspace.
+    key = hashlib.sha256(str(feature.resolve()).encode()).hexdigest()[:24]
+    return Path(".delivery").resolve() / "budgets" / (key + ".jsonl")
+
+
+def new_session(routing, feature=None):
     folder = Path(".delivery").resolve() / ("flow-" + uuid.uuid4().hex[:12])
     folder.mkdir(parents=True)
     print(folder, flush=True)
-    return Session(folder, routing)
+    return Session(folder, routing, ledger_for(feature) if feature is not None else None)
 
 
 def prepare(session, folder):
@@ -209,6 +216,10 @@ def finish(session, folder, story, decisions, summary, review_only):
         else:
             shutil.copyfile(src, dest)
     notes = "\n".join(f"- **{role}** {verdict} · {reason}" for role, verdict, reason in decisions)
+    usage = session.totals()
+    summary += ("\n## Cumulative story usage\n\n" + str(usage["calls"]) + " model calls · " +
+                str(usage["output_tokens"] if usage["output_tokens"] is not None else "unknown") +
+                " reported output tokens.\n")
     (session.folder / "pr.md").write_text(summary + "\n## Independent model reviews\n\n" + notes + "\n",
                                           encoding="utf-8")
     save(session.folder / "proof.json", {"story": story["id"], "synthetic": story["synthetic"],

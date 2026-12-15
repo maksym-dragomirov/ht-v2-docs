@@ -11,5 +11,21 @@
   },
   "max_calls": 15,
   "max_repairs": 2,
-  "max_input_chars": 60000
+  "max_input_chars": 60000,
+  "story_calls": 18,
+  "story_output_tokens": 80000,
+  "role_output_tokens": {
+    "business-analyst": 32000,
+    "architect": 32000,
+    "backend-engineer": 32000,
+    "frontend-engineer": 32000,
+    "qa-engineer": 32000,
+    "security-reviewer": 32000,
+    "code-reviewer": 32000
+  },
+  "escalation": {
+    "backend-engineer": "sonnet",
+    "frontend-engineer": "sonnet",
+    "qa-engineer": "sonnet"
+  }
 }
