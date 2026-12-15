@@ -1,35 +1,8 @@
-# Hackathon delivery kit
+# Shuttle demo and standalone verification
 
-One agent takes a business brief through approval, a working feature, Playwright evidence and a draft PR. It keeps human checkpoints for business scope, architecture and release. [Research and decisions](research.md) explains the L4 approach.
+For the seven agents, six skills, model routing, gated preparation, repair loop and live connectors start at the [factory entry point](../README.md). Copy the complete factory directory for that workflow. This subdirectory can also run the checks by themselves.
 
-**See the result first.** Open the [example PR](sample-proof/pr.md), [Jira draft](sample-proof/jira.md) or [browser report](sample-proof/ui-html/index.html). The report opens locally after extraction. Click a test for its screenshot. The synthetic shuttle example has no connection to real customers. Unit report paths have been shortened for sharing.
-
-## Start with your own idea
-
-1. Share the ZIP and extract it. Keep the folder beside your application or in its root. Start your coding assistant in the application workspace. Make the kit readable there. The instructions are plain Markdown.
-2. For a tool with project skill discovery, copy just the [hackathon folder](hackathon/SKILL.md) with its references and runner into the tool's skills directory, for example `.agents/skills/hackathon/`. Invoke `$hackathon` when available. Alternatively paste the prompt below and adjust the paths. No extra agents or model-specific API keys are required.
-3. Put redacted inputs in a local, ignored folder. If approvals already exist, supply those dated revisions too. Ignore `.delivery/` at the application root. Keep customer originals out of the kit and tracker.
-
-```text
-Read hackathon-kit/hackathon/SKILL.md and act as our delivery lead.
-Use inputs/business.md and inputs/technical.md. Respect existing project rules.
-Start with the smallest meaningful user journey. Reuse valid written approvals.
-Continue through the next human decision. Prepare Jira and PR drafts locally.
-Use our project's language and framework. Never send customer data externally.
-```
-
-**After approval**, give the agent the written decision and say “Resume the same feature from its handoff. Check the gate headers and continue.” Gate A covers the problem and measurement. Gate B covers scope and architecture. The agent can handle backend, frontend and verification in sequence. For independent QA, start a clean session with the [review guide](hackathon/references/verify.md) and approved story.
-
-**Connect Jira** through your own Atlassian account in the assistant. Follow [queue and sync](hackathon/references/queue.md) for a generic MCP endpoint, permissions and duplicate handling. Specify the site and project. Ask for a read-only preflight first. To publish, explicitly authorize the reviewed story IDs and destination. Each teammate signs in separately.
-
-**Prepare a PR** with the [evidence runner](hackathon/references/contract.md) and [demo guide](hackathon/references/present.md). Run from the target app, replacing the example paths. Use your own trusted adapters.
-
-```sh
-python hackathon-kit/hackathon/run.py plan specs/feature/story.json
-python hackathon-kit/hackathon/run.py verify specs/feature/story.json checks.json
-```
-
-The runner uses Python 3.11+ standard library and runs reviewed command arrays. Application code can use any stack. The runner is optional for planning by hand. Automated proof requires configured commands and JUnit output. The assistant handles interpretation, gate checks and publishing. For real stories, record the two approvals in [approvals.json](hackathon/references/contract.md#recorded-approvals-for-real-stories) beside the story. The runner checks fields and approved document hashes. It cannot authenticate human decisions, judge test quality or detect a business requirement omitted from the story.
+Open the [sample PR](sample-proof/pr.md), [Jira draft](sample-proof/jira.md) or [browser report](sample-proof/ui-html/index.html). Download the full report folder to view screenshots. The sample is synthetic and unit paths are shortened.
 
 ## Rehearse locally
 

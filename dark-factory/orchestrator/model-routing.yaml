@@ -1,0 +1,15 @@
+{
+  "provider": "claude",
+  "models": {
+    "business-analyst": "haiku",
+    "architect": "sonnet",
+    "backend-engineer": "haiku",
+    "frontend-engineer": "haiku",
+    "qa-engineer": "haiku",
+    "security-reviewer": "sonnet",
+    "code-reviewer": "sonnet"
+  },
+  "max_calls": 15,
+  "max_repairs": 2,
+  "max_input_chars": 60000
+}

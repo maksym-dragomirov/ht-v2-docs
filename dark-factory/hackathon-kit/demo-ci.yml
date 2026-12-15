@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - run: python -m unittest discover -s ../../tests
       - run: python -m unittest discover -s ../tests
       - run: npm ci --ignore-scripts --no-audit
       - run: npx playwright install --with-deps chromium
