@@ -1,8 +1,8 @@
 ## AUTOMATED CHECKS PASSED · SYNTHETIC ONLY
 
-Git revision `3c473f154788f94998a3be1de48de4a2a69e4ed0`
+Git revision `f51349ee0663d48736dd8876dabe6e5e57add5df`
 
-Run `pickup-001-5dae46a23b23` · Story and checks SHA-256 `82600589a2d691993578f86ae241828a6ffdab857072fcb4567c7b0134b19307`
+Run `attempt-0` · Story and checks SHA-256 `82600589a2d691993578f86ae241828a6ffdab857072fcb4567c7b0134b19307`
 
 - **lint**  PASS
 - **build**  PASS
@@ -69,3 +69,8 @@ Enter 4, try 5, then recover with 2. Show that the failed check did not change a
 
 - S-001 • brief.md, Synthetic brief
 - S-002 • brief.md, Technical sketch
+
+## Independent model reviews
+
+- **security-reviewer** pass · app/rule.mjs:3 rejects extra keys (AC-03 client capacity override), non-integers and strings, and sizes outside 1..99. app/server.mjs:10-18 sets nosniff, CSP and no-store on every response, and returns the generic 'Invalid group' 400 for media-type, JSON and 512-character failures (AC-04). Tests tests/security.spec.mjs cover AC-03 and AC-04 negative cases. Observation only, not a repair request: app/server.mjs:24 binds 0.0.0.0 when DEMO_CONTAINER=1, exposing the unauthenticated read-only endpoint beyond localhost, and no test covers that mode. The 512 limit is enforced after each chunk, so a single large chunk is read before rejection.
+- **code-reviewer** pass · All four cases map to passing assertions that check the stated behavior. AC-01 (app/rule.mjs fits at 4; tests/unit.test.mjs, tests/api.spec.mjs, tests/ui.spec.mjs). AC-02 (5 declined, 2 accepted; tests/ui.spec.mjs recover test). AC-03 (tests/unit.test.mjs rejects capacity extra key via Object.keys length check; tests/security.spec.mjs checks 400, nosniff, and fixed body). AC-04 (app/server.mjs rejects non-JSON media type, malformed JSON, and bodies over 512 chars; tests/security.spec.mjs covers all three). No test-only shortcuts found. Minor, non-blocking: the AC-02 api test in tests/api.spec.mjs only re-checks stateless fits, which is sufficient since the rule holds no state.

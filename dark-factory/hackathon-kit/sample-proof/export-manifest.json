@@ -1,0 +1,20 @@
+{
+  "story": "pickup-001",
+  "synthetic": true,
+  "revision": "f51349ee0663d48736dd8876dabe6e5e57add5df",
+  "review_only": true,
+  "artifacts": {
+    "pr.md": "870becb1e521eafa29c6aa2b0b26dc90c33addafb3d74faaefb6322646eb91b4",
+    "jira.md": "0ff7ba50e2cfc40f8be19ae4ff5f2208fd1e16a47b41b516cb90e3eda398f764",
+    "events.jsonl": "b71ff2ca71bf07a9a1ab6d1a2d2b05655d7be78d09ce5c881e074d1019c9dfca",
+    "unit.xml": "69e67ebb392f88fdf8a721692d07b752fd8f96e065fa2c3924f38355642f3232",
+    "api.xml": "7cc764e6a8296462d2b7e8000426ae3918e6951548b07ae41696db70881bd844",
+    "ui.xml": "021d5e0c75ee5bcd012e377f48844f9a695a01e9c3f8600864d2805e31c2f29f",
+    "security.xml": "2fe21ad7b54e270f04934cedbf3259e820cfe6f8e3ad560b9db522083aaac219",
+    "ui-html/index.html": "428212bd3ea36daab776d2be1d87aff55b5449fe5ff4e9f32ef8547d6a0ece9a",
+    "ui-html/data/a949cc0736c878b1c98fa67d302a45633d395668.png": "844e5d26c20ee899e9326d10145ad0bbbb6eed498198108ab746ec847d76a14f",
+    "ui-html/data/fdc208b6ab9ddd26d5db558935d31d6605fbe4a5.png": "33d6ed22c0b56107576bffc4f0aea166e69470686213862ffb1cc405df86c0f9"
+  },
+  "separate_trial_sha256": "3024c4b5b5464800f47d8517025b028399ef92cd3f6f8c488b41f30476e6c683",
+  "note": "Exported artifact digests after shortening workstation paths in unit.xml and normalizing LF. The separate targeted trial ran in a disposable copy before the final clean review."
+}
