@@ -1,0 +1,16 @@
+<testsuites id="" name="" tests="6" failures="0" skipped="0" errors="0" time="1.156554">
+<testsuite name="capture.security.spec.mjs" timestamp="2026-12-15T13:52:06.337Z" hostname="" tests="6" failures="0" skipped="0" time="0.128" errors="0">
+<testcase name="[AC-02] rejects extra key and saves nothing" classname="capture.security.spec.mjs" time="0.044">
+</testcase>
+<testcase name="[AC-02] rejects missing area and saves nothing" classname="capture.security.spec.mjs" time="0.018">
+</testcase>
+<testcase name="[AC-02] rejects non-string title and saves nothing" classname="capture.security.spec.mjs" time="0.011">
+</testcase>
+<testcase name="[AC-02] rejects array body and saves nothing" classname="capture.security.spec.mjs" time="0.018">
+</testcase>
+<testcase name="[AC-02] rejects uppercase area and saves nothing" classname="capture.security.spec.mjs" time="0.013">
+</testcase>
+<testcase name="[AC-03] stores HTML-like text literally and keeps it out of another session" classname="capture.security.spec.mjs" time="0.024">
+</testcase>
+</testsuite>
+</testsuites>
