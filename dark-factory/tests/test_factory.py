@@ -181,8 +181,11 @@ class Flow(unittest.TestCase):
         def answer(role, task, data, schema):
             if role in workflow.REVIEWERS:
                 if role == "code-reviewer" and data["source"]["tests.txt"] == "initial":
-                    return {"verdict":"repair","reason":"cover an additional edge", "target":"tests"}
-                return {"verdict":"pass","reason":"checked tests"}
+                    return {"verdict":"repair","reason":"AC-02 missing denial", "findings":[
+                        {"kind":"coverage","severity":"medium","case":"AC-02","path":"tests.txt",
+                         "evidence":"denial lacks assertion","impact":"leak goes undetected",
+                         "verify":"assert absent status"}]}
+                return {"verdict":"pass","reason":"AC-02 checked tests","findings":[]}
             name, = data["owned"]
             return {"summary":"done", "files":{name:"initial" if role == "qa-engineer"
                                                and not data["feedback"] else "fixed"}}

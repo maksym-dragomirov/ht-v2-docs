@@ -1,14 +1,14 @@
 ---
 name: verify-feature
-description: Decide pass, repair or blocked from a supplied story, implementation, tests and fresh results.
+description: Review observable behavior and security using the supplied cases and verified evidence.
 ---
 
-# Make a review decision
+# Review a verified slice
 
-Compare the required suite for each case with the test assertion and the reported outcome. Inspect what a wrong implementation could still pass.
+Cite an exact case ID or supplied path in the reason. Return findings=[] for a clean pass or blocked review.
 
-- **pass** requires evidence for the approved behavior and no material unresolved finding. Cite specific cases and paths.
-- **repair** requires a reproducible mismatch within scope. Set target to implementation or tests. Give the case, path, observed behavior, expected result and minimal corrective check.
-- **blocked** covers missing evidence, ambiguous policy or a change needing a human decision. Identify the missing input. Never infer a pass.
+- **blocked** means a material input is unavailable or ambiguous. Name it. Never invent a requirement.
+- **repair** needs a confirmed defect or missing required assertion. Give its case, exact file to correct, observed mismatch, impact and smallest verification step. Critical covers exposure, high covers broken requirements, medium covers missing coverage or reliability failures.
+- **pass** allows low or suggestion findings. Mark organization, naming and style as preference. Project lint owns placement rules. Report broken test discovery as coverage with evidence. Count regressions separately from current cases.
 
-Prioritize user impact over style. Keep reasons concise and omit secrets, identities and raw responses.
+Return at most eight distinct findings. Block if more would be needed. Exclude secrets, identities and raw responses.
