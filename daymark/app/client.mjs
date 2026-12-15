@@ -1,9 +1,9 @@
 import { bindComposer } from './composer.mjs'
-
+import { completion, meter } from './completion.mjs'
 const $ = selector => document.querySelector(selector)
 const list = $('#tasks')
 const empty = $('#empty')
-
+const error = $('#error')
 $('#date').textContent = new Intl.DateTimeFormat('en-US', {
   weekday: 'long', month: 'short', day: 'numeric'
 }).format(new Date())
@@ -17,6 +17,17 @@ async function api(url, method = 'GET', body) {
 }
 
 let tasks = []
+async function update(id, change) {
+  error.textContent = ''
+  try {
+    const changed = await api('/api/tasks/' + id, 'PATCH', change)
+    const index = tasks.findIndex(task => task.id === id)
+    if (index >= 0) tasks[index] = { ...tasks[index], ...change, id: changed.id }
+    render()
+  } catch {
+    error.textContent = 'Could not update. Reload your list and try again.'
+  }
+}
 
 function render() {
   const rows = tasks
@@ -29,12 +40,12 @@ function render() {
     const area = document.createElement('span')
     area.className = 'area ' + task.area
     area.textContent = task.area
-    row.append(title, area)
+    row.append(completion(task, update), title, area)
     list.append(row)
   }
   empty.hidden = rows.length > 0
   empty.textContent = 'A clear page. Add your first task above.'
-
+  meter(tasks)
 }
 
 bindComposer(async input => {

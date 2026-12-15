@@ -2,10 +2,10 @@ import { createServer } from 'node:http'
 import { readFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { capture } from './capture.mjs'
-
+import { progress } from './progress.mjs'
 
 const host = '127.0.0.1:43283'
-const assets = new Map(['index.html', 'style.css', 'client.mjs', 'composer.mjs', 'capture.mjs'].map(name => [
+const assets = new Map(['index.html', 'style.css', 'client.mjs', 'composer.mjs', 'capture.mjs', 'completion.mjs'].map(name => [
   name === 'index.html' ? '/' : '/' + name,
   { type: name.endsWith('.mjs') ? 'text/javascript' : name.endsWith('css') ? 'text/css' : 'text/html',
     body: readFileSync(new URL(name, import.meta.url)) }
@@ -70,7 +70,16 @@ createServer(async (req, res) => {
         return json(201, task)
       }
     }
-
+    const match = req.url.match(/^\/api\/tasks\/([a-f0-9-]{36})$/)
+    if (match && req.method === 'PATCH') {
+      const input = await body(req)
+      const index = tasks.findIndex(task => task.id === match[1])
+      if (index < 0) return json(404, { error: 'Not found' })
+      const changed = progress(tasks[index], input)
+      if (!changed) return invalid()
+      tasks[index] = changed
+      return json(200, changed)
+    }
     return json(404, { error: 'Not found' })
   } catch {
     return invalid()
