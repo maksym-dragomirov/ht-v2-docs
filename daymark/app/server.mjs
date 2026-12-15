@@ -3,9 +3,10 @@ import { readFileSync } from 'node:fs'
 import { randomUUID } from 'node:crypto'
 import { capture } from './capture.mjs'
 import { progress } from './progress.mjs'
+import { focus } from './focus.mjs'
 
 const host = '127.0.0.1:43283'
-const assets = new Map(['index.html', 'style.css', 'client.mjs', 'composer.mjs', 'capture.mjs', 'completion.mjs'].map(name => [
+const assets = new Map(['index.html', 'style.css', 'client.mjs', 'composer.mjs', 'capture.mjs', 'completion.mjs', 'stars.mjs'].map(name => [
   name === 'index.html' ? '/' : '/' + name,
   { type: name.endsWith('.mjs') ? 'text/javascript' : name.endsWith('css') ? 'text/css' : 'text/html',
     body: readFileSync(new URL(name, import.meta.url)) }
@@ -65,7 +66,7 @@ createServer(async (req, res) => {
         const input = capture(await body(req))
         if (!input) return invalid()
         if (tasks.length >= 100) return json(409, { error: 'List full' })
-        const task = { id: randomUUID(), ...input, done: false }
+        const task = { id: randomUUID(), ...input, done: false, starred: false }
         tasks.unshift(task)
         return json(201, task)
       }
@@ -75,7 +76,7 @@ createServer(async (req, res) => {
       const input = await body(req)
       const index = tasks.findIndex(task => task.id === match[1])
       if (index < 0) return json(404, { error: 'Not found' })
-      const changed = progress(tasks[index], input)
+      const changed = progress(tasks[index], input) ?? focus(tasks[index], input)
       if (!changed) return invalid()
       tasks[index] = changed
       return json(200, changed)

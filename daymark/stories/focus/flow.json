@@ -1,0 +1,33 @@
+{
+  "story": "stories/focus/story.json",
+  "checks": "checks.json",
+  "contract": "app/focus.mjs exports function focus(task,input) returning null on invalid input or NEW task with updated starred. Only accept plain JSON object with exactly one own key starred of type boolean. Preserve all other properties including done. app/stars.mjs exports function star(task,update) returning native button type button class star, aria-pressed reflecting starred, aria-label \"Star \"+title if unstarred and \"Unstar \"+title if starred. Text \u2606 or \u2605 respectively. On click await update(task.id,{starred:!task.starred}), disabling while pending. update handles errors. Also export function visible(tasks,focused) returning only starred when focused and all otherwise, preserving order and completed items. PATCH /api/tasks/:id JSON {starred:boolean} OR {done:boolean} -> 200 full updated task, other field unchanged. Bad flags -> 400, other session -> 404. UI / \"Star <title>\" or \"Unstar <title>\" buttons, All and Focus buttons, #tasks li, \"Star a task to see it here.\" if Focus empty. Completed rows have \"Reopen <title>\" button. New tasks have starred:false. Setup via POST /api/tasks JSON {title,area:\"Home\"} -> 201 task with id, title, area, done. GET /api/tasks -> 200 array. All calls same-origin, relative URLs. Each Playwright test starts empty. For another session use playwright.request.newContext({baseURL}) with test fixture baseURL, dispose it. For UI seeding use page.request before goto. No test hooks or mocks. HTML-like test example <b>milk</b>. Node 24 ESM. Unit tests use node:test and node:assert/strict importing ../app/focus.mjs. API, UI and security tests use @playwright/test. Put UI tests ONLY in ui.spec, HTTP tests in api.spec and negative security HTTP cases in security.spec. Tag EVERY required suite with exact [AC-XX] from cases. No unused variables or imports. Capture screenshots automatically via config. No extra dependencies. Respect role paths, produce short idiomatic code. GET lists newest first. Demo scope is a single active tab in each browser session with one hour idle expiry. Percentage is rounded to the nearest integer. The verifier runs all cumulative suites from previous stories, so overall counts exceed the supplied slice. Review the current story cases and supplied tests.",
+  "files": {
+    "backend-engineer": [
+      "app/focus.mjs"
+    ],
+    "frontend-engineer": [
+      "app/stars.mjs"
+    ],
+    "qa-engineer": [
+      "tests/focus.unit.test.mjs",
+      "tests/focus.api.spec.mjs",
+      "tests/focus.ui.spec.mjs",
+      "tests/focus.security.spec.mjs",
+      "tests/journey.ui.spec.mjs"
+    ]
+  },
+  "resolved": [
+    "daymark-progress"
+  ],
+  "context_files": [
+    "app/server.mjs",
+    "app/index.html",
+    "app/client.mjs",
+    "app/capture.mjs",
+    "app/composer.mjs",
+    "app/progress.mjs",
+    "app/completion.mjs",
+    "playwright.config.mjs"
+  ]
+}

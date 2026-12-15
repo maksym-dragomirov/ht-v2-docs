@@ -15,7 +15,7 @@ test('[AC-13] rejects invalid done input and leaves the task unchanged', async (
     expect(await response.text()).not.toContain('hacked')
   }
   const list = await (await request.get('/api/tasks')).json()
-  expect(list).toEqual([{ id: milk.id, title: 'milk', area: 'Home', done: false }])
+  expect(list).toEqual([{ id: milk.id, title: 'milk', area: 'Home', done: false, starred: false }])
 })
 
 test('[AC-13] another session cannot change my task', async ({ request, baseURL }) => {
@@ -30,7 +30,7 @@ test('[AC-13] another session cannot change my task', async ({ request, baseURL 
     await other.dispose()
   }
   const list = await (await request.get('/api/tasks')).json()
-  expect(list).toEqual([{ id: milk.id, title: 'milk', area: 'Home', done: false }])
+  expect(list).toEqual([{ id: milk.id, title: 'milk', area: 'Home', done: false, starred: false }])
 })
 
 test('[AC-13] missing and other-session tasks get the same generic 404', async ({ request, baseURL }) => {
@@ -44,7 +44,7 @@ test('[AC-13] missing and other-session tasks get the same generic 404', async (
   } finally {
     await other.dispose()
   }
-  const missing = await request.patch('/api/tasks/999999', { data: { done: true } })
+  const missing = await request.patch('/api/tasks/00000000-0000-4000-8000-000000000000', { data: { done: true } })
   expect(missing.status()).toBe(404)
   expect(await missing.text()).toBe(foreignBody)
 })

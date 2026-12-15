@@ -12,8 +12,8 @@ test('[AC-01] creates a trimmed Home task with the contract shape and reads it b
   const response = await request.post('/api/tasks', { data: { title: '  Milk  ', area: 'Home' } })
   expect(response.status()).toBe(201)
   const task = await response.json()
-  expect(Object.keys(task).sort()).toEqual(['area', 'done', 'id', 'title'])
-  expect(task).toMatchObject({ title: 'Milk', area: 'Home', done: false })
+  expect(Object.keys(task).sort()).toEqual(['area', 'done', 'id', 'starred', 'title'])
+  expect(task).toMatchObject({ title: 'Milk', area: 'Home', done: false, starred: false })
   expect(task.id).toMatch(UUID)
 
   const list = await request.get('/api/tasks')

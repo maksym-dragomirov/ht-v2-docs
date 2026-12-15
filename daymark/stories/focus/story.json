@@ -1,0 +1,76 @@
+{
+  "id": "daymark-focus",
+  "synthetic": true,
+  "title": "Star priorities and work in Focus view",
+  "user": "As a maker with a busy list I want to star and unstar important tasks, then switch between All and Focus. Show only starred tasks in Focus, including completed stars. Provide a useful empty state and a way back. Reload keeps stars. Changing a star never changes completion. Reject invalid flags and prevent cross-browser changes.",
+  "opportunity": "O-03 Surface priority tasks",
+  "hypothesis": "H-03 · Focus may speed up finding a priority",
+  "requirement": "MVP-03 · Star priorities and work in Focus view",
+  "sources": [
+    "S-003 · brief.md"
+  ],
+  "metric": {
+    "name": "Time to find a priority",
+    "baseline": "UNKNOWN — observe current workflow",
+    "target": "UNKNOWN — agree before pilot",
+    "timeframe": "UNKNOWN — schedule pilot",
+    "method": "Observe a scripted activity before and after the change with consenting participants."
+  },
+  "architecture": "Loopback Node server → per-browser in-memory list → vanilla JS. Restart or idle expiry clears the list.",
+  "demo": "Star a task, switch to Focus, remove the star and return to All.",
+  "blockedBy": [
+    "daymark-progress"
+  ],
+  "cases": [
+    {
+      "id": "AC-21",
+      "given": "A mixed list",
+      "when": "I star a task and reload",
+      "then": "Its star persists and the completed state is unchanged",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-22",
+      "given": "Two tasks, one starred",
+      "when": "I enter Focus, remove the last star and return to All",
+      "then": "Only starred rows show in Focus, empty guidance appears and both remain in All",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-23",
+      "given": "An invalid flag or another session",
+      "when": "I try to star a task",
+      "then": "Invalid input or missing task is rejected and owner state is unchanged",
+      "suites": [
+        "unit",
+        "security"
+      ]
+    },
+    {
+      "id": "AC-24",
+      "given": "A 390px wide viewport with four tasks across areas",
+      "when": "I complete one task, star another, reload and enter Focus",
+      "then": "Progress and stars persist, the page fits the viewport and one priority shows",
+      "suites": [
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-25",
+      "given": "A 1120px wide viewport with four tasks across areas",
+      "when": "I complete one task, star another, reload and enter Focus",
+      "then": "Progress and stars persist, the page fits the viewport and one priority shows",
+      "suites": [
+        "ui"
+      ]
+    }
+  ]
+}
