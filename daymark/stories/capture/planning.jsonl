@@ -1,0 +1,4 @@
+{"call": 1, "role": "business-analyst", "model": "haiku", "skills": ["requirements-to-spec"], "chars": 2939}
+{"call": 1, "usage": {"input_tokens": 2, "output_tokens": 1138, "cache_read_input_tokens": 649, "cache_creation_input_tokens": 3368}, "outcome": "returned"}
+{"call": 2, "role": "architect", "model": "haiku", "skills": ["architecture", "design-patterns"], "chars": 6500}
+{"call": 2, "usage": {"input_tokens": 2, "output_tokens": 1104, "cache_read_input_tokens": 2438, "cache_creation_input_tokens": 2726}, "outcome": "returned"}

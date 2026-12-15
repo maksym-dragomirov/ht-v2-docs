@@ -1,0 +1,23 @@
+{
+  "tested": "87bb13945139349f1b15a31f2c59c838ea116de3",
+  "review": "flow-3afe7e16b7ef",
+  "counts": {
+    "unit": 11,
+    "api": 7,
+    "ui": 3,
+    "security": 6
+  },
+  "synthetic": true,
+  "sha256": {
+    "AC-01-1.png": "f691084dc46c9721509579241c49655052d07a5ec4f6a567fd8e1b4bc6a59a59",
+    "AC-02-1.png": "dcd157a257bbec24a442d1994eaf107981e18d1d248ac2a7034964dc303d9a4d",
+    "AC-03-1.png": "f09ff465edca2b6ca08c1ed74f56c554fe536c6ef8d27f87ef4af5dca5d5438f",
+    "AC-03-2.png": "99ca5fbed6e6872f5a647304d5c65484517634159fb8137742b8a60c7ecfd4df",
+    "api.xml": "f9f7e705168646283943e4f2bc29594c6240fe9df3fb727db525aeddba7a53e4",
+    "README.md": "e0a90db012476b7e187e0db3edd1cd589e1b6b2b95d293e99e5fbb97b7d66da6",
+    "review.jsonl": "00c047255381e036bbd549fb03536eb155a73598094b070e79226b290bfd89f8",
+    "security.xml": "4331241371f06b370fca0478bac88028cf494d06f4eba57c05ca34201eefb655",
+    "ui.xml": "fb17224fbf7f2ba986d81adecfbcb9080567d540c3480c3c7099f54e720e79c8",
+    "unit.xml": "aa107ff917dd974d9a90eb3b9934572e7c6d2311a3f5da7c334c446e43381b34"
+  }
+}

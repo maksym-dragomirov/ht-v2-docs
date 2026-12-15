@@ -1,0 +1,5 @@
+{"attempt": 0, "checks": "passed"}
+{"call": 1, "role": "security-reviewer", "model": "haiku", "skills": ["verify-feature", "secure-design"], "chars": 29456}
+{"call": 1, "usage": {"input_tokens": 2, "output_tokens": 4443, "cache_read_input_tokens": 2438, "cache_creation_input_tokens": 13356}, "outcome": "pass"}
+{"call": 2, "role": "code-reviewer", "model": "haiku", "skills": ["verify-feature", "coding-practices", "design-patterns"], "chars": 31138}
+{"call": 2, "usage": {"input_tokens": 2, "output_tokens": 13528, "cache_read_input_tokens": 2438, "cache_creation_input_tokens": 13903}, "outcome": "repair"}

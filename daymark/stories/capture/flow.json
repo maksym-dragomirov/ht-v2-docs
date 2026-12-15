@@ -1,0 +1,26 @@
+{
+  "story": "stories/capture/story.json",
+  "checks": "checks.json",
+  "contract": "app/capture.mjs exports function capture(input) returning null for invalid or exactly {title,area} for valid input. Require plain JSON object with exactly title and area own keys. Trim title before length check 1..80 JS code units, area exact Studio, Home or Errands. app/composer.mjs exports function bindComposer(add). Bind #composer form submit, prevent default. #title and #area inputs. For blank or >80 after trim show \"Enter 1\u201380 characters.\" in #error and do not call add. On valid input await add({title,area}) with trimmed title, clear title and #error, focus title. Disable #add during pending and guard reentry. Catch and display \"Could not save. Try again.\" Keep input for retry. Use textContent. POST /api/tasks JSON {title,area} -> 201 task {id:string UUID,title,area,done:false}, invalid -> 400 {error:\"Invalid task\"}. GET /api/tasks -> 200 array, newest first. UI / label Task, label Area native select Studio default/Home/Errands, button Add task. Alert #error and list #tasks with li per task. No HTML interpretation. All calls same-origin, relative URLs. Each Playwright test starts empty. For another session use playwright.request.newContext({baseURL}) with test fixture baseURL, dispose it. For UI seeding use page.request before goto. No test hooks or mocks. HTML-like test example <b>milk</b>. Node 24 ESM. Unit tests use node:test and node:assert/strict importing ../app/capture.mjs. API, UI and security tests use @playwright/test. Put UI tests ONLY in ui.spec, HTTP tests in api.spec and negative security HTTP cases in security.spec. Tag EVERY required suite with exact [AC-XX] from cases. No unused variables or imports. Capture screenshots automatically via config. No extra dependencies. Respect role paths, produce short idiomatic code.",
+  "files": {
+    "backend-engineer": [
+      "app/capture.mjs"
+    ],
+    "frontend-engineer": [
+      "app/composer.mjs"
+    ],
+    "qa-engineer": [
+      "tests/capture.unit.test.mjs",
+      "tests/capture.api.spec.mjs",
+      "tests/capture.ui.spec.mjs",
+      "tests/capture.security.spec.mjs"
+    ]
+  },
+  "resolved": [],
+  "context_files": [
+    "app/server.mjs",
+    "app/index.html",
+    "app/client.mjs",
+    "playwright.config.mjs"
+  ]
+}
