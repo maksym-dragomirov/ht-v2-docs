@@ -1,0 +1,87 @@
+<testsuites id="" name="" tests="11" failures="0" skipped="0" errors="0" time="8.062529999999999">
+<testsuite name="capture.ui.spec.mjs" timestamp="2026-12-15T13:59:58.846Z" hostname="" tests="3" failures="0" skipped="0" time="2.227" errors="0">
+<testcase name="[AC-01] saves a padded Home task and restores it after reload" classname="capture.ui.spec.mjs" time="1.302">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-01-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-02] recovers after blank and overlong titles" classname="capture.ui.spec.mjs" time="0.421">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-02-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-03] renders HTML-like text literally and keeps it out of another browser" classname="capture.ui.spec.mjs" time="0.504">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-03-1.png]]
+
+[[ATTACHMENT|AC-03-2.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="focus.ui.spec.mjs" timestamp="2026-12-15T13:59:58.846Z" hostname="" tests="4" failures="0" skipped="0" time="2.337" errors="0">
+<testcase name="[AC-21] a starred completed task keeps its state after reload" classname="focus.ui.spec.mjs" time="0.359">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-21-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-22] Focus shows only starred rows and All restores both tasks" classname="focus.ui.spec.mjs" time="0.34">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-22-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-24] Daymark combined story at 390" classname="focus.ui.spec.mjs" time="0.843">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-24-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-25] Daymark combined story at 1120" classname="focus.ui.spec.mjs" time="0.795">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-25-1.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="progress.ui.spec.mjs" timestamp="2026-12-15T13:59:58.846Z" hostname="" tests="4" failures="0" skipped="0" time="1.167" errors="0">
+<testcase name="[AC-11] completed task stays complete after refresh" classname="progress.ui.spec.mjs" time="0.367">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-11-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-12] reopened task returns progress to zero" classname="progress.ui.spec.mjs" time="0.372">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-12-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-14] an empty day has zero progress" classname="progress.ui.spec.mjs" time="0.205">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-14-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-11] repeating a completion keeps one finished task after reload" classname="progress.ui.spec.mjs" time="0.223">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-11-2.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

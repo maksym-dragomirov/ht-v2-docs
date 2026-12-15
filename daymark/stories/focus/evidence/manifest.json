@@ -1,0 +1,33 @@
+{
+  "tested": "c680992a6aa15d9470d2163c1c3411ca0ecb777c",
+  "review": "flow-bd17a945d1e2",
+  "counts": {
+    "unit": 27,
+    "api": 11,
+    "ui": 11,
+    "security": 13
+  },
+  "synthetic": true,
+  "sha256": {
+    "AC-01-1.png": "b933ffa1048e95a9a8474e6fa7ef918d48528672e723a90b8fb037ffddf8b29a",
+    "AC-02-1.png": "dc3065d91e6c0fbc5020a1ba3e87fc9191f16e337c0a6b61b5e7819061454aa9",
+    "AC-03-1.png": "a2795246b30cefd963bbb90cb517d4f34ffd5b045c051d8233220e6abe0709a2",
+    "AC-03-2.png": "2386f75207d5041e02071dde860ed29323d7a4e7c4c974e15a9aaa0d4c54634d",
+    "AC-11-1.png": "c98cd3eef225cea609ae0fca985c7c5dcef6ddd0612392f477f856d7ce216020",
+    "AC-11-2.png": "8fd78256b288397ced56f4ec9f35976bde586f9b22af1728f277fa04fc700a11",
+    "AC-12-1.png": "bc281a30e69dc849c688470786b85ec4b35fe7221720d3cfc0fab11b28a4aa3e",
+    "AC-14-1.png": "2386f75207d5041e02071dde860ed29323d7a4e7c4c974e15a9aaa0d4c54634d",
+    "AC-21-1.png": "19ffecd8a805e24a8bbe43e336c9b48462f472364c790764606b47030cdca69b",
+    "AC-22-1.png": "e0fc08c3eac4fe737932d3ebbb69e43b86d879a18a37e2254fa997f95ce04c3c",
+    "AC-24-1.png": "27997bccfb4315154eedfaa64b1bb77c86f9d1f7e678fe685f26c538fa163718",
+    "AC-24-all.png": "cb3892edae66ef598978b2c0a1de84d6b5e868fde63b3eab44597a2728804a62",
+    "AC-25-1.png": "f03632ecd72231a526f27528b52f65a479df3a9a4862f7560241bb35721b4626",
+    "AC-25-all.png": "41db9b8d4b1e95758ba06db15d3734af52c012421fc94228cc9d41c44d2f13b9",
+    "api.xml": "9a14b58a893fae71ea17a6db461547440854690e85df66f30aeed5b30d8a2d03",
+    "README.md": "5853e9bcabff582b6c2f9d4d933e3cce93d75c560f2b49c1b6cebe82cd0213c1",
+    "review.jsonl": "9f79623bc4979d9f4c8dd3a723293a5006c9643ea37c785432df0c69735f9b7f",
+    "security.xml": "b2b518a4ff0b564296d2727a389066cb87e63f5ad9394ae64b064badf4ed9e32",
+    "ui.xml": "9b48e59ee32b9df4f2bbe808672d62618660f9185de4b0b43b795261ccaa100a",
+    "unit.xml": "d2df4d8666b2a641c473338f7e9b60855e9dc5f2fb37ccafc65ead83914af45e"
+  }
+}

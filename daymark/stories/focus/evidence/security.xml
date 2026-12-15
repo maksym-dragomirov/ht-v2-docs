@@ -1,0 +1,34 @@
+<testsuites id="" name="" tests="13" failures="0" skipped="0" errors="0" time="1.3062330000000002">
+<testsuite name="capture.security.spec.mjs" timestamp="2026-12-15T14:00:07.578Z" hostname="" tests="6" failures="0" skipped="0" time="0.11" errors="0">
+<testcase name="[AC-02] rejects extra key and saves nothing" classname="capture.security.spec.mjs" time="0.038">
+</testcase>
+<testcase name="[AC-02] rejects missing area and saves nothing" classname="capture.security.spec.mjs" time="0.014">
+</testcase>
+<testcase name="[AC-02] rejects non-string title and saves nothing" classname="capture.security.spec.mjs" time="0.014">
+</testcase>
+<testcase name="[AC-02] rejects array body and saves nothing" classname="capture.security.spec.mjs" time="0.015">
+</testcase>
+<testcase name="[AC-02] rejects uppercase area and saves nothing" classname="capture.security.spec.mjs" time="0.009">
+</testcase>
+<testcase name="[AC-03] stores HTML-like text literally and keeps it out of another session" classname="capture.security.spec.mjs" time="0.02">
+</testcase>
+</testsuite>
+<testsuite name="focus.security.spec.mjs" timestamp="2026-12-15T14:00:07.578Z" hostname="" tests="4" failures="0" skipped="0" time="0.056" errors="0">
+<testcase name="[AC-23] rejects non-boolean starred flags and leaves the task unchanged" classname="focus.security.spec.mjs" time="0.015">
+</testcase>
+<testcase name="[AC-23] rejects starring a missing task" classname="focus.security.spec.mjs" time="0.015">
+</testcase>
+<testcase name="[AC-23] another session cannot star a task and the owner state is unchanged" classname="focus.security.spec.mjs" time="0.016">
+</testcase>
+<testcase name="[AC-23] one patch cannot change both completion and priority" classname="focus.security.spec.mjs" time="0.01">
+</testcase>
+</testsuite>
+<testsuite name="progress.security.spec.mjs" timestamp="2026-12-15T14:00:07.578Z" hostname="" tests="3" failures="0" skipped="0" time="0.061" errors="0">
+<testcase name="[AC-13] rejects invalid done input and leaves the task unchanged" classname="progress.security.spec.mjs" time="0.024">
+</testcase>
+<testcase name="[AC-13] another session cannot change my task" classname="progress.security.spec.mjs" time="0.024">
+</testcase>
+<testcase name="[AC-13] missing and other-session tasks get the same generic 404" classname="progress.security.spec.mjs" time="0.013">
+</testcase>
+</testsuite>
+</testsuites>
