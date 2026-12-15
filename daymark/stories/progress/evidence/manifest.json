@@ -1,0 +1,27 @@
+{
+  "tested": "bbefa16f2c26e55f75c022bc4d5c81c308a073a6",
+  "review": "flow-5abfed988116",
+  "counts": {
+    "unit": 18,
+    "api": 9,
+    "ui": 7,
+    "security": 9
+  },
+  "synthetic": true,
+  "sha256": {
+    "AC-01-1.png": "8b4e5b72724807f53e3c0db44f27ea5f2fed75bf73cbf143ee8e84c3445f6b76",
+    "AC-02-1.png": "04b925de33b223ca1f0e820cf21b8418f0401a702afd33fc631fd6a1e4a438a7",
+    "AC-03-1.png": "d893a144fff3ec9fbf6dffc26450cc839231120bea1c574fa63938def617542f",
+    "AC-03-2.png": "7126dfbb0138201a4ce5308dd96984b700143ca80dab510fbaf1d4b631da1799",
+    "AC-11-1.png": "00e18645f255fc20ddbf1782f669de80bec8bd5205ec9c12803fa333111bc0d7",
+    "AC-11-2.png": "3a7bfb86c5d2137e6c067c3469be5849d3432e7de51aaba23cbb55a18f7d9c4f",
+    "AC-12-1.png": "9f4a847af2d7e6338caf0548d2a43fecaa95f7e6ad20444002cf93b0e7dff84d",
+    "AC-14-1.png": "7126dfbb0138201a4ce5308dd96984b700143ca80dab510fbaf1d4b631da1799",
+    "api.xml": "6ccf5e4cc8cee95536ca727bba50f457df93a2e71905bdb3feb4360c6a7b846a",
+    "README.md": "43863c72a7a13b686cb4fd14ee34f0247871730dba694336c78e01241ddb4a76",
+    "review.jsonl": "5643d120787e1658ca716fe2820016304d29f9e57baf1e7c81c81434461cecc7",
+    "security.xml": "2f579cd3d1ac9b99d7df8759c3abb848a251d5d4c0f2381d1cae10458e904210",
+    "ui.xml": "1628ffb70a0c8b1758822d3d6fd9c2fcfddf8d8ca1fe67f2a464ec47744ab165",
+    "unit.xml": "89c7d404fc3c6993068cb878b8cbab313094de27ade5a3a1befc4067c426337d"
+  }
+}
