@@ -1,0 +1,32 @@
+{
+  "provider": "claude",
+  "models": {
+    "business-analyst": "haiku",
+    "architect": "haiku",
+    "backend-engineer": "haiku",
+    "frontend-engineer": "haiku",
+    "qa-engineer": "haiku",
+    "security-reviewer": "haiku",
+    "code-reviewer": "haiku"
+  },
+  "max_calls": 12,
+  "max_repairs": 2,
+  "max_input_chars": 45000,
+  "story_calls": 16,
+  "story_output_tokens": 65000,
+  "role_output_tokens": {
+    "business-analyst": 24000,
+    "architect": 24000,
+    "backend-engineer": 28000,
+    "frontend-engineer": 28000,
+    "qa-engineer": 32000,
+    "security-reviewer": 20000,
+    "code-reviewer": 20000
+  },
+  "escalation": {
+    "backend-engineer": "sonnet",
+    "frontend-engineer": "sonnet",
+    "qa-engineer": "sonnet"
+  },
+  "disable_thinking": true
+}
