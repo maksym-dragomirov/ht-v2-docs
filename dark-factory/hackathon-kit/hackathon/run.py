@@ -49,7 +49,7 @@ def validate(s):
     require(suites == set(SUITES), "Story needs unit, api, ui and security coverage")
 
 
-def check_approvals(story, path):
+def check_approvals(story, path, through='B'):
     if story["synthetic"]:
         return
     gates = json.loads(path.read_text(encoding="utf-8-sig"))
@@ -64,6 +64,8 @@ def check_approvals(story, path):
         document = (path.parent / entry["file"]).read_bytes()
         require(document.strip() and hashlib.sha256(document).hexdigest() == entry["sha256"],
                 f"Gate {gate} document missing or changed")
+        if gate == "A" and through == "A":
+            return
     require(dates["B"] >= dates["A"], "Gate B predates A")
 
 
@@ -138,6 +140,9 @@ def execute(key, command, folder):
     args = [a.replace("{xml}", str(report)).replace("{out}", str(folder)) for a in command]
     args[0] = sys.executable if args[0] == "{python}" else shutil.which(args[0]) or args[0]
     env = dict(os.environ, PROOF_DIR=str(folder), PROOF_SUITE=key, CI="true")
+    for secret in ("ATLASSIAN_API_TOKEN", "ATLASSIAN_EMAIL", "GH_TOKEN", "GITHUB_TOKEN",
+                   "ANTHROPIC_API_KEY", "OPENAI_API_KEY"):
+        env.pop(secret, None)
     with (folder / (key + ".log")).open("wb") as log:
         proc = subprocess.run(args, stdout=log, stderr=subprocess.STDOUT, env=env,
                               stdin=subprocess.DEVNULL, timeout=300, check=False)

@@ -1,22 +1,69 @@
-# Dark Factory · Hackathon edition
+# Dark Factory
 
-Turn a brief into a demoable, tested feature. One AI delivery lead loads six short guides as needed. People approve the business case, the design and the release. A local runner gathers proof for the reviewer.
+A portable delivery workflow for one full-stack story at a time. Seven role prompts run in separate model processes. A Python coordinator controls file ownership, approval checkpoints, verification, up to two repairs and a local PR draft. Publishing is explicit.
 
-**[Start here](hackathon-kit/README.md)** · [Skill](hackathon-kit/hackathon/SKILL.md) · [Research](hackathon-kit/research.md) · [Testing and reviewer matrix](RESULTS.md)
+**[How to use it](orchestrator/workflow.md)** · **[Agent prompts](agents/)** · **[Skills](skills/)** · [Model routing](orchestrator/model-routing.yaml) · [Verification](quality-gates/README.md) · [Shuttle demo](hackathon-kit/README.md)
 
 ```mermaid
-flowchart LR
-  I[Business inputs] --> A{Gate A}
-  A -->|PM + customer representative| T[Technical plan]
-  T --> B{Gate B}
-  B -->|Tech lead + PM| S[Spec and cases]
-  S --> J[Local story or Jira]
-  J --> F[Backend + frontend]
-  F --> Q[QA + security]
-  Q -->|Repair twice at most| F
-  Q -->|Evidence| P[Draft PR]
-  P --> H[Human review and demo]
+flowchart TD
+    C[Confluence snapshot or local brief] --> A[Business analyst]
+    A --> GA{Human Gate A}
+    GA -->|Approved| B[Architect]
+    B --> GB{Human Gate B}
+    GB -->|Approved| S[Story, spec, plan, tasks]
+    S --> J[Local ticket or authorized Jira sync]
+    J --> Q[QA writes tests]
+    Q --> BE[Backend]
+    BE --> FE[Frontend]
+    FE --> V[Nine automated checks]
+    V -->|Pass| R[Security reviewer and code reviewer]
+    V -->|Failure| X{Budget remains?}
+    R -->|Specific repair| X
+    X -->|Yes| BE
+    X -->|No| H[Human review]
+    R -->|Both pass| P[Hashed proof and PR draft]
+    P --> H
 ```
+
+## Try the workflow
+
+Keep the entire `dark-factory/` directory together. Run these commands from that directory with Python 3.11+. No credentials, model or browser are needed for the offline tests.
+
+```sh
+python factory.py --help
+python -m unittest discover -s tests -v
+python -m unittest discover -s hackathon-kit/tests -v
+python factory.py jira hackathon-kit/demo/story.json
+```
+
+The first suite includes a deterministic multi-process repair exercise with simulated checks and external services. The final command previews a Jira story without creating anything.
+
+### Live five-agent rehearsal
+
+Use Node 24, npm, Chromium and a signed-in Claude CLI. This optional exercise makes paid or quota-consuming Haiku calls on synthetic data. It installs the locked demo dependencies in a temporary folder, introduces an exact-capacity defect, checks for a failing unit test and delegates the repair. Before running generated code it requires the owned files to match the trusted fixture. It runs both reviewers and saves a short event record under `.delivery/`. Model output can vary.
+
+```sh
+cd hackathon-kit/demo
+npm ci --ignore-scripts --no-audit
+npx playwright install chromium
+cd ../..
+python tests/live_rehearsal.py
+```
+
+### Use a real story
+
+From a disposable app checkout, point the [coordinator](factory.py) at a redacted brief. Follow the [setup, approvals and command examples](orchestrator/workflow.md). Existing applications supply their own trusted commands and paths. Keep any credentials outside model context. Review application code and tests in isolation before trusting their execution.
+
+| Component | Purpose |
+|---|---|
+| [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) | Host guidance for this directory |
+| [orchestrator](orchestrator/) | Dispatch, model selection, call budgets, evidence and repair decisions |
+| [agents](agents/) and [skills](skills/) | Seven role prompts and six reusable tasks. Only the assigned instructions are loaded. |
+| [integrations](integrations/README.md) | Confluence import, Jira publication and GitHub draft creation |
+| [quality-gates](quality-gates/README.md) | Verification policy and artifact integrity |
+| [hackathon-kit](hackathon-kit/) | Original standalone verification runner, demo, reports and adapter contract |
+
+The CLI dispatches these files directly. Host-specific agent registration is optional. No background service, shared model history, scheduled task, real customer inputs or credential store is bundled.
 
 ## See what the judges see
 
@@ -24,27 +71,10 @@ flowchart LR
 |---|---|
 | ![Shuttle demo with a successful capacity check](hackathon-kit/sample-proof/ui-results/ui--AC-01-whole-group-fits/test-finished-1.png) | [Synthetic brief](hackathon-kit/demo/brief.md) → [story and cases](hackathon-kit/demo/story.json) → [Jira draft](hackathon-kit/sample-proof/jira.md) → [PR and case matrix](hackathon-kit/sample-proof/pr.md) → [Playwright report](hackathon-kit/sample-proof/ui-html/index.html). Extract the whole folder to view the HTML with screenshots. |
 
-To try your own project, copy `hackathon-kit/hackathon/` into the assistant's skills folder or point it at SKILL.md. Give it redacted inputs. Use the [starter prompt](hackathon-kit/README.md#start-with-your-own-idea) and [approval format](hackathon-kit/hackathon/references/contract.md#recorded-approvals-for-real-stories). The demo uses Node, the proof collector uses Python and your application uses your team's stack.
 
-## Run locally
+## Optional Docker rehearsal for the standalone verifier
 
-In this repository run `cd dark-factory` first. The commands below use the factory directory as their working directory.
-
-With Node 24, Python 3.11+ and npm installed, run the following in a terminal. The test command starts and stops the application. Start the server yourself only after testing.
-
-```sh
-cd hackathon-kit/demo
-npm ci --ignore-scripts --no-audit
-npx playwright install chromium
-python ../hackathon/run.py verify story.json checks.json
-npm start
-```
-
-Open [the live demo](http://127.0.0.1:43179). Enter 4, then 5, then 2. Compare the retry to AC-02. Stop with Ctrl+C. The demo has no persistent state. Use [the two-minute presentation guide](hackathon-kit/hackathon/references/present.md).
-
-## Optional Docker rehearsal
-
-Use a Linux container engine from the factory directory. The build downloads Node packages and Chromium and runs the runner's regression tests. The default container command runs the nine demo checks. The advisory check needs network access. The build context excludes customer inputs and Git history. Use the container with this trusted sample only. See [Playwright's Docker guidance](https://playwright.dev/docs/docker).
+Use a Linux container engine from the factory directory. The build downloads Node packages and Chromium and runs the runner's regression tests. The image omits model providers and publication adapters. The default container command runs the nine demo checks. The advisory check needs network access. The build context excludes customer inputs and Git history. Use the container with this trusted sample only. See [Playwright's Docker guidance](https://playwright.dev/docs/docker).
 
 ```sh
 docker build -t hackathon-factory:local .
@@ -59,13 +89,7 @@ Inspect the exit status of the test container and open the newest `proof/<run>/p
 docker run --rm --init -e DEMO_CONTAINER=1 -p 127.0.0.1:43179:43179 hackathon-factory:local node app/server.mjs
 ```
 
-## Boundaries
 
-| Automated | Assistant and team |
-|---|---|
-| Validate story fields, approval records for real stories and document hashes | Confirm actual written consent, scope, user evidence and complete business case coverage |
-| Run nine checks, parse fresh JUnit, map passing cases, require browser HTML | Select meaningful assertions, real security scanners and independent scenarios |
-| Prepare local Jira and PR Markdown | Configure the [Jira connector](hackathon-kit/hackathon/references/queue.md), authorize publication and verify remote links |
-| Record Git revision when available | Require clean CI proof at the reviewed revision and human release approval |
+## Evidence and limits
 
-Only the kit and its synthetic example belong on this branch. Use a separate app checkout for customer work. No shared API keys, real Jira projects or deployment credentials are included.
+The [earlier evaluation](RESULTS.md) and [research](hackathon-kit/research.md) explain the starting point. The [test instructions](tests/README.md) describe what the current checks establish. Application language is independent of the Python coordinator. The example uses Node. The full-stack profile currently requires four test suites. A clean rehearsal does not establish production security, real-world business benefit or human identity.
