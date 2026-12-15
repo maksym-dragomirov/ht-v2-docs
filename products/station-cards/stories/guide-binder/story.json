@@ -1,0 +1,77 @@
+{
+  "id": "guide-binder",
+  "synthetic": true,
+  "title": "Search a station's guide and count a repeat question answered by a sheet",
+  "user": "As a hall responsible I can search a station's guide while a newcomer waits, open a printed sheet from the search so that it counts as a repeat ask for the hall and month, and write a new question down when nothing matches.",
+  "opportunity": "P-05 · The same questions reach the veteran every season because guidance at the bench is hard to find and use",
+  "hypothesis": "H-E6-3 · If the responsible can find a printed sheet in seconds and the repeat is counted, more repeat questions are answered from the binder and fewer reach the veteran.",
+  "requirement": "US-606 search every typed word, case ignored, over the question and answer in every stored language, on the server; with no match say so and copy the search into an empty new-question field. US-607 \"Already in the binder: show the sheet\" adds 1 to the hall's repeat asks for the month and stores nothing about who asked.",
+  "sources": [
+    "S-E6-1 · prototype/stories/E6-station-guide.md",
+    "S-E6-2 · prototype/repeat_interruptions/business_requirements.md, sections 4 and 5",
+    "S-E6-3 · prototype/requirements.md, FR-GUIDE-01..10, BR-15..19"
+  ],
+  "metric": {
+    "name": "Repeat asks answered by a printed sheet, per hall and month",
+    "baseline": "UNKNOWN — needs the first month of counts",
+    "target": "UNKNOWN — needs the team",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Read guide_ask_count (repeat) per hall and month."
+  },
+  "architecture": "Hash-router binder page with live server-side search → JSON API on SQLite; embeds the new-question panel from the guide-ask slice; counts live in guide_ask_count (hall and month only).",
+  "demo": "On Flashing I type \"cable\": two sheets remain; I press \"Already in the binder: show the sheet\" and the hall's repeat count goes from 9 to 10; \"after flashing\" finds nothing, says so and copies the text into the new-question field.",
+  "blockedBy": [
+    "guide-ask"
+  ],
+  "cases": [
+    {
+      "id": "AC-6061",
+      "given": "the guide search and Flashing (station 4, languages en, pl, uk)",
+      "when": "searchWords and matchesAll are called and GET /api/stations/4/guide?q=... is read as santa",
+      "then": "searchWords(\"  Cable  DRAWER \") is [\"cable\",\"drawer\"]; \"cable\" returns exactly questions 1 and 2; \"CABLE drawer\" returns only question 1 (every word must match); \"szufladzie\" and \"Kable\" return question 1 (stored Polish text, any language, case ignored); no q returns all 6 questions",
+      "suites": [
+        "unit",
+        "api"
+      ]
+    },
+    {
+      "id": "AC-6062",
+      "given": "the binder page of Flashing",
+      "when": "the search \"after flashing\" is typed",
+      "then": "the list is empty, \"Not in the binder. Write the new question down below.\" shows (search-none) and the text \"after flashing\" is copied into the empty field-question-en of the new-question panel; once the user has typed in that field a later search does not overwrite it; the API answers an empty questions list",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6063",
+      "given": "Flashing (6 questions: 1 open, 1 closed, 4 printed) and Lathe (station 11, no question)",
+      "when": "the binder page opens, and the Polish language tab is chosen",
+      "then": "the groups read \"Open: waiting for the veteran (1)\", \"Closed: answered, to be printed (1)\" and \"Printed: in the binder (4)\"; each row shows the question, state badge, \"<topic> · checked by the <role>, <date>\" and the answer; the Polish tab shows the stored Polish question; printed rows have the repeat button, the closed row a print link to #/stations/4/guide/print?question=5, every row an answer link; link-guide-review and print-binder are present; on Lathe every group says \"None.\" and print-binder is disabled",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6071",
+      "given": "Electronics at repeat 9 and new 2 asks for 2026-12, the clock frozen at 2026-12-15T10:00:00Z, printed question 1 at Flashing",
+      "when": "\"Already in the binder: show the sheet\" is pressed for question 1 (UI) and again by API for question 2; open question 6 and closed question 5 are tried",
+      "then": "Electronics repeat goes 9 -> 10 -> 11 and new stays 2 (GET /api/guide/ask-counts as santa); the page shows \"Counted as \"already in the binder\". Show the newcomer the sheet \"Where are the spare programmer cables?\" under \"Places and materials\".\" (banner-repeat); questions 5 and 6 are refused with 409 \"Only a printed sheet can be shown as already in the binder.\" and nothing is counted",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6072",
+      "given": "the routes of this slice",
+      "when": "board-changer, anyone, a hall responsible of hall 2 (for station 4) and a halls-admin (for ask-counts) call them",
+      "then": "the answer is 403 {\"error\":\"Forbidden\"}; a question of another station is 404 {\"error\":\"Question not found\"}; the repeat response has exactly the keys counted, sheet, message and sheet exactly id, topic, question; no list or repeat response carries an author, asker, shift or time field",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
