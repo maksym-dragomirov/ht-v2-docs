@@ -25,10 +25,14 @@ test('[AC-02] recovers after blank and overlong titles', async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveText('Enter 1–80 characters.')
   await expect(page.getByRole('listitem')).toHaveCount(0)
 
+  await page.reload()
+  await expect(submit).toBeEnabled()
+  await expect(page.locator('#error')).toHaveText('')
   await title.fill('a'.repeat(81))
   await submit.click()
   await expect(page.getByRole('alert')).toHaveText('Enter 1–80 characters.')
 
+  await expect(page.getByRole('listitem')).toHaveCount(0)
   await title.fill('Milk')
   await submit.click()
   await expect(page.getByRole('listitem').filter({ hasText: 'Milk' })).toBeVisible()
