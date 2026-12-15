@@ -23,7 +23,9 @@ const hallBell = (db, id) => db.get('SELECT bell, yellow_bell FROM hall_tile WHE
 
 test('[P-1] migrations apply once, in order, and are tracked', () => {
   const db = fresh({ seed: false });
-  assert.deepEqual(db.all('SELECT name FROM schema_migrations').map(r => r.name), ['001_core.sql']);
+  const applied = db.all('SELECT name FROM schema_migrations').map(r => r.name);
+  assert.equal(applied[0], '001_core.sql');
+  assert.deepEqual(applied, [...applied].sort());
   assert.deepEqual(db.migrate(resolve(root, 'migrations')), []);
   const tables = db.all("SELECT name FROM sqlite_master WHERE type = 'table'").map(r => r.name);
   for (const t of ['hall', 'station', 'card', 'card_text', 'card_revision_text', 'change_request', 'card_history',

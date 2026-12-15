@@ -2,7 +2,7 @@ import js from '@eslint/js';
 
 const read = names => Object.fromEntries(names.split(' ').map(n => [n, 'readonly']));
 const node = read('process Buffer URL URLSearchParams console fetch AbortController TextDecoder TextEncoder setTimeout clearTimeout setInterval clearInterval structuredClone');
-const browser = read('document window fetch Intl FormData console AbortController Node Event HTMLElement location history sessionStorage localStorage URL URLSearchParams setTimeout clearTimeout requestAnimationFrame matchMedia');
+const browser = read('document window fetch Intl FormData console AbortController Node Event HTMLElement location history sessionStorage localStorage URL URLSearchParams setTimeout clearTimeout requestAnimationFrame matchMedia CustomEvent navigator alert confirm');
 
 export default [
   js.configs.recommended,

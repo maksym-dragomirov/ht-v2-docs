@@ -60,7 +60,7 @@ function renderNav() {
     .sort((a, b) => a.nav.order - b.nav.order);
   mount(navEl, items.map(p => {
     const count = counts.get(p.id);
-    const label = count === undefined || count === null ? p.nav.label : `${p.nav.label} (${count})`;
+    const label = !count ? p.nav.label : `${p.nav.label} (${count})`;
     return h('a', { href: p.nav.href ?? '#' + [].concat(p.route)[0], testid: `nav-${p.id}`, 'aria-current': p === current ? 'page' : null }, label);
   }));
   return items;
@@ -111,6 +111,7 @@ async function route() {
   } catch (e) {
     if (mine !== token) return;
     if (e instanceof ApiError && e.status === 403) { forbidden(hash); return; }
+    if (e instanceof ApiError && e.status === 404) { notFound(); return; }
     mount(el, errorBox(e, 'page-error'));
   }
   if (mine !== token) return;
