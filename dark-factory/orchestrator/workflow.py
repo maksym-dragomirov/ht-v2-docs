@@ -8,6 +8,7 @@ import uuid
 from dispatch import BUILDERS, REVIEWERS, Session, load, read, require, save
 import run as gates
 from review import assess
+import recovery
 from evidence import digest, proof_files
 
 
@@ -102,16 +103,28 @@ def build(session, role, files, context):
     allowed = sorted(set(files) & set(context["editable"]))
     instruction = ("Return edits only for " + json.dumps(allowed) + ". Empty files object if already correct."
                    if allowed else "Read-only assignment. Inspect the files and return files={} with a brief summary. Do not edit.")
+    append = {name for name in allowed if role == recovery.QA and files[name].exists()}
+    if append:
+        instruction += (" APPEND MODE for " + json.dumps(sorted(append)) +
+                        ". Return ONLY the extra test code for these keys, appended verbatim by the runner."
+                        " Never repeat existing code or imports. Add separate tests even when an existing"
+                        " table could be extended. You cannot edit existing tests.")
+    instruction += " Focus on the required cases only. Prefer table-driven examples. Use at most 35 lines per file where practical. One sentence handoff."
     answer = session.ask(role, instruction,
                          {**context, "owned": contents(files)},
-                         '{"files":{"relative/path":"complete new text"},"summary":"short handoff"}')
+                         '{"files":{"relative/path":"new text or append-only suffix"},"summary":"short handoff"}')
     edits = answer["files"]
     require(type(edits) is dict and edits.keys() <= set(allowed), "Write outside assigned paths")
     require(all(isinstance(v, str) and v.strip() for v in edits.values()), "Empty edit")
     gates.fields(answer, 'summary')
+    for name in append.intersection(edits):
+        require(not read(files[name]).strip() or read(files[name]).strip() not in edits[name],
+                "Append only new tests, never repeat a locked test file")
     for name, data in edits.items():
         files[name].parent.mkdir(parents=True, exist_ok=True)
-        files[name].write_text(data, encoding="utf-8")
+        with files[name].open("a" if name in append else "w", encoding="utf-8") as out:
+            separator = "\n" if name in append and not read(files[name]).endswith("\n") else ""
+            out.write(separator + data)
     session.record(role=role, changed=list(edits))
     return str(answer["summary"])[:600]
 
@@ -138,7 +151,7 @@ def diagnostics(folder, summary):
     return "\n".join(failures + rows)[:1500]
 
 
-def deliver(session, job_path, rehearsal=False, review_only=False):
+def deliver(session, job_path, rehearsal=False, review_only=False, resume=None):
     job = load(job_path)
     source, checks = Path(job["story"]), Path(job["checks"])
     story, commands = load(source), load(checks)
@@ -162,19 +175,21 @@ def deliver(session, job_path, rehearsal=False, review_only=False):
     context = {"story": story, "contract": job["contract"], "reference": contents(reference),
                "editable": editable}
     context["review_files"] = job.get("review_files", {})
-    previous = None
-    feedback = ""
-    repair_tests = False
-    for attempt in range(session.repairs + 1):
+    routes = job.get("repair_routes", {})
+    recovery.validate_routes(routes, editable)
+    paths = {name: p for files in owners.values() for name, p in files.items()}
+    tracked = protected.union(paths.values())
+    state = dict(stage="running", attempt=0, targets=editable, done=[], feedback="",
+                 handoff="", previous=None, last_repair=[])
+    if resume:
+        require(not review_only, "Cannot resume a read-only review")
+        state = recovery.restore(resume, tracked, editable, session.repairs)
+        session.record(resumed=Path(resume).name)
+    previous = state["previous"]
+    for attempt in range(state["attempt"], session.repairs + 1):
         if not review_only:
-            if attempt == 0 or repair_tests:
-                build(session, "qa-engineer", owners["qa-engineer"], {**context, "feedback": feedback})
-            repair_tests = False
-            note = build(session, "backend-engineer", owners["backend-engineer"],
-                         {**context, "feedback": feedback})
-            build(session, "frontend-engineer", owners["frontend-engineer"],
-                  {**context, "service_handoff": note, "feedback": feedback})
-        paths = {name: p for files in owners.values() for name, p in files.items()}
+            recovery.checkpoint(session.folder, state, tracked)
+            recovery.build_targets(session, state, owners, context, build, tracked)
         require(all(p.is_file() for p in paths.values()), "An owned file is missing")
         before = {p: digest(p) for p in paths.values()}
         folder = session.folder / f"attempt-{attempt}"
@@ -187,22 +202,30 @@ def deliver(session, job_path, rehearsal=False, review_only=False):
         summary = read(folder / "pr.md")
         if failed:
             feedback = diagnostics(folder, summary)
+            lint_files = set()
+            feedback += recovery.lint_hints(folder, paths, lint_files)
+            targets = (recovery.route(summary, owners, editable, routes, lint_files)
+                       if not review_only and attempt < session.repairs else [])
         else:
             previous = assess(session, context, contents(paths), summary, previous)
             decisions = previous["decisions"]
             feedback = previous["feedback"]
-            repair_tests = bool(set(previous["targets"]).intersection(owners["qa-engineer"]))
+            targets = previous["targets"]
             session.record(attempt=attempt, findings=previous["findings"])
             if not feedback:
                 require(all(digest(p) == h for p, h in {**initial, **before}.items()),
                         "Inputs changed during review")
                 for row in previous["findings"]:
                     summary += f"\n- Advisory · {row['case']} · {row['path']} · {row['evidence']}\n"
+                if not review_only:
+                    recovery.checkpoint(session.folder, dict(state, stage="passed"), tracked)
                 finish(session, folder, story, decisions, summary, review_only)
                 return
         if review_only or attempt >= session.repairs:
             raise ValueError("Needs human review: " + feedback)
-        session.record(next="repair", attempt=attempt + 1)
+        state.update(attempt=attempt + 1, feedback=feedback, targets=targets, previous=previous,
+                     last_repair=state["done"] if attempt else [], done=[])
+        session.record(next="repair", attempt=attempt + 1, targets=targets)
 
 
 def finish(session, folder, story, decisions, summary, review_only):

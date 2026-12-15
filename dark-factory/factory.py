@@ -1,5 +1,6 @@
 """Portable factory entry point. Run from the application workspace."""
 import argparse
+from contextlib import contextmanager
 from pathlib import Path
 import subprocess
 import sys
@@ -16,6 +17,16 @@ import github
 import jira
 
 
+@contextmanager
+def session_boundary(session):
+    try:
+        yield
+    except Exception as exc:
+        # Keep raw provider and test errors out of shared event logs.
+        session.record(stopped=type(exc).__name__, intervention_required=True)
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
@@ -25,6 +36,12 @@ def main():
         command.add_argument("--routing", type=Path, default=ROOT / "orchestrator/model-routing.yaml")
         if name != "prepare":
             command.add_argument("--rehearsal", action="store_true")
+    init = commands.add_parser("init", help="Compile a reviewed project adapter into a flow")
+    init.add_argument("feature", type=Path)
+    init.add_argument("adapter", type=Path)
+    commands.choices["run"].add_argument("--resume", type=Path, help="Local interrupted flow folder")
+    commands.choices["review"].add_argument("--publish-with", type=Path,
+        help="After fresh real review, open a draft using these explicit GitHub settings")
     meter = commands.add_parser("usage", help="Show cumulative provider counters for a feature folder")
     meter.add_argument("path", type=Path)
     pull = commands.add_parser("confluence", help="Download a single page for local redaction")
@@ -62,14 +79,26 @@ def main():
         require(args.repo and args.base and args.head and args.evidence, "Missing publication target")
         print(github.publish(args.path, args.repo, args.base, args.head, args.evidence, args.jira))
         return
+    if args.action == "init":
+        from adapter import initialize
+        return print(initialize(args.feature, args.adapter))
     if args.action == "usage":
         return print(json.dumps(usage.totals(ledger_for(args.path)), indent=2))
     feature = args.path if args.action == "prepare" else Path(load(args.path)["story"]).parent
+    publish = getattr(args, "publish_with", None)
+    if publish:
+        require(not args.rehearsal, "Do not publish rehearsal results")
+        target = load(publish)
+        gates.fields(target, "repo base head evidence")
     session = new_session(args.routing, feature)
     if args.action == "prepare":
         prepare(session, args.path)
     else:
-        deliver(session, args.path, args.rehearsal, args.action == "review")
+        with session_boundary(session):
+            deliver(session, args.path, args.rehearsal, args.action == "review", getattr(args, "resume", None))
+        if publish:
+            print(github.publish(session.folder, target["repo"], target["base"], target["head"],
+                                 target["evidence"], target.get("jira")))
 
 
 if __name__ == "__main__":

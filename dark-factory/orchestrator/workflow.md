@@ -25,7 +25,7 @@ python dark-factory/factory.py prepare specs/seat
 
 ## 3. Configure the application
 
-Create `flow.json` in the app. Adapt these paths and replace the illustrative contract with your approved Gate B decisions.
+Generate a job with the [adapter initializer](adapter.md) or create `flow.json` in the app. Adapt these paths and replace the illustrative contract with your approved Gate B decisions.
 
 ```json
 {
@@ -54,8 +54,8 @@ python dark-factory/factory.py review flow.json
 
 - **Run** gives QA the cases and its test files before the builders see the slice. Backend and frontend workers each return full contents for changed owned files. Only a short service handoff crosses that boundary.
 - **Verify** runs the nine commands on each attempt. A failed gate returns failing case names and a short diagnostic, never raw logs. Reviewers independently receive the selected files, contract and passing matrix. Neither gets the other's verdict. Both must pass. See [severity, evidence and advisory findings](review.md).
-- **Repair** returns failures to the builders up to twice. QA edits again only when a reviewer explicitly requests a test correction. Inspect test changes for weakened assertions. A blocked review, invalid output, stale document, budget limit or unresolved dependency stops the run. Failed attempts retain local reports.
+- **Repair** returns failures to the builders up to twice. QA can append missing coverage. Locked tests are never replaced. See [targeted repairs and checkpoints](recovery.md). A blocked review, invalid output, stale document, budget limit or unresolved dependency stops the run. Failed attempts retain local reports.
 - **Review** runs checks and two fresh reviewers without implementation edits or automatic repairs. Use it after an authorized commit on a clean checkout. Use `--rehearsal` only with synthetic stories. Synthetic evidence is rejected for publication.
 - **Publish** requires explicit authority. Review the successful folder, verify the approved commit was pushed and follow [the connector instructions](../integrations/README.md). A run never commits, pushes, merges or deploys.
 
-For a stopped build inspect the local run folder, review edits and correct the blocker before starting again. Each invocation gets fresh evidence. The [story budget](budgets.md) spans invocations for the same feature folder. Inspect it with `python dark-factory/factory.py usage specs/seat`. Preparation resumes at the approved document. Build runs restart from current files.
+For a stopped build inspect the local run folder, review edits and correct the blocker before starting again. Each invocation gets fresh evidence. The [story budget](budgets.md) spans invocations for the same feature folder. Inspect it with `python dark-factory/factory.py usage specs/seat`. Preparation resumes at the approved document. A fresh build starts from the current files. Pass `--resume .delivery/flow-EXAMPLE` to restore completed builders from an interrupted run. For explicitly authorized publication, a clean real review accepts [`--publish-with target.json`](recovery.md#optional-draft-creation).

@@ -187,11 +187,11 @@ class Flow(unittest.TestCase):
                          "verify":"assert absent status"}]}
                 return {"verdict":"pass","reason":"AC-02 checked tests","findings":[]}
             name, = data["owned"]
-            return {"summary":"done", "files":{name:"initial" if role == "qa-engineer"
-                                               and not data["feedback"] else "fixed"}}
+            value = ("fixed" if data["feedback"] else "initial") if role == "qa-engineer" else "fixed"
+            return {"summary":"done", "files":{name:value}}
         with patch.object(dispatch.Session, "ask", side_effect=answer):
             workflow.deliver(self.start(), self.job_path, True)
-        self.assertEqual(Path("tests.txt").read_text(), "fixed")
+        self.assertEqual(Path("tests.txt").read_text(), "initial\nfixed")
 
     def test_context_is_read_only_and_diagnostics_exclude_body(self):
         self.job["context_files"] = ["api.txt"]
