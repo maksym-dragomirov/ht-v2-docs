@@ -1,0 +1,72 @@
+{
+  "id": "access-pages",
+  "synthetic": true,
+  "title": "Each role opens only its pages, and is sent somewhere useful otherwise",
+  "user": "As Santa I want each role to open only the pages it covers, and a halls administrator who follows a page outside the role to land on a useful page, so that nobody is left on a broken page.",
+  "opportunity": "CAP-09 · Run the tool inside IT's and the Works Council's conditions (role-based access)",
+  "hypothesis": "H-E8-1 · If page access is tested for every role against the written matrix on every merge, no role can open a page it should not (PERM-01, PERM-03, PERM-04, PERM-06).",
+  "requirement": "US-801 and US-803 · Pages per role (Santa every page; board changer requests only, card codes not links; halls administrator halls, stations, cards, workers, notes, guide, Cards queue; hall responsible its own hall); a page outside the role sends the role to its landing page; breadcrumbs to forbidden pages are plain text; an unknown address shows 'Not found' with a link to halls.",
+  "sources": [
+    "US-801 · E8-access-privacy-and-go-live-readiness.md",
+    "US-803 · E8-access-privacy-and-go-live-readiness.md",
+    "PERM-01, PERM-03, PERM-04, PERM-06, EX-13 · prototype requirements.md",
+    "D-P03, D-P04 · decisions.md"
+  ],
+  "metric": {
+    "name": "Pages a role can open that its row of the matrix does not allow",
+    "baseline": "UNKNOWN — the prototype only hid pages and never tested them",
+    "target": "0",
+    "timeframe": "UNKNOWN — set with Santa and IT before go-live",
+    "method": "Automated role-by-page matrix in the unit and ui suites on every merge"
+  },
+  "architecture": "Browser shell -> shared page matrix (app/shared/permissions.mjs) -> router redirect; GET /api/access/me describes the caller's role from the same matrix.",
+  "demo": "As each of the six roles I open every page; the ones outside my role send me to my landing page, a board changer sees card codes as plain text, an unknown address shows 'Not found' with a link to halls.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-8011",
+      "given": "the six roles and the page matrix (sections, landing pages, PERM-05 note)",
+      "when": "pagesFor, can and canOpenPage are asked about every reserved section and about hall 1 versus hall 2",
+      "then": "santa opens every section; board-changer only requests with landing #/requests; halls-admin halls, stations, workers, cards, cards-queue and admin; hall-responsible and station-responsible the same without admin and only their own hall; anyone no section and landing #/home; a PERM-05 page under section cards is closed to anyone and board-changer",
+      "suites": [
+        "unit"
+      ]
+    },
+    {
+      "id": "AC-8012",
+      "given": "each of the six roles (hall-limited roles with and without x-hall 1)",
+      "when": "it calls GET /api/access/me",
+      "then": "the response is 200 with exactly role, label, hall, landing, sections and permissions equal to the written matrix; a missing x-role equals anyone",
+      "suites": [
+        "api"
+      ]
+    },
+    {
+      "id": "AC-8013",
+      "given": "one page per reserved section and each role (Scenario Outline of US-801)",
+      "when": "the role opens every page address",
+      "then": "allowed pages show page-<id> and appear in the nav, refused pages replace the hash with the role's landing page, a hall responsible of hall 1 reaches #/halls/1 but not #/halls/2, and a board changer sees card code K-014 as plain text while santa gets a link to #/cards/K-014",
+      "suites": [
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-8031",
+      "given": "a role that may not see a page, a breadcrumb to such a page, an unknown address, and a role with no landing page",
+      "when": "the address opens, the breadcrumb renders and the start page shows",
+      "then": "the landing page shows (anyone: #/home with the paper text), the breadcrumb target is plain text, an unknown address shows 'Not found' with a link to halls (#/halls), and the start page lists the pages the role may open or says 'Nothing is installed for this role yet.'",
+      "suites": [
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-8014",
+      "given": "spoofed or malformed identity input and the report page as anyone",
+      "when": "GET /api/access/me and the report are requested",
+      "then": "query or body roles are ignored, unknown role headers give 400 {\"error\":\"Unknown role\"}, bad x-hall gives 400 {\"error\":\"Invalid hall\"}, the response holds no name, author, time or id field, and anyone cannot open the report page or its API (403 {\"error\":\"Forbidden\"})",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

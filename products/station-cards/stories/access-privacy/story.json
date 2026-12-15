@@ -1,0 +1,74 @@
+{
+  "id": "access-privacy",
+  "synthetic": true,
+  "title": "The tool keeps no read log, analytics or per-user activity log",
+  "user": "As the Works Council I want the tool to keep no read log, page analytics or per-user activity log, so that nobody can see who read or asked what.",
+  "opportunity": "CAP-09 · Run the tool inside IT's and the Works Council's conditions (no activity log)",
+  "hypothesis": "H-E8-3 · If process output, source, served assets, browser traffic and the schema are scanned on every merge, no epic can add a log, analytics, cookie or per-person column unnoticed (NFR-03, INV-02).",
+  "requirement": "US-804 AC1-AC3 · No analytics script on any page; server logs hold nothing that points to an elf; log retention is written down. AC4 (what IT's security log may keep) stays UNKNOWN (ROQ-21).",
+  "sources": [
+    "US-804 · E8-access-privacy-and-go-live-readiness.md",
+    "NFR-03, INV-02 · prototype requirements.md",
+    "EIR-17, EIR-18, EIR-39 · knowledge/findings.csv",
+    "D-P12 · decisions.md"
+  ],
+  "metric": {
+    "name": "Findings of the privacy scan (log, analytics, cookie, third-party URL, per-person column)",
+    "baseline": "UNKNOWN — never scanned before this slice",
+    "target": "0",
+    "timeframe": "UNKNOWN — set with Santa and IT before go-live",
+    "method": "Process-output, source, served-asset, browser and schema scans in the unit, api, ui and security suites on every merge"
+  },
+  "architecture": "No production code: scans of app/ source, the running process, the served bytes, the browser session and the SQLite schema, plus docs/go-live/logging-and-retention.md.",
+  "demo": "Starting the server and sending requests with identifying headers prints one line; the scans of source, served files, browser traffic and schema find nothing; the retention document says what is kept.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-8041",
+      "given": "the real server process started with and without the test API",
+      "when": "requests with identifying headers, errors (403, 400, 404, 413, 500) and probes are sent",
+      "then": "stdout and stderr together hold exactly one line, the start line, with no path, header value, address or error text",
+      "suites": [
+        "unit"
+      ]
+    },
+    {
+      "id": "AC-8042",
+      "given": "the source under app/ including every epic's modules and pages",
+      "when": "it is scanned for forbidden patterns",
+      "then": "browser files contain no external URL, localStorage, cookie access, beacon, socket or analytics vendor and no console call, and server files contain no console call but the single start line, no file writes outside db.mjs and no reading of addresses or user agents",
+      "suites": [
+        "unit"
+      ]
+    },
+    {
+      "id": "AC-8043",
+      "given": "a migrated and seeded database and docs/go-live/logging-and-retention.md",
+      "when": "table, view and column names are scanned and the document is read",
+      "then": "no table, view or column suggests a log, session, actor, address or read time (card_history and schema_migrations are the only allowed names), and the document states 'No request log', 'No analytics', 'No per-user activity log', 'Retention of application logs: none' and 'IT security log: UNKNOWN'",
+      "suites": [
+        "unit"
+      ]
+    },
+    {
+      "id": "AC-8044",
+      "given": "every served page, module, style, image and the API read as santa",
+      "when": "their bytes and headers are fetched",
+      "then": "no forbidden pattern is in any body, no response sets a cookie or carries a request-id, correlation-id, server-timing or via header, and CSP default-src 'self' with cache-control no-store hold",
+      "suites": [
+        "api",
+        "security"
+      ]
+    },
+    {
+      "id": "AC-8045",
+      "given": "santa, halls-admin, hall-responsible, board-changer and anyone each visiting every nav page",
+      "when": "the browser session is observed",
+      "then": "every request is same-origin, there are no cookies and no localStorage, sessionStorage holds only sc.role and sc.hall, and no beacon, WebSocket or EventSource is created",
+      "suites": [
+        "ui",
+        "security"
+      ]
+    }
+  ]
+}
