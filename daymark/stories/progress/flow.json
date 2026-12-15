@@ -1,0 +1,30 @@
+{
+  "story": "stories/progress/story.json",
+  "checks": "checks.json",
+  "contract": "app/progress.mjs exports function progress(task,input) returning null on invalid input or NEW task with updated done. Accept ONLY plain JSON object with exactly one own key done, boolean. Do not mutate. app/completion.mjs exports function completion(task,update) returning a native button type button with class tick, aria-pressed reflecting done and aria-label \"Complete \"+title if active, \"Reopen \"+title if done. Put a check mark character in button when done only. On click await update(task.id,{done:!task.done}) disabling during request. Also export function meter(tasks) setting #count text exactly \"N of M complete\", #meter.value percentage 0..100, 0 when empty. Use DOM methods. update handles errors. PATCH /api/tasks/:id JSON {done:boolean} -> 200 full updated task. Bad input -> 400, other session or missing -> 404, both generic. Existing task shape {id,title,area,done}. UI / has buttons \"Complete <title>\" and \"Reopen <title>\", #count text \"N of M complete\", native progress #meter.value 0..100. Setup via POST /api/tasks JSON {title,area:\"Home\"} -> 201 task with id, title, area, done. GET /api/tasks -> 200 array. All calls same-origin, relative URLs. Each Playwright test starts empty. For another session use playwright.request.newContext({baseURL}) with test fixture baseURL, dispose it. For UI seeding use page.request before goto. No test hooks or mocks. HTML-like test example <b>milk</b>. Node 24 ESM. Unit tests use node:test and node:assert/strict importing ../app/progress.mjs. API, UI and security tests use @playwright/test. Put UI tests ONLY in ui.spec, HTTP tests in api.spec and negative security HTTP cases in security.spec. Tag EVERY required suite with exact [AC-XX] from cases. No unused variables or imports. Capture screenshots automatically via config. No extra dependencies. Respect role paths, produce short idiomatic code. GET lists newest first. Demo scope is a single active tab in each browser session with one hour idle expiry. Percentage is rounded to the nearest integer.",
+  "files": {
+    "backend-engineer": [
+      "app/progress.mjs"
+    ],
+    "frontend-engineer": [
+      "app/completion.mjs"
+    ],
+    "qa-engineer": [
+      "tests/progress.unit.test.mjs",
+      "tests/progress.api.spec.mjs",
+      "tests/progress.ui.spec.mjs",
+      "tests/progress.security.spec.mjs"
+    ]
+  },
+  "resolved": [
+    "daymark-capture"
+  ],
+  "context_files": [
+    "app/server.mjs",
+    "app/index.html",
+    "app/client.mjs",
+    "app/capture.mjs",
+    "app/composer.mjs",
+    "playwright.config.mjs"
+  ]
+}

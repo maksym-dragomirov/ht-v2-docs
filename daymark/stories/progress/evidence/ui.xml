@@ -1,0 +1,57 @@
+<testsuites id="" name="" tests="7" failures="0" skipped="0" errors="0" time="5.623507">
+<testsuite name="capture.ui.spec.mjs" timestamp="2026-12-15T13:55:09.371Z" hostname="" tests="3" failures="0" skipped="0" time="2.201" errors="0">
+<testcase name="[AC-01] saves a padded Home task and restores it after reload" classname="capture.ui.spec.mjs" time="1.319">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-01-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-02] recovers after blank and overlong titles" classname="capture.ui.spec.mjs" time="0.443">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-02-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-03] renders HTML-like text literally and keeps it out of another browser" classname="capture.ui.spec.mjs" time="0.439">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-03-1.png]]
+
+[[ATTACHMENT|AC-03-2.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+<testsuite name="progress.ui.spec.mjs" timestamp="2026-12-15T13:55:09.371Z" hostname="" tests="4" failures="0" skipped="0" time="1.165" errors="0">
+<testcase name="[AC-11] completed task stays complete after refresh" classname="progress.ui.spec.mjs" time="0.397">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-11-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-12] reopened task returns progress to zero" classname="progress.ui.spec.mjs" time="0.339">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-12-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-14] an empty day has zero progress" classname="progress.ui.spec.mjs" time="0.203">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-14-1.png]]
+]]>
+</system-out>
+</testcase>
+<testcase name="[AC-11] repeating a completion keeps one finished task after reload" classname="progress.ui.spec.mjs" time="0.226">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|AC-11-2.png]]
+]]>
+</system-out>
+</testcase>
+</testsuite>
+</testsuites>

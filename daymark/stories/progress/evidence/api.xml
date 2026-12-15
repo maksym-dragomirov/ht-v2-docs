@@ -1,0 +1,24 @@
+<testsuites id="" name="" tests="9" failures="0" skipped="0" errors="0" time="1.24244">
+<testsuite name="capture.api.spec.mjs" timestamp="2026-12-15T13:55:07.428Z" hostname="" tests="7" failures="0" skipped="0" time="0.113" errors="0">
+<testcase name="[AC-01] creates a trimmed Home task with the contract shape and reads it back" classname="capture.api.spec.mjs" time="0.038">
+</testcase>
+<testcase name="[AC-01] lists tasks newest first" classname="capture.api.spec.mjs" time="0.019">
+</testcase>
+<testcase name="[AC-02] accepts an 80-character title at the boundary" classname="capture.api.spec.mjs" time="0.007">
+</testcase>
+<testcase name="[AC-02] rejects blank title and saves nothing" classname="capture.api.spec.mjs" time="0.016">
+</testcase>
+<testcase name="[AC-02] rejects 81-character title and saves nothing" classname="capture.api.spec.mjs" time="0.009">
+</testcase>
+<testcase name="[AC-02] rejects unknown area and saves nothing" classname="capture.api.spec.mjs" time="0.014">
+</testcase>
+<testcase name="[AC-02] accepts a corrected task after a rejected one" classname="capture.api.spec.mjs" time="0.01">
+</testcase>
+</testsuite>
+<testsuite name="progress.api.spec.mjs" timestamp="2026-12-15T13:55:07.428Z" hostname="" tests="2" failures="0" skipped="0" time="0.04" errors="0">
+<testcase name="[AC-11] completed task stays complete on a repeated true" classname="progress.api.spec.mjs" time="0.025">
+</testcase>
+<testcase name="[AC-12] reopened task is active and no task remains done" classname="progress.api.spec.mjs" time="0.015">
+</testcase>
+</testsuite>
+</testsuites>

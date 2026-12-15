@@ -43,3 +43,8 @@ footer{padding-bottom:32px}
  form{flex-wrap:wrap}input{flex-basis:100%}select{flex:1}
  .heading{margin-bottom:16px}li{gap:7px}
 }
+#count{margin-top:16px;font-size:14px;color:#f5e9d3}
+#meter{width:100%;height:13px;accent-color:#ffc769}
+.tick{min-height:26px;width:26px;flex-shrink:0;border:1.5px solid #799286;border-radius:50%;padding:0}
+.tick[aria-pressed=true]{background:#245541;color:white}
+.tick[aria-pressed=true]+.title{text-decoration:line-through;color:#667970}

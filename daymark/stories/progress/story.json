@@ -1,0 +1,67 @@
+{
+  "id": "daymark-progress",
+  "synthetic": true,
+  "title": "Finish and reopen tasks",
+  "user": "As a maker I want to mark a task complete and undo that action so my progress stays accurate. Show the completed count, total and progress bar, including an empty day. Persist after reload. A repeated request for the same state is harmless. Reject invalid states and prevent changing another browser’s task.",
+  "opportunity": "O-02 Correct mistakes",
+  "hypothesis": "H-02 · Undo may help correct progress",
+  "requirement": "MVP-02 · Finish and reopen tasks",
+  "sources": [
+    "S-002 · brief.md"
+  ],
+  "metric": {
+    "name": "Successful corrections per attempt",
+    "baseline": "UNKNOWN — observe current workflow",
+    "target": "UNKNOWN — agree before pilot",
+    "timeframe": "UNKNOWN — schedule pilot",
+    "method": "Observe a scripted activity before and after the change with consenting participants."
+  },
+  "architecture": "Loopback Node server → per-browser in-memory list → vanilla JS. Restart or idle expiry clears the list.",
+  "demo": "Complete a task, reload, reopen it and inspect progress.",
+  "blockedBy": [
+    "daymark-capture"
+  ],
+  "cases": [
+    {
+      "id": "AC-11",
+      "given": "A list with two tasks",
+      "when": "I complete one and refresh",
+      "then": "It stays complete, progress is 1 of 2 and a repeated true keeps it complete",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-12",
+      "given": "A finished task",
+      "when": "I reopen it",
+      "then": "It is active and progress returns to zero",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-13",
+      "given": "An invalid flag or another session",
+      "when": "I try to change a task",
+      "then": "Invalid input or missing task is rejected and owner state is unchanged",
+      "suites": [
+        "unit",
+        "security"
+      ]
+    },
+    {
+      "id": "AC-14",
+      "given": "A new session",
+      "when": "I open my empty list",
+      "then": "Progress shows 0 of 0 and zero percent",
+      "suites": [
+        "ui"
+      ]
+    }
+  ]
+}
