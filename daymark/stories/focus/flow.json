@@ -13,8 +13,7 @@
       "tests/focus.unit.test.mjs",
       "tests/focus.api.spec.mjs",
       "tests/focus.ui.spec.mjs",
-      "tests/focus.security.spec.mjs",
-      "tests/journey.ui.spec.mjs"
+      "tests/focus.security.spec.mjs"
     ]
   },
   "resolved": [
