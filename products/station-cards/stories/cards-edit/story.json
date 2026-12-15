@@ -1,0 +1,69 @@
+{
+  "id": "cards-edit",
+  "synthetic": true,
+  "title": "Save a new card revision in every language, and refuse an invalid edit",
+  "user": "As a station responsible I can save a new revision of a card with its steps in every station language, and I am told when the English is empty or a language has a different number of steps.",
+  "opportunity": "OBJ-01 · Keep the paper card at the hook matching its board (CAP-02 station cards, E2)",
+  "hypothesis": "UNKNOWN — no hypothesis in the source; proposed: requiring the same steps in every language at save may keep a language version from missing a step.",
+  "requirement": "US-203 + US-204 (FR-CARD-03, FR-CARD-04, BR-04, BR-10, ST-02, ST-05, EX-08): saving raises the revision by 1 and sets needs_replacement with a history row citing the open request; blank lines dropped and lines trimmed before counting; empty English shows \"The English instruction cannot be empty.\"; differing counts show \"Every language must have as many steps as the English (4).\"; a refused edit saves nothing; a current card may be edited with no request.",
+  "sources": [
+    "E2 epic file, US-203 (caveats ROQ-01, ROQ-19) and US-204",
+    "requirements.md FR-CARD-03, FR-CARD-04, BR-04, BR-10, ST-02, ST-05, EX-08"
+  ],
+  "metric": {
+    "name": "Cards whose printed revision is behind the stored revision",
+    "baseline": "UNKNOWN — no count exists (HAL-17, HAL-39); first count from the Cards queue (US-401)",
+    "target": "UNKNOWN — the team sets it (ROQ-25, SG-01); no target in the source",
+    "timeframe": "UNKNOWN — schedule it with the pilot",
+    "method": "Count cards in needs_update or needs_replacement in the cards queue (E4) at the start and the end of the pilot."
+  },
+  "architecture": "One JSON write endpoint (a single transaction over card_text, card_revision_text and the revision bump) plus an edit page; the status change and history row come from platform triggers.",
+  "demo": "Given K-021 at revision 1, I edit its steps in English, Polish and Ukrainian and save: revision 2, \"Replace the paper card\"; with Polish one step short I see \"Every language must have as many steps as the English (3).\" and nothing changes.",
+  "blockedBy": [
+    "cards-list",
+    "cards-status",
+    "cards-history"
+  ],
+  "cases": [
+    {
+      "id": "AC-2031",
+      "given": "K-021 at revision 1, needs_update (request R-2), 3 steps in every Soldering language; K-014 current at revision 2; K-015 needs_replacement at revision 2",
+      "when": "K-021 is saved through PUT /api/cards/K-021 and through the form on #/cards/K-021/edit; K-014 and K-015 are saved with revision 2",
+      "then": "K-021 is at revision 2, needs_replacement, new texts stored per language; its card page shows status-needs-replacement and \"Revision 2\"; one new history row (revision 2, needs_replacement, request \"R-2\"); K-014 and K-015 become revision 3 needs_replacement with a new history row whose request is null; the form shows edit-hint \"New revision: 2. One step per line.\" and save-card \"Save revision 2\"",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2032",
+      "given": "English has 4 steps and Polish 4 steps plus 2 blank lines (and padding spaces)",
+      "when": "validateSteps runs and the edit is saved",
+      "then": "validateSteps returns 4 trimmed steps per language without blanks; GET /api/cards/<code>?language=pl returns 4 steps after the save",
+      "suites": [
+        "unit",
+        "api"
+      ]
+    },
+    {
+      "id": "AC-2041",
+      "given": "an edit with empty English, an edit with 4 English and 3 Polish steps, and K-100 saved without its French steps",
+      "when": "each is saved through the API and through the form",
+      "then": "form-error-steps shows \"The English instruction cannot be empty.\" and \"Every language must have as many steps as the English (4).\"; the API answers 400 with the same texts; nothing is saved (revision, status, history row count unchanged); K-100 without fr: 400 \"Every language must have as many steps as the English (3).\"; field-steps-fr of K-100 starts empty with field-note-fr \"No translation stored yet: write it here.\"",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2042",
+      "given": "board-changer, anyone and a hall-responsible of hall 2 may not edit Electronics cards; a hall-responsible of hall 1 may",
+      "when": "each calls PUT /api/cards/K-021 with a valid body; santa then sends a stale revision, language \"de\", a 301-character step, the field \"author\", steps as an array, no revision, and K-999",
+      "then": "first three 403 {\"error\":\"Forbidden\"} and K-021 is unchanged (revision 1, needs_update); hall 1 200; stale 409 \"This card changed while you were editing. Reload it and try again.\"; \"de\" 400 \"de is not a language of this station.\"; long step 400 \"A step can have at most 300 characters.\"; \"author\" 400 \"Unknown field: author.\"; array 400 \"Send the steps for every language.\"; no revision 400 \"Send the revision you are editing.\"; K-999 404 {\"error\":\"Card not found\"}; no response or history row has an author, user or actor key",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

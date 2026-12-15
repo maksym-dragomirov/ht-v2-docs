@@ -1,0 +1,65 @@
+{
+  "id": "cards-history",
+  "synthetic": true,
+  "title": "Show a card's history, which is never rewritten",
+  "user": "As a station responsible I can see a card's history with when, revision, event and request, knowing no row can be edited or deleted, so that I can follow its changes later.",
+  "opportunity": "OBJ-03 · A history that is never rewritten (CAP-05 card change history, E2)",
+  "hypothesis": "UNKNOWN — no hypothesis in the source; proposed: an unchangeable history may let a station find out later when and why a card changed.",
+  "requirement": "US-210 + US-211 (FR-HIST-01, FR-HIST-02, BR-01, INV-01): every status change appends one row with time, revision, status and request (may be empty); no operation edits or deletes a row; K-014 reads newest first: current rev 2, replace paper rev 2, \"Board changed, STOP card hangs\" rev 1 R-1, current rev 1; the page labels rows \"Current (paper in place)\", \"Board changed, STOP card hangs\", \"New revision, paper waiting to be replaced\" with When, Revision, Event, Request.",
+  "sources": [
+    "E2 epic file, US-210 and US-211",
+    "requirements.md FR-HIST-01, FR-HIST-02, ENT-10"
+  ],
+  "metric": {
+    "name": "Card changes whose history row is missing",
+    "baseline": "UNKNOWN — no history exists today; the prototype keeps a log only in the browser",
+    "target": "UNKNOWN — the team sets it (ROQ-25, SG-01); no target in the source",
+    "timeframe": "UNKNOWN — schedule it with the pilot",
+    "method": "Compare status changes made during the pilot with the history rows; the test suite proves the triggers."
+  },
+  "architecture": "One read-only JSON endpoint over the append-only card_history table plus a history page; rows come from platform triggers.",
+  "demo": "Given K-014, its change history shows four rows newest first, from \"Current (paper in place)\" revision 2 (R-1) down to revision 1 with \"—\" as request.",
+  "blockedBy": [
+    "cards-list"
+  ],
+  "cases": [
+    {
+      "id": "AC-2101",
+      "given": "K-014 went through the full flow (seeded); K-021 is at revision 1, needs_update, flagged by R-2",
+      "when": "GET /api/cards/K-014/history is called; at database level the revision of K-021 is raised by one",
+      "then": "K-014 rows newest first: current rev 2 R-1 \"2026-12-11T13:40:00Z\"; needs_replacement rev 2 R-1; needs_update rev 1 R-1; current rev 1 with request null; each row has at, revision, status, event, request; raising K-021 appends exactly one row (revision 2, needs_replacement, change_request_id 2)",
+      "suites": [
+        "unit",
+        "api"
+      ]
+    },
+    {
+      "id": "AC-2102",
+      "given": "the real schema with the seed loaded",
+      "when": "an UPDATE or a DELETE runs on card_history",
+      "then": "both abort with an error saying the history is append-only and no row changes",
+      "suites": [
+        "unit"
+      ]
+    },
+    {
+      "id": "AC-2111",
+      "given": "K-015 has rows with all three statuses (current rev 1; needs_update rev 1 R-1; needs_replacement rev 2 R-1)",
+      "when": "#/cards/K-015/history opens, then the K-014 history",
+      "then": "K-015: history-heading \"Change history of K-015\"; history-row-0 event \"New revision, paper waiting to be replaced\", revision \"2\", request \"R-1\", when \"2026-12-12 10:05\"; row 1 \"Board changed, STOP card hangs\" revision 1 R-1; row 2 \"Current (paper in place)\" revision 1 request \"—\"; K-014 has 4 rows and history-revision-link-3 has href \"#/cards/K-014/revisions/1\"",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2103",
+      "given": "board-changer, anyone and a hall-responsible of hall 2 may not read Electronics history; a hall-responsible of hall 1 may",
+      "when": "each calls GET /api/cards/K-014/history; santa calls PUT, PATCH, DELETE and POST on /api/cards/K-014/history and GET on K-999",
+      "then": "403 {\"error\":\"Forbidden\"} for the first three; 200 for hall 1; the four mutating calls 404 {\"error\":\"Not found\"} and a later GET still shows the same 4 rows; K-999 404 {\"error\":\"Card not found\"}; no row has an author, user or actor key",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

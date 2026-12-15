@@ -1,0 +1,68 @@
+{
+  "id": "cards-status",
+  "synthetic": true,
+  "title": "Say why a card is stopped, and show its sample picture",
+  "user": "As a station responsible I can see on a card that a STOP card hangs (naming the board and the request) or that the paper must be replaced, and see the card's sample picture or that none exists.",
+  "opportunity": "OBJ-01 · Keep the paper card at the hook matching its board (CAP-02 station cards, E2)",
+  "hypothesis": "UNKNOWN — no hypothesis in the source; proposed: a card that says why it is stopped and what to do next may shorten the time from board change to replaced paper.",
+  "requirement": "US-207 + US-208 (FR-CARD-07, FR-CARD-08, SG-09): a needs_update card reads \"Needs update\", names its board and request (R-n), says a STOP card hangs at the positions and offers \"Update card\"; a needs_replacement card says to print the new revision and shows the confirm-replacement form (it posts to epic E3); a card with a sample image shows it beside the steps, otherwise a placeholder says no sample exists; the sample is not printed.",
+  "sources": [
+    "E2 epic file, US-207 and US-208 (SG-09)",
+    "requirements.md FR-CARD-07, FR-CARD-08, BR-05"
+  ],
+  "metric": {
+    "name": "Cards whose printed revision is behind the stored revision",
+    "baseline": "UNKNOWN — no count exists (HAL-17, HAL-39); first count from the Cards queue (US-401)",
+    "target": "UNKNOWN — the team sets it (ROQ-25, SG-01); no target in the source",
+    "timeframe": "UNKNOWN — schedule it with the pilot",
+    "method": "Count cards in needs_update or needs_replacement in the cards queue (E4) at the start and the end of the pilot."
+  },
+  "architecture": "One read-only JSON endpoint on SQLite; the UI adds notice, sample and action hooks to the card page of cards-list.",
+  "demo": "Given K-021 flagged by request R-2, its page shows \"Needs update\", \"Board EL-02, request R-2: Different power terminal ...\", the STOP card text and an \"Update card\" link; K-105 shows \"No sample picture for this card.\".",
+  "blockedBy": [
+    "cards-list"
+  ],
+  "cases": [
+    {
+      "id": "AC-2071",
+      "given": "K-021 is flagged by request R-2 (needs_update, board EL-02 Power)",
+      "when": "#/cards/K-021 opens and GET /api/cards/K-021/status is called",
+      "then": "status-needs-update reads \"Needs update\"; notice-needs-update contains \"The board changed: a STOP card hangs at the positions\", \"EL-02\", \"R-2\" and the reason; edit-card reads \"Update card\" with href \"#/cards/K-021/edit\"; no confirm-replacement exists; the API request is {id 2, code \"R-2\", reason \"Different power terminal from the supplier, fixed from the top.\"}; requestCode(2) is \"R-2\"",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2072",
+      "given": "K-015 is needs_replacement (revision 2), K-014 is current, K-021 is needs_update",
+      "when": "each page opens",
+      "then": "K-015 shows notice-needs-replacement \"Print revision 2 and replace the paper card\", confirm-form with field-stop-card-down unticked and confirm-replacement (not clicked), and edit-card \"Edit\"; K-014 shows no notice and no confirm-replacement and edit-card \"Edit\"; K-021 shows no confirm-replacement; the API gives K-015 request R-1 and K-014 request null",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2081",
+      "given": "K-014 has a sample image and K-105 has none",
+      "when": "each page opens; safeSampleUrl gets \"/static/sample.svg\" and also null, \"https://x/y.svg\", \"javascript:alert(1)\", \"/static/../x\", \"//evil/x\"",
+      "then": "K-014 shows sample-image (src ends with /static/sample.svg) inside card-sample, in card-body beside card-steps, and no sample-placeholder; K-105 shows sample-placeholder \"No sample picture for this card.\" and no sample-image; the API sampleImage is \"/static/sample.svg\" and null; safeSampleUrl keeps only the valid path",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2082",
+      "given": "board-changer, anyone and a hall-responsible of hall 2 may not read Electronics cards; a hall-responsible of hall 1 may",
+      "when": "each calls GET /api/cards/K-021/status",
+      "then": "403 {\"error\":\"Forbidden\"} for the first three; 200 for hall 1; unknown card 404 {\"error\":\"Card not found\"}; the keys are exactly code, status, revision, board, request, sampleImage (no author, user or time key)",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

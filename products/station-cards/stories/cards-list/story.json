@@ -1,0 +1,77 @@
+{
+  "id": "cards-list",
+  "synthetic": true,
+  "title": "See a station's cards by board and read a card in a station language",
+  "user": "As a station responsible I can see my station's cards grouped by board with the out-of-date ones marked, and read a card in any of the station's languages.",
+  "opportunity": "OBJ-01 · Keep the paper card at the hook matching its board (CAP-02 station cards, E2)",
+  "hypothesis": "UNKNOWN — no hypothesis in the source; proposed: marking out-of-date cards on one list may let the responsible find stale cards before they are followed.",
+  "requirement": "US-201 + US-202 (FR-CARD-01, FR-CARD-02, BR-01, BR-09, BR-11, EX-05, EX-07, EX-13): cards by board with a bell on every card whose status is not current; first card opens when none is named; a card of another station is Not found; one tab per station language; English for a language the station does not offer; a labelled copy of the English when no translation is stored.",
+  "sources": [
+    "E2 epic file, US-201 and US-202 (prototype stories, 15 Dec 2026)",
+    "requirements.md FR-CARD-01, FR-CARD-02, BR-09, BR-11, EX-05, EX-07, EX-13"
+  ],
+  "metric": {
+    "name": "Cards whose printed revision is behind the stored revision",
+    "baseline": "UNKNOWN — no count exists (HAL-17, HAL-39); first count from the Cards queue (US-401)",
+    "target": "UNKNOWN — the team sets it (ROQ-25, SG-01); no target in the source",
+    "timeframe": "UNKNOWN — schedule it with the pilot",
+    "method": "Count cards in needs_update or needs_replacement in the cards queue (E4) at the start and the end of the pilot."
+  },
+  "architecture": "Hash-router SPA page (two routes) over two read-only JSON endpoints on SQLite; the page exposes a hook registry that later slices extend.",
+  "demo": "Given Soldering, its cards list shows boards EL-01, EL-02 and EL-03 (7 cards) with a bell on K-015 and K-021; K-014 opens with tabs English, Polski and Ukrainian; Polski shows \"Lutowanie złącza\".",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-2011",
+      "given": "Soldering (station 3) has K-014, K-015 (EL-01), K-021 (EL-02) and K-112..K-115 (EL-03); K-015 is needs_replacement, K-021 needs_update",
+      "when": "GET /api/stations/3/cards is called and #/stations/3/cards opens as santa",
+      "then": "boards EL-01, EL-02, EL-03 in that order with their cards, count 7; the side list shows board-group-EL-01/EL-02/EL-03 with a card-row per card; exactly card-bell-K-015 and card-bell-K-021 exist; cards-count shows \"7\"; splitSteps and groupByBoard behave as specified",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2012",
+      "given": "a route with no card code, or with a card of another station, or an unknown card or station",
+      "when": "#/stations/3/cards opens; #/stations/3/cards?card=K-100 opens (K-100 is at Board intake); GET /api/cards/K-999 and GET /api/stations/999/cards are called",
+      "then": "K-014 opens first (card-title \"Solder the connector\", card-row-K-014 aria-current \"true\"); the K-100 route shows card-not-found with \"Not found\"; the API answers 404 {\"error\":\"Card not found\"} and 404 {\"error\":\"Station not found\"}; clicking card-row-K-021 changes the hash to #/cards/K-021 and opens it",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2021",
+      "given": "K-014 at Soldering, whose languages are en, pl and uk",
+      "when": "its page opens, Polski is selected, then #/cards/K-014?language=fr is opened",
+      "then": "exactly language-tab-en, -pl, -uk show; Polish shows card-title \"Lutowanie złącza\", card-step-1 \"Sprawdź oznaczenie płytki: rev D ma dwie kropki\", card-meta \"K-014 · EL-01 Controller · Revision 2\" and status-current; the French request gives language \"en\" and the page shows the English with language-tab-en selected; resolveLanguage and orderLanguages behave as specified",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2022",
+      "given": "Board intake (station 1) offers fr, no card has French text; K-100 has stored en, pl, uk",
+      "when": "K-100 is opened with language fr and with language pl",
+      "then": "fr: stored false, machineTranslation true, label \"Machine translation of the English. Not checked by a person.\", steps equal the English steps; the page shows machine-translation-label with that text above the steps and language-tab-fr selected; pl: stored true and no machine-translation-label",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2013",
+      "given": "board-changer, anyone and a hall-responsible of hall 2 may not read Electronics cards; a hall-responsible of hall 1 may",
+      "when": "each calls GET /api/stations/3/cards and GET /api/cards/K-014; santa calls GET /api/cards/K-014%27%20OR%20%271%27%3D%271 and GET /api/cards/K-014?language=../../x; the hall 2 responsible opens #/stations/3/cards in the browser",
+      "then": "403 {\"error\":\"Forbidden\"} for the first three on both; hall 1 gets 200; the injection-style code 404 {\"error\":\"Card not found\"}; the odd language gives \"en\"; response keys are exactly the documented ones (no author, user or time key); in the browser no card-row-K-014 exists",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
