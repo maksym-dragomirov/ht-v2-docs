@@ -15,15 +15,15 @@ test('[AC-11] completed task stays complete on a repeated true', async ({ reques
   const bread = await createTask(request, 'bread')
   const first = await setDone(request, milk.id, true)
   expect(first.status()).toBe(200)
-  expect(await first.json()).toEqual({ id: milk.id, title: 'milk', area: 'Home', done: true })
+  expect(await first.json()).toEqual({ id: milk.id, title: 'milk', area: 'Home', done: true, starred: false })
   const repeat = await setDone(request, milk.id, true)
   expect(repeat.status()).toBe(200)
-  expect(await repeat.json()).toEqual({ id: milk.id, title: 'milk', area: 'Home', done: true })
+  expect(await repeat.json()).toEqual({ id: milk.id, title: 'milk', area: 'Home', done: true, starred: false })
   const list = await (await request.get('/api/tasks')).json()
   expect(list).toHaveLength(2)
   expect(list).toEqual(expect.arrayContaining([
-    { id: milk.id, title: 'milk', area: 'Home', done: true },
-    { id: bread.id, title: 'bread', area: 'Home', done: false }
+    { id: milk.id, title: 'milk', area: 'Home', done: true, starred: false },
+    { id: bread.id, title: 'bread', area: 'Home', done: false, starred: false }
   ]))
   expect(list.filter((task) => task.done)).toHaveLength(1)
 })
@@ -35,8 +35,8 @@ test('[AC-12] reopened task is active and no task remains done', async ({ reques
   expect((await (await request.get('/api/tasks')).json()).filter((task) => task.done)).toHaveLength(1)
   const reopen = await setDone(request, milk.id, false)
   expect(reopen.status()).toBe(200)
-  expect(await reopen.json()).toEqual({ id: milk.id, title: 'milk', area: 'Home', done: false })
+  expect(await reopen.json()).toEqual({ id: milk.id, title: 'milk', area: 'Home', done: false, starred: false })
   const list = await (await request.get('/api/tasks')).json()
-  expect(list).toEqual([{ id: milk.id, title: 'milk', area: 'Home', done: false }])
+  expect(list).toEqual([{ id: milk.id, title: 'milk', area: 'Home', done: false, starred: false }])
   expect(list.filter((task) => task.done)).toHaveLength(0)
 })

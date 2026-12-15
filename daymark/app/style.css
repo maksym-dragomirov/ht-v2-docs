@@ -48,3 +48,8 @@ footer{padding-bottom:32px}
 .tick{min-height:26px;width:26px;flex-shrink:0;border:1.5px solid #799286;border-radius:50%;padding:0}
 .tick[aria-pressed=true]{background:#245541;color:white}
 .tick[aria-pressed=true]+.title{text-decoration:line-through;color:#667970}
+nav{background:#e8e9df;border-radius:12px;padding:4px}
+nav button{min-height:36px}
+nav [aria-pressed=true]{background:white;box-shadow:0 1px 5px #21352517}
+.star{width:38px;flex-shrink:0;font:26px/1 system-ui;padding:0}
+.star[aria-pressed=true]{color:#a96007}
