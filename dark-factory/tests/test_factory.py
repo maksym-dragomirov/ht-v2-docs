@@ -29,7 +29,7 @@ class Flow(unittest.TestCase):
         self.temp = Path(stack.enter_context(tempfile.TemporaryDirectory()))
         stack.enter_context(contextlib.chdir(self.temp))
         stack.enter_context(contextlib.redirect_stdout(io.StringIO()))
-        self.story = load(ROOT / "demo/story.json")
+        self.story = load(ROOT / "tests/story.json")
         save("story.json", self.story)
         self.route = {"provider": "command", "models": {role: "low-" + role for role in dispatch.SKILLS},
                       "command": [sys.executable, WORKER, "model", "{model}"],
@@ -60,6 +60,32 @@ class Flow(unittest.TestCase):
         self.assertIn("SYNTHETIC ONLY", dispatch.read(folder / "pr.md"))
         with self.assertRaisesRegex(ValueError, "Rehearsal"):
             evidence.validate_proof(folder)
+
+    def test_role_prompts_load_only_their_assigned_skills(self):
+        coding = {"coding-practices", "design-patterns"}
+        expected = {
+            "business-analyst": {"requirements-to-spec"},
+            "architect": {"architecture", "design-patterns"},
+            "qa-engineer": {"generate-tests", "playwright"},
+            "backend-engineer": coding | {"implement-story"},
+            "frontend-engineer": coding | {"implement-story"},
+            "code-reviewer": coding | {"verify-feature"},
+            "security-reviewer": {"verify-feature", "secure-design"},
+        }
+        skills = {p.parent.name: dispatch.skill(p.parent.name)
+                  for p in (ROOT / "skills").glob("*/SKILL.md")}
+        session = self.start()
+        self.assertEqual(set(expected), set(dispatch.SKILLS))
+        with patch.object(dispatch, "invoke", return_value=({}, {})) as provider:
+            for role, assigned in expected.items():
+                with self.subTest(role=role):
+                    session.ask(role, "inspect", {"skills": ["create-pr"]}, "{}")
+                    prompt = provider.call_args.args[2]
+                    self.assertLess(len(prompt), 5000)
+                    self.assertEqual({name for name, body in skills.items() if body in prompt}, assigned)
+                    event = json.loads(dispatch.read(session.log).splitlines()[-2])
+                    self.assertCountEqual(event["skills"], assigned)
+                    self.assertEqual(event["chars"], len(prompt))
 
     def test_budget_and_context_limits_precede_model_dispatch(self):
         self.route["max_input_chars"] = 2
@@ -124,6 +150,7 @@ class Flow(unittest.TestCase):
                 save(folder / "approvals.json", approvals)
             workflow.prepare(self.start(), folder)
             self.assertEqual(worker.call_count, 3)
+            self.assertNotIn("status-check", worker.call_args.args[2])
             self.assertEqual(load(folder / "story.json"), story)
             self.assertTrue(all((folder / p).is_file() for p in ["spec.md","tasks.md","plan.md"]))
             (folder / "business.md").write_text("changed")

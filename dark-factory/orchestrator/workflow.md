@@ -8,7 +8,7 @@ Use the installed Claude CLI with an individual login or supply your own CLI ada
 
 Routing files are JSON-form YAML so the runner needs only the Python standard library. Change the per-role aliases for your provider. For another CLI set `provider` to `command`, supply a reviewed argument array like `["/opt/team/model", "--model", "{model}"]` and optionally list the provider's environment variables in `pass_env`. Use an executable path, never a shell expression. The child receives the prompt on stdin in an empty temporary working directory. Return only the requested JSON on stdout and exit zero. The [fixture worker](../tests/fixture_worker.py) demonstrates the protocol. Custom providers must enforce their own tool and session isolation.
 
-The coordinator caps prompt characters, calls per invocation and repairs. A model call starts a new process. No previous chat or full application tree is copied. The event file records role, alias, prompt characters, usage when reported, changed paths and check status. Errors stop the run. There is no cost guarantee.
+The coordinator caps prompt characters, calls per invocation and repairs. A model call starts a new process. No previous chat or full application tree is copied. The [role map](../README.md#who-does-what) selects skills automatically. The event file records role, skills, alias, prompt characters, usage when reported, changed paths and check status. Errors stop the run. There is no cost guarantee.
 
 ## 2. Prepare and approve
 
@@ -25,7 +25,22 @@ python dark-factory/factory.py prepare specs/seat
 
 ## 3. Configure the application
 
-Copy [flow.json](../demo/flow.json) into the app. Set story and checks paths relative to your working directory. Replace the contract with precise interfaces, test conventions and UI states. Give each builder an exact, disjoint list of text file paths. Existing files are provided to their owner. Missing files may be created. Narrow writes with an optional `editable` array containing only the allowed subset. All other role files become read-only. Without it each builder can edit its owned files. Use `context_files` for explicitly selected, redacted, read-only dependency files. Avoid credentials and sensitive paths. Supply verified completed blocker IDs only in the trusted `resolved` array. Use the [checks contract](../quality-gates/contract.md) to configure all nine trusted command arrays.
+Create `flow.json` in the app. Adapt these paths and replace the illustrative contract with your approved Gate B decisions.
+
+```json
+{
+  "story": "specs/seat/story.json",
+  "checks": "checks.json",
+  "contract": "GET /requests/{id} returns 200 with a state for the owner, or 404 without details for others. Show the state or an unavailable message.",
+  "files": {
+    "backend-engineer": ["src/status.py"],
+    "frontend-engineer": ["web/status.ts"],
+    "qa-engineer": ["tests/test_status.py", "tests/api.spec.ts", "tests/ui.spec.ts", "tests/security.spec.ts"]
+  }
+}
+```
+
+The contract should include approved operations, response examples, UI states, test fixtures and conventions. Only the data explicitly supplied in the job and story reaches the builders. Set story and checks paths relative to your working directory. Give each builder an exact, disjoint list of text file paths. Existing files are provided to their owner. Missing files may be created. Narrow writes with an optional `editable` array containing only the allowed subset. All other role files become read-only. Without it each builder can edit its owned files. Use `context_files` for explicitly selected, redacted, read-only dependency files. Avoid credentials and sensitive paths. Supply verified completed blocker IDs only in the trusted `resolved` array. Use the [checks contract](../quality-gates/contract.md) to configure all nine trusted command arrays.
 
 **Security boundary** · Use a disposable checkout in an isolated environment without production access or credentials. Review the configuration as executable code. The built-in Claude provider disables tools and session persistence. Write restrictions guard against out-of-scope model responses. Generated code still executes during tests. A child process and a file allowlist alone do not sandbox the test commands.
 

@@ -1,0 +1,13 @@
+{
+  "id": "status-check", "synthetic": true, "title": "Read request status",
+  "user": "As the requester I can check progress.",
+  "opportunity": "Avoid repeat enquiries", "hypothesis": "Self-service may reduce calls.",
+  "requirement": "Read only my own request", "sources": ["Synthetic fixture, cases below"],
+  "metric": {"name": "Repeat calls", "baseline": "UNKNOWN — count calls", "target": "UNKNOWN — agree with owner", "timeframe": "UNKNOWN — select pilot dates", "method": "Count calls per request"},
+  "architecture": "Browser → status endpoint", "demo": "Read own request, then try another account.",
+  "blockedBy": [],
+  "cases": [
+    {"id":"AC-01","given":"I own the request","when":"I open it","then":"I see its state","suites":["unit","api","ui"]},
+    {"id":"AC-02","given":"Another account owns it","when":"I open it","then":"No status is disclosed","suites":["api","ui","security"]}
+  ]
+}

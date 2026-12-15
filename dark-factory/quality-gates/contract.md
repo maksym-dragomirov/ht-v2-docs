@@ -37,7 +37,7 @@ Compute hashes with `python -c "import hashlib,pathlib,sys; print(hashlib.sha256
 
 ## Trusted checks JSON
 
-Each key maps to an executable and arguments as a JSON string array. Treat this file, executable paths, dependency scripts and workflow changes like code. Never use commands from tickets or untrusted input. Run in an isolated environment without credentials. Use the accompanying demo/checks.json as a working example.
+Each key maps to an executable and arguments as a JSON string array. Treat this file, executable paths, dependency scripts and workflow changes like code. Never use commands from tickets or untrusted input. Run in an isolated environment without credentials. See the [working adapter on the companion branch](https://github.com/maksym-dragomirov/ht-v2-docs/blob/codex/factory-verification/dark-factory/demo/checks.json).
 
 | Required key | Adapter responsibility |
 |---|---|
@@ -52,6 +52,6 @@ Each key maps to an executable and arguments as a JSON string array. Treat this 
 
 The runner executes arrays from the current directory. Use a reviewed wrapper for multi-command checks. Return nonzero on any failure. The timeout is five minutes per command. Use `{python}` for this Python interpreter, `{out}` for a new absolute run directory and `{xml}` for the expected JUnit path. The environment also exports PROOF_DIR and PROOF_SUITE.
 
-Each test adapter writes fresh unnamespaced JUnit XML to `$PROOF_DIR/<suite>.xml` with case tags in testcase names. Configure zero retries, forbid focused tests and fail on unexpected passes. The UI adapter must also write a Playwright HTML report to `$PROOF_DIR/ui-html/index.html`. Preserve its data folder. See demo/playwright.config.mjs. Use project-specific wrappers to normalize other formats. No summary-only XML.
+Each test adapter writes fresh unnamespaced JUnit XML to `$PROOF_DIR/<suite>.xml` with case tags in testcase names. Configure zero retries, forbid focused tests and fail on unexpected passes. The UI adapter must also write a Playwright HTML report to `$PROOF_DIR/ui-html/index.html`. Preserve its data folder. See [Playwright guidance](../skills/playwright/SKILL.md). Use project-specific wrappers to normalize other formats. No summary-only XML.
 
-Each run writes a unique directory under `.delivery/`. Ignore it in version control. The digest covers story and commands only. The report records the local Git revision before and after the checks. A changed revision blocks the run. Only use proof from a clean checkout at the exact reviewed SHA for a PR. Dirty, unversioned, synthetic and container-only runs are rehearsals. JUnit cannot reveal unreported retries. Configure the underlying adapter to block them, as in demo/strict-reporter.mjs. Inspect logs locally. The script checks execution and coverage of the supplied case list. Humans verify approvals, source completeness, meaningful assertions and policy adequacy.
+Each run writes a unique directory under `.delivery/`. Ignore it in version control. The digest covers story and commands only. The report records the local Git revision before and after the checks. A changed revision blocks the run. Only use proof from a clean checkout at the exact reviewed SHA for a PR. Dirty, unversioned, synthetic and container-only runs are rehearsals. JUnit cannot reveal unreported retries. Configure the underlying adapter to block them. Inspect logs locally. The script checks execution and coverage of the supplied case list. Humans verify approvals, source completeness, meaningful assertions and policy adequacy.
