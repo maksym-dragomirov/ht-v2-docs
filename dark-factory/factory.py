@@ -7,7 +7,9 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path[:0] = [str(ROOT / d) for d in ("orchestrator", "integrations", "quality-gates")]
 from dispatch import load, require
-from workflow import deliver, gates, new_session, prepare
+from workflow import deliver, gates, ledger_for, new_session, prepare
+import json
+import usage
 from atlassian import Cloud
 import confluence
 import github
@@ -23,6 +25,8 @@ def main():
         command.add_argument("--routing", type=Path, default=ROOT / "orchestrator/model-routing.yaml")
         if name != "prepare":
             command.add_argument("--rehearsal", action="store_true")
+    meter = commands.add_parser("usage", help="Show cumulative provider counters for a feature folder")
+    meter.add_argument("path", type=Path)
     pull = commands.add_parser("confluence", help="Download a single page for local redaction")
     pull.add_argument("site")
     pull.add_argument("page_id")
@@ -58,7 +62,10 @@ def main():
         require(args.repo and args.base and args.head and args.evidence, "Missing publication target")
         print(github.publish(args.path, args.repo, args.base, args.head, args.evidence, args.jira))
         return
-    session = new_session(args.routing)
+    if args.action == "usage":
+        return print(json.dumps(usage.totals(ledger_for(args.path)), indent=2))
+    feature = args.path if args.action == "prepare" else Path(load(args.path)["story"]).parent
+    session = new_session(args.routing, feature)
     if args.action == "prepare":
         prepare(session, args.path)
     else:
