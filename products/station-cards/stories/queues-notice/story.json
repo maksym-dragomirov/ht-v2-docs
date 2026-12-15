@@ -1,0 +1,69 @@
+{
+  "id": "queues-notice",
+  "synthetic": true,
+  "title": "Tell the station responsible about open requests, without a read log",
+  "user": "As a station responsible I see, inside the Cards queue, the requests that stopped cards at my stations, so that I can update them the same day.",
+  "opportunity": "O-04 · Nobody has to stumble on a wrong card to learn it is wrong (BRA-20); an owner must be told of revisions (HAL-29, HAL-42)",
+  "hypothesis": "H-05 · An in-app notice of open requests at one's own hall may cut the days from request to updated card (NFR-08).",
+  "requirement": "MVP-402 · FR-Q-03 in-app notice (ROQ-11 decided in D-E4-01..06): open requests in scope, no read state (INV-02, NFR-03), no outbound channel, Quality out of scope (ROQ-04).",
+  "sources": [
+    "S-401 · requirements.md FR-Q-03, INV-02, NFR-01, NFR-03",
+    "S-403 · stories/E4-work-queues-and-notifications.md US-403",
+    "S-404 · decisions.md D-E4-01..06"
+  ],
+  "metric": {
+    "name": "Cards not current (the nav count Cards (n))",
+    "baseline": "UNKNOWN — needs a first real count of stale cards in the live app",
+    "target": "UNKNOWN — needs a human owner (ROQ-25)",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Read the Cards (n) count and the two queue lengths daily during the pilot; compare with the first real count."
+  },
+  "architecture": "Cards queue page -> GET /api/queues/notices -> SQLite change_request joined to card/station (derived, read only, stateless; no new table).",
+  "demo": "As halls administrator I see R-3, R-2, R-5, R-1 above the queues; as hall responsible of Woodcraft I see \"No request is waiting at a station.\"; reloading changes nothing.",
+  "blockedBy": [
+    "queues-lists"
+  ],
+  "cases": [
+    {
+      "id": "AC-4031",
+      "given": "the demo's four open requests R-1, R-2, R-3, R-5 (R-4 is closed)",
+      "when": "a halls administrator opens the Cards queue",
+      "then": "the panel \"Requests waiting at stations\" lists R-3, R-2, R-5, R-1 (newest first), each with hall › station, board, the reason, \"Filed YYYY-MM-DD\", \"n card(s) stopped\", the responsible role or \"not assigned\", and a link to the station's cards",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-4032",
+      "given": "a hall responsible of Woodcraft, a hall responsible of Electronics, and a request whose cards all become current or are retired",
+      "when": "each opens the Cards queue",
+      "then": "Woodcraft sees \"No request is waiting at a station.\" with count 0, Electronics sees its four requests only, and a request disappears as soon as none of its cards is not \"current\"",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-4033",
+      "given": "any reader opens or reloads the Cards queue repeatedly",
+      "when": "the notice is read twice",
+      "then": "both reads are identical, the notice has no unread, new, seen or dismiss state or control, shows no \"since you last looked\" wording, and says \"This list shows what is open right now, for whoever looks. It does not record who has read it.\"",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-4034",
+      "given": "a board changer, an anyone role, a request without a role, a hall responsible of another hall",
+      "when": "they call GET /api/queues/notices or write to it",
+      "then": "board changer and anyone get 403 {\"error\":\"Forbidden\"}; a hall responsible sees only own-hall requests (a hall query parameter is ignored); writes are 404; items carry no filer, reader or time of day",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
