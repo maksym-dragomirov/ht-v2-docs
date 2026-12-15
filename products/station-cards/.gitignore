@@ -1,0 +1,11 @@
+.delivery/
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+data/
+test-results/
+playwright-report/
+__pycache__/
+.env
+.env.*
