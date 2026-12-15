@@ -12,3 +12,4 @@
 !demo/app/index.html
 !demo/tests/*.mjs
 !demo/strict-reporter.mjs
+!tests/story.json

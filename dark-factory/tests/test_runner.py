@@ -19,8 +19,8 @@ class RunnerTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.out = Path(tmp.name)
         self.path = self.out / "unit.xml"
-        self.story = json.loads((ROOT / "demo/story.json").read_text(encoding="utf-8"))
-        self.config = json.loads((ROOT / "demo/checks.json").read_text(encoding="utf-8"))
+        self.story = json.loads((ROOT / "tests/story.json").read_text(encoding="utf-8"))
+        self.config = {gate: ["{python}", "-c", "pass"] for gate in run.GATES}
 
     def junit(self, body):
         self.path.write_text("<testsuite>" + body + "</testsuite>", encoding="utf-8")

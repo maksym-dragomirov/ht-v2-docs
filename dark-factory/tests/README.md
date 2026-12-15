@@ -9,18 +9,18 @@ Run each cycle in a fresh copy of the same commit with a separate agent. Start i
 ```sh
 python factory.py --help
 python -m unittest discover -s tests -v
-python factory.py jira demo/story.json
+python factory.py jira tests/story.json
 ```
 
-**Pass** · All commands exit zero. The local Jira preview contains AC-01 through AC-04. The [offline tests](test_factory.py) demonstrate separate approval stops, file boundaries, context and call limits, independent reviews and bounded repairs. Confirm the checkout stays clean. Save the test summary and redacted preview. Stop if anything requires credentials or publishes data.
+**Pass** · All commands exit zero. The local Jira preview contains AC-01 and AC-02. The dispatcher test checks the actual prompt and event log for every role. It limits each role plus skill bundle to under 5,000 characters before project data. The [offline tests](test_factory.py) demonstrate separate approval stops, file boundaries, context and call limits, independent reviews and bounded repairs. Confirm the checkout stays clean. Save the test summary and redacted preview. Stop if anything requires credentials or publishes data.
 
 The [fixture worker](fixture_worker.py) simulates model and check responses. Its XML cannot serve as application evidence.
 
 ## 2. Delivery and recovery
 
-**Owner** · A separate delivery agent in a disposable copy. Run the [demo checks](../demo/README.md) first. Require all nine commands to pass and inspect the four cases in JUnit and Playwright. Manually try a second recovery sequence, such as 5 → 4 → 5. Expect decline, accept, decline without changing availability.
+**Owner** · A separate delivery agent in a disposable checkout of [PR #4](https://github.com/maksym-dragomirov/ht-v2-docs/pull/4), which includes the app and harness. Run the [demo checks](https://github.com/maksym-dragomirov/ht-v2-docs/blob/codex/factory-verification/dark-factory/demo/README.md) first. Require all nine commands to pass and inspect the four cases in JUnit and Playwright. Manually try a second recovery sequence, such as 5 → 4 → 5. Expect decline, accept, decline without changing availability.
 
-**Optional model run** · With an authorized quota, Chromium and a signed-in Claude CLI, run `python tests/live_rehearsal.py` from the factory root. The [harness](live_rehearsal.py) introduces a strict comparison so a group of four fails AC-01. It uses the [economy profile](../orchestrator/economy.yaml) and compares all assigned files to the trusted fixture before executing changes.
+**Optional model run** · With an authorized quota, Chromium and a signed-in Claude CLI, run `python tests/live_rehearsal.py` from the factory root. The [harness](https://github.com/maksym-dragomirov/ht-v2-docs/blob/codex/factory-verification/dark-factory/tests/live_rehearsal.py) introduces a strict comparison so a group of four fails AC-01. It uses the [economy profile](../orchestrator/economy.yaml) and compares all assigned files to the trusted fixture before executing changes.
 
 **Pass** · Observe the initial failure, only `app/rule.mjs` edited, all checks green and two independent reviewer passes. Save the clean demo's report separately from the model receipt at `.delivery/flow-*/trial.json`. The temporary model workspace is discarded. Stop on unexpected writes, exhausted repairs, missing proof or a blocked review. Never relax the guard. This tests a bounded repair.
 

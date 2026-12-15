@@ -19,7 +19,7 @@ python dark-factory/factory.py jira specs/seat/story.json
 python dark-factory/factory.py jira specs/seat/story.json --site team.atlassian.net --project TEAM --publish
 ```
 
-Preview is local. For a real approved, unblocked story the [Jira adapter](jira/__init__.py) checks a stable project label using [JQL search](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/). It creates only on zero matches, then verifies fields by key. Conflicting or multiple results stop publication. After a timeout check Jira manually before clearing any local pending marker. It expects Story, labels and standard fields. For projects with custom requirements or dependencies use the [host connector procedure](../skills/spec-to-jira/queue.md).
+Preview is local. For a real approved, unblocked story the [Jira adapter](jira/__init__.py) checks a stable project label using [JQL search](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/). It creates only on zero matches, then verifies fields by key. Conflicting or multiple results stop publication. After a timeout check Jira manually before clearing any local pending marker. It expects Story, labels and standard fields. For projects with custom requirements or dependencies use the [host connector procedure](../skills/spec-to-jira/SKILL.md).
 
 ## GitHub
 

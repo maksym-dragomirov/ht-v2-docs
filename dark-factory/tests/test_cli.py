@@ -13,15 +13,15 @@ class Preview(unittest.TestCase):
         env = dict(os.environ, PYTHONIOENCODING="ascii")
         env.pop("ATLASSIAN_API_TOKEN", None)
         result = subprocess.run([sys.executable, str(ROOT / "factory.py"), "jira",
-                                 str(ROOT / "demo/story.json")],
+                                 str(ROOT / "tests/story.json")],
                                 env=env, capture_output=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("→", result.stdout.decode("utf-8"))
-        self.assertIn(b"kit-pickup-001", result.stdout)
+        self.assertIn(b"kit-status-check", result.stdout)
 
     def test_rehearsal_cannot_create_a_jira_story(self):
         result = subprocess.run([sys.executable, str(ROOT / "factory.py"), "jira",
-                                 str(ROOT / "demo/story.json"), "--site",
+                                 str(ROOT / "tests/story.json"), "--site",
                                  "test.atlassian.net", "--project", "TEST", "--publish"],
                                 capture_output=True, timeout=15)
         self.assertNotEqual(result.returncode, 0)

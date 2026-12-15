@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends python3 \
  && python3 -c "import sys; assert sys.version_info >= (3, 11)" \
  && chmod -R a+rX /ms-playwright
 COPY quality-gates/run.py /opt/kit/quality-gates/
-COPY tests/test_runner.py /opt/kit/tests/
+COPY tests/test_runner.py tests/story.json /opt/kit/tests/
 COPY demo/ ./
 RUN mkdir -p .delivery && chown node:node .delivery
 USER node

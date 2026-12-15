@@ -4,7 +4,7 @@ import shutil
 from pathlib import Path
 import uuid
 
-from dispatch import BUILDERS, REVIEWERS, ROOT, Session, load, read, require, save
+from dispatch import BUILDERS, REVIEWERS, Session, load, read, require, save
 import run as gates
 from evidence import digest, proof_files
 
@@ -37,11 +37,15 @@ def prepare(session, folder):
         documents[key] = read(path)
     path = folder / "story.json"
     if not path.exists():
-        example = load(ROOT / "demo/story.json")
         answer = session.ask("business-analyst",
-                             "Write one complete vertical story matching the example schema. "
+                             "Write one vertical story. Use a lowercase slug for id and blocker IDs. "
                              "Use the supplied approved documents only. Use synthetic=false.",
-                             documents, "Replace all example values: " + json.dumps(example))
+                             documents, '{"id":"slug","synthetic":false,"title":"...","user":"...",'
+                             '"opportunity":"...","hypothesis":"...","requirement":"...",'
+                             '"sources":["source and locator"],"architecture":"...","demo":"...",'
+                             '"metric":{"name":"...","baseline":"...","target":"...","timeframe":"...",'
+                             '"method":"..."},"blockedBy":[],"cases":[{"id":"AC-01","given":"...",'
+                             '"when":"...","then":"...","suites":["unit","api","ui","security"]}]}')
         require(answer.get("synthetic") is False, "Real stories cannot bypass approvals")
         gates.validate(answer)
         save(path, answer)
