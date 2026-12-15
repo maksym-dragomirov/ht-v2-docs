@@ -39,6 +39,14 @@ class Budget(unittest.TestCase):
                 self.ask(self.start())
             self.assertEqual(call.call_count, 2)
 
+    def test_legacy_config_falls_back_to_cumulative_call_limit(self):
+        self.config.pop("story_calls")
+        self.config["max_calls"] = 1
+        with patch.object(dispatch, "invoke", return_value=({}, {"output_tokens": 1})):
+            self.ask(self.start())
+            with self.assertRaisesRegex(ValueError, "story calls"):
+                self.ask(self.start())
+
     def test_role_limit_still_allows_other_roles(self):
         self.config["role_output_tokens"] = {self.role: 5}
         with patch.object(dispatch, "invoke", return_value=({}, {"output_tokens": 5})) as call:

@@ -4,6 +4,8 @@ Turn a redacted brief into one reviewed full-stack feature. A Python CLI runs se
 
 [Run a feature](orchestrator/workflow.md) · [Configure quality gates](quality-gates/contract.md) · [Connect Confluence, Jira and GitHub](integrations/README.md) · [Testing cycles](tests/README.md)
 
+[Stack adapters](orchestrator/adapter.md) · [Story budgets](orchestrator/budgets.md) · [Review policy](orchestrator/review.md) · [Repair and resume](orchestrator/recovery.md)
+
 ## Try it offline
 
 Copy just `dark-factory/` to your project, or run the CLI by absolute path. From this directory use Python 3.11+ with no third-party packages, model login or network access.
