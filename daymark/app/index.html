@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daymark • My day</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/client.mjs"></script>
+</head>
+<body>
+  <header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#255642"/><path d="M7 20h18M10 24h12M9 17a7 7 0 0 1 14 0Z" fill="#ffda87" stroke="#ffda87" stroke-width="2"/></svg>Daymark</div><span class="device">Local session</span></header>
+  <main>
+    <aside>
+      <svg class="print" viewBox="0 0 320 250" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f6bb85"/><stop offset="1" stop-color="#ffe2a6"/></linearGradient>
+          <g id="fir" fill="#123d34"><path d="M0 0 -12 32 -6 30 -16 49 -9 46 -20 65 20 65 9 46 16 49 6 30 12 32Z"/><path d="M-2 60h4v17h-4z"/></g>
+        </defs>
+        <rect width="320" height="250" fill="url(#sky)"/>
+        <circle cx="211" cy="85" r="52" fill="#fff5c3"/>
+        <path d="M0 102 56 65 98 99 133 80 197 132 259 87 320 126V250H0Z" fill="#cb8061"/>
+        <path d="M0 118 72 92 141 128 199 109 250 128 320 87V250H0Z" fill="#67816d"/>
+        <path d="M0 157Q67 95 150 151T320 139V250H0Z" fill="#386659"/>
+        <path d="M0 163H320V250H0Z" fill="#9dc0a0"/>
+        <path d="M110 174h104m-60 12h74m-118 8h32m52 8h42" stroke="#ffe0a6" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 135Q50 143 84 177T237 248L0 250ZM320 156Q280 196 218 212T88 250H320Z" fill="#1e5040"/>
+        <use href="#fir" x="31" y="107"/><use href="#fir" x="67" y="140"/>
+        <use href="#fir" x="296" y="134"/><use href="#fir" x="273" y="160"/>
+        <path d="M80 48q8 -3 13 5 6 -8 14 -6M114 34q5 -2 9 3 4 -5 10 -4" fill="none" stroke="#25483c" stroke-width="2"/>
+      </svg>
+      <div class="day"><time id="date"></time></div>
+    </aside>
+    <section>
+      <div class="heading"><h1>My day</h1></div>
+      <form id="composer" novalidate>
+        <label class="sr" for="title">Task</label>
+        <input id="title" placeholder="What needs doing?" autocomplete="off">
+        <label class="sr" for="area">Area</label>
+        <select id="area"><option>Studio</option><option>Home</option><option>Errands</option></select>
+        <button id="add" disabled>Add task</button>
+      </form>
+      <div id="error" role="alert"></div>
+      <ul id="tasks" aria-label="Tasks"></ul>
+      <p id="empty" role="status">Opening your list…</p>
+    </section>
+  </main>
+  <footer>Tasks expire after an hour of inactivity or a server restart.</footer>
+</body>
+</html>

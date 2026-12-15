@@ -1,0 +1,57 @@
+{
+  "id": "daymark-capture",
+  "synthetic": true,
+  "title": "Capture tasks into a personal day list",
+  "user": "As a maker I want to capture a short task and choose Studio, Home or Errands so I can unload my mental checklist. Save the trimmed title and area. Reloading in the same browser session restores the list. Reject blank or over-80-character titles and unknown areas. Render punctuation and HTML-like text literally. My list must be invisible to another browser.",
+  "opportunity": "O-01 Capture pending work",
+  "hypothesis": "H-01 · Quick capture may shorten planning",
+  "requirement": "MVP-01 · Capture tasks into a personal day list",
+  "sources": [
+    "S-001 · brief.md"
+  ],
+  "metric": {
+    "name": "Time to record three tasks",
+    "baseline": "UNKNOWN — observe current workflow",
+    "target": "UNKNOWN — agree before pilot",
+    "timeframe": "UNKNOWN — schedule pilot",
+    "method": "Observe a scripted activity before and after the change with consenting participants."
+  },
+  "architecture": "Loopback Node server → per-browser in-memory list → vanilla JS. Restart or idle expiry clears the list.",
+  "demo": "Create a Home task, reload and inspect the saved row.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-01",
+      "given": "A new browser session",
+      "when": "I submit a padded title and choose Home",
+      "then": "The trimmed task and area appear and survive reload",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "given": "A task form",
+      "when": "I submit invalid data then correct it",
+      "then": "Blank, overlong or unknown area values are rejected and recovery succeeds",
+      "suites": [
+        "unit",
+        "api",
+        "ui",
+        "security"
+      ]
+    },
+    {
+      "id": "AC-03",
+      "given": "Two separate browsers",
+      "when": "I add HTML-like text in one browser",
+      "then": "It is literal text and the second list is empty",
+      "suites": [
+        "security",
+        "ui"
+      ]
+    }
+  ]
+}
