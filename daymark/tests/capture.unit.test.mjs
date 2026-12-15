@@ -52,3 +52,15 @@ test('[AC-02] rejects non-objects, non-string titles and wrong keys', () => {
   assert.equal(capture({ title: 'Milk' }), null)
   assert.equal(capture(Object.assign(Object.create({ title: 'Milk' }), { area: 'Home' })), null)
 })
+
+test('[AC-02] title limit counts UTF-16 code units after trimming', () => {
+  const title = '🎨'.repeat(40)
+  assert.equal(title.length, 80)
+  assert.deepEqual(capture({title: ' ' + title + ' ', area: 'Home'}), {title, area: 'Home'})
+  assert.equal(capture({title: title + '🎨', area: 'Home'}), null)
+})
+
+test('[AC-02] inherited title with two unrelated own keys is rejected', () => {
+  const input = Object.assign(Object.create({ title: 'Milk' }), { area: 'Home', done: false })
+  assert.equal(capture(input), null)
+})
