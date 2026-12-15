@@ -1,0 +1,61 @@
+{
+  "id": "report-guide",
+  "synthetic": true,
+  "title": "Guide asks per hall and month, with their limit stated",
+  "user": "As Santa, I want new asks, already-there asks, printed sheets and open questions for one hall by month, with their limit stated, so that I read the numbers for what they can show.",
+  "opportunity": "O-E7-01 · Show progress without tracking or ranking anyone (CAP-08, OBJ-06)",
+  "hypothesis": "H-E7-03 · Showing guide asks with the stated limit may stop Santa from reading fewer new questions as success (BR-16); no baseline exists, so UNKNOWN until the pilot.",
+  "requirement": "US-702 (FR-RPT-02, BR-16): GET /api/report/halls/:hallId/guide and page #/report/:hallId/guide; new and already-there asks per month hidden by the report-privacy rule; sheets in binders and open questions as current counts (D-E7-10); the limit text; one hall; Santa only.",
+  "sources": [
+    "requirements.md FR-RPT-01..04, BR-13, INV-03, PERM-04 (prototype pack)",
+    "stories/E7-hall-and-month-report.md US-701..US-704",
+    "decisions.md D-E7-01..D-E7-14"
+  ],
+  "metric": {
+    "name": "Report cells that break the minimum group size",
+    "baseline": "UNKNOWN — the Council has not set k (ROQ-16); no report existed before this build",
+    "target": "0 cells with 0 < c < k visible (k = 5 until the Council decides)",
+    "timeframe": "Checked in every release test run and again at the pilot go-live",
+    "method": "Security and API suites read every report response as Santa and fail on any visible class A count between 1 and k-1, on any total key, and on any response that holds more than one hall."
+  },
+  "architecture": "Read-only SQL over guide_ask_count and guide_question; one backend module and one page reusing report-cards parts and the privacy rule.",
+  "demo": "As Santa I open #/report/1/guide and see Electronics: 2026-10 new 14, already there 5; 2026-11 7 and 16; 2026-12 new * and already there 9; 17 sheets in binders; 4 open questions; and the limit text.",
+  "blockedBy": [
+    "report-cards"
+  ],
+  "cases": [
+    {
+      "id": "AC-7021",
+      "given": "ask counts for Electronics in 2026-10, 2026-11 and 2026-12 (14/5, 7/16, 2/9) and no asks for Textiles",
+      "when": "Santa opens the guide report of Electronics and of Textiles",
+      "then": "Electronics shows new asks, \"already there\" asks per month, 17 sheets in binders and 4 open questions; Textiles shows 0 everywhere; the table carries the text \"Only questions put to the responsible are counted, not those put to a veteran directly. Fewer new questions is not yet success: newcomers may simply not dare to ask.\" after \"Limit.\"; the page shows one hall only",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-7022",
+      "given": "k 5 on the seed; k 10 and k 2 set in config in unit tests",
+      "when": "the guide report is built",
+      "then": "at k 5 Electronics 2026-12 new (2) is hidden and 2026-10 already-there (5, equal to k) is shown; at k 10 new 14 is shown and 7 and 2 are hidden, already-there 5 is hidden, 16 is shown, 9 is hidden; at k 2 the 2 is shown; sheets in binders and open questions are never hidden and do not depend on k; the body reports min_group_size and source \"default\" or \"config\"; the page shows the suppression note and no total (AC1 and AC2 of US-703 applied to FR-RPT-02)",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-7023",
+      "given": "the roles board-changer, halls-admin, hall-responsible and station-responsible (x-hall 1), anyone and no x-role, and Santa",
+      "when": "GET /api/report/halls/1/guide is called with extra queries and write methods and the page #/report/1/guide is opened as each role",
+      "then": "every role except Santa gets 403 with body exactly {\"error\":\"Forbidden\"}; unknown hall ids are 404 \"Hall not found\"; the body has exactly the documented keys, no key token among station, bench, shift, elf, worker, person, author, user, responsible, card, date, time, hour, day, handled, note, request and no key containing total, sum or overall; no station name, guide question text or card code appears; ?hall=3 still returns hall 1 and never \"Textiles\"; write methods are 404; the page is not rendered for the other roles and makes no /api/report/ request (INV-03, PERM-04)",
+      "suites": [
+        "api",
+        "security",
+        "ui"
+      ]
+    }
+  ]
+}

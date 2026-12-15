@@ -1,0 +1,82 @@
+{
+  "id": "report-cards",
+  "synthetic": true,
+  "title": "Hall report: stations with a role, requests, days and notes, one hall at a time",
+  "user": "As Santa, I want per hall the stations with a role, open requests at stations with no role, average days from request to paper replaced, and near-miss notes per month, one hall at a time, so that I can see whether card changes reach the floor without ranking halls.",
+  "opportunity": "O-E7-01 · Show progress without tracking or ranking anyone (CAP-08, OBJ-06)",
+  "hypothesis": "H-E7-02 · Santa seeing one hall at a time with days to paper replaced may show whether a card change reaches the floor the same day (NFR-08); baseline and target are UNKNOWN (ROQ-25).",
+  "requirement": "US-701 (FR-RPT-01, BR-13) and US-704 (FR-RPT-04, SG-10, D-E7-04, D-E7-05): GET /api/report/halls (id and name only), GET /api/report/halls/:hallId/cards, pages #/report and #/report/:hallId with a hall selector; days from card_history per D-E7-07, formatted per D-E7-08; notes cells hidden by the report-privacy rule; no target; Santa only; no two halls in any response or screen.",
+  "sources": [
+    "requirements.md FR-RPT-01..04, BR-13, INV-03, PERM-04 (prototype pack)",
+    "stories/E7-hall-and-month-report.md US-701..US-704",
+    "decisions.md D-E7-01..D-E7-14"
+  ],
+  "metric": {
+    "name": "Report cells that break the minimum group size",
+    "baseline": "UNKNOWN — the Council has not set k (ROQ-16); no report existed before this build",
+    "target": "0 cells with 0 < c < k visible (k = 5 until the Council decides)",
+    "timeframe": "Checked in every release test run and again at the pilot go-live",
+    "method": "Security and API suites read every report response as Santa and fail on any visible class A count between 1 and k-1, on any total key, and on any response that holds more than one hall."
+  },
+  "architecture": "Read-only SQL over change_request, card_history, station, near_miss_note; one backend module, one page with shared parts for the guide slice; reuses report-privacy.",
+  "demo": "As Santa I open #/report, see only \"Choose a hall to see its report. The report shows one hall at a time.\", pick Woodcraft and see 2 of 3 stations with a role, 0 open requests with no role, \"2.1 (1 request)\" days and notes 2026-10 and 2026-11 as *.",
+  "blockedBy": [
+    "report-privacy"
+  ],
+  "cases": [
+    {
+      "id": "AC-7011",
+      "given": "R-4 at Woodcraft closed 2.1 days after it opened and no other Woodcraft request is closed; Electronics has no closed request",
+      "when": "Santa opens the report for Woodcraft and for Electronics (and daysCell and requestOutcomes are called in unit tests)",
+      "then": "Woodcraft shows \"2.1 (1 request)\"; Electronics shows \"—\"; daysCell rounds the mean of unrounded days to 1 decimal ([1,2] -> \"1.5 (2 requests)\", [0.25] -> \"0.3 (1 request)\"); a request closes only when all its non-retired flagged cards were replaced and its days run to the latest replacement; after a second Woodcraft request closes 4.0 days after it opened the cell reads \"3.1 (2 requests)\"; the page states \"No target is set for this figure yet. Only closed requests count.\" and shows no colour or comparison (ROQ-25)",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-7012",
+      "given": "Woodcraft has 3 stations of which 2 have a role; a test hall has 5 stations of which 3 have a role; a request is open at the role-less Lathe station",
+      "when": "the report opens (and the unit tests change the data by SQL)",
+      "then": "Woodcraft shows \"2 of 3\" and Electronics \"9 of 9\"; the test hall gives stations_with_role 3 and stations_in_hall 5 (\"3 of 5\"), a retired station excluded; open requests at stations with no role is 0 on the seed, 1 for Woodcraft once the Lathe request is filed and still open, 0 again when both its cards are replaced, and an open request at a station that has a role is not counted",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-7013",
+      "given": "Woodcraft has one note in 2026-10 (dealt with) and one in 2026-11 (not dealt with); a hall has 2 notes in a month, one dealt with",
+      "when": "the report opens (k 5 on the seed; k 1, 2 and 5 in unit tests)",
+      "then": "Woodcraft 2026-10 is hidden (*), not 0, because the dealt-with note counts; 2026-12 shows 0; with k 1 the month with 2 notes shows 2, with k 2 it shows 2, with k 5 it is hidden; the columns are the months of all notes and asks plus the current month, at most 12; Electronics 2026-10 shows 0 and 2026-11 and 2026-12 show *; the suppression note text is shown",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-7041",
+      "given": "six halls on the seed and no hall chosen",
+      "when": "Santa opens #/report, chooses Woodcraft, then Electronics, and the halls endpoint is called",
+      "then": "GET /api/report/halls returns the six halls with only id and name, ordered by id; #/report shows the hall selector (first option \"Choose a hall\", no \"all halls\" option) and \"Choose a hall to see its report. The report shows one hall at a time.\" and no figures; choosing a hall goes to #/report/<id> and shows that hall alone (one report-hall-name element, replaced when the hall changes); the tabs link-report-cards and link-report-guide point to #/report/<id> and #/report/<id>/guide; the nav link \"Report\" is shown to Santa; an unknown hall shows \"Hall not found\"; no horizontal page overflow at 375 px (AC1 to AC4 and AC6 of US-704)",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-7042",
+      "given": "the roles board-changer, halls-admin, hall-responsible and station-responsible (x-hall 1), anyone and no x-role, and Santa",
+      "when": "the halls and cards endpoints are called, other paths and write methods are tried, and the page is opened as each role",
+      "then": "every role except Santa gets 403 with body exactly {\"error\":\"Forbidden\"}; unknown, malformed or retired hall ids are 404 {\"error\":\"Hall not found\"}; /api/report, /api/report/halls/all, /api/report/halls/all/cards and /api/report/cards are 404 {\"error\":\"Not found\"} and a ?hall=2 or ?halls=1,2 query is ignored (the body is hall 1 only and never contains \"Woodcraft\"); the cards body has exactly the documented keys at every level, no key token among station, bench, shift, elf, worker, person, author, user, responsible, card, date, time, hour, day, handled, note, request, and no key containing total, sum or overall; the text holds no station name, K- card code, R- request code or note text; a hidden cell is exactly {suppressed:true,count:null}; POST/PUT/PATCH/DELETE are 404; the page is not rendered for the other roles and makes no /api/report/ request (INV-03, PERM-04, AC5 of US-704)",
+      "suites": [
+        "api",
+        "security",
+        "ui"
+      ]
+    }
+  ]
+}

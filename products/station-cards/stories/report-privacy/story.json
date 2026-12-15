@@ -1,0 +1,67 @@
+{
+  "id": "report-privacy",
+  "synthetic": true,
+  "title": "Hide report counts below the minimum group size",
+  "user": "As the Works Council, I want every report cell below our minimum group size hidden, so that no count can point to a few elves.",
+  "opportunity": "O-E7-01 · Show progress without tracking or ranking anyone (CAP-08, OBJ-06)",
+  "hypothesis": "H-E7-01 · Hiding every event count between 1 and k-1, and showing no totals, may remove the chance to point a count at a few elves while keeping the report readable.",
+  "requirement": "US-703 (FR-RPT-03, INV-03): k from config.min_group_size, default 5 until the Council decides (D-E7-01); cell() hides 0 < c < k; totalCell() hides a total when any of its cells is hidden (D-E7-03); GET /api/report/privacy and the page #/report/privacy explain the rule; Santa only.",
+  "sources": [
+    "requirements.md FR-RPT-01..04, BR-13, INV-03, PERM-04 (prototype pack)",
+    "stories/E7-hall-and-month-report.md US-701..US-704",
+    "decisions.md D-E7-01..D-E7-14"
+  ],
+  "metric": {
+    "name": "Report cells that break the minimum group size",
+    "baseline": "UNKNOWN — the Council has not set k (ROQ-16); no report existed before this build",
+    "target": "0 cells with 0 < c < k visible (k = 5 until the Council decides)",
+    "timeframe": "Checked in every release test run and again at the pilot go-live",
+    "method": "Security and API suites read every report response as Santa and fail on any visible class A count between 1 and k-1, on any total key, and on any response that holds more than one hall."
+  },
+  "architecture": "Read-only Node module with pure functions (readMinGroupSize, cell, totalCell) over config; one route and one explainer page; the UI parts file is reused by the two report slices.",
+  "demo": "As Santa I open #/report/privacy and see Minimum group size: 5, that it is not set by the Council yet, and the examples 0 → 0, 1 → *, 4 → *, 5 → 5. A board changer is turned away.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-7031",
+      "given": "config.min_group_size is NULL, then \"3\", then each of \"0\", \"-2\", \"2.5\", \"ten\", \" 7 \" and \"\"",
+      "when": "the minimum group size is read, and GET /api/report/privacy is called as Santa on the seed",
+      "then": "NULL gives k 5 with source \"default\"; \"3\" gives k 3 with source \"config\"; each bad value gives k 5 with source \"default\"; the route returns min_group_size 5, source \"default\", mark \"*\" and the examples with actual 0, 1, 4, 5; the config row is still NULL afterwards (AC3 of US-703: k comes from config, never invented in the data)",
+      "suites": [
+        "unit",
+        "api"
+      ]
+    },
+    {
+      "id": "AC-7032",
+      "given": "k is 5 (and 3 or 1 in unit tests)",
+      "when": "cell(count, k) is called for 0, 1, 4, 5 and 6, and Santa opens #/report/privacy",
+      "then": "0 is shown as 0; 1 and 4 give {suppressed: true, count: null}; 5 and 6 are shown; with k 1 nothing is hidden; the page shows \"Minimum group size: 5\", the not-set text, the rule text and the examples \"0 → 0\", \"1 → *\", \"4 → *\", \"5 → 5\" with data-suppressed true on the starred ones (AC1 of US-703)",
+      "suites": [
+        "unit",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-7033",
+      "given": "cells whose total could reveal a hidden count by subtraction (EIR-42)",
+      "when": "totalCell is called for [14,7,2], [14,7,9], [0,0], [3] and [] with k 5, and the privacy response is scanned",
+      "then": "the totals are hidden, {false,30}, {false,0}, hidden and {false,0}; a hidden cell never carries its count (count is null); the response has no key containing total, sum or overall and only the documented keys (AC2 of US-703)",
+      "suites": [
+        "unit",
+        "security"
+      ]
+    },
+    {
+      "id": "AC-7034",
+      "given": "the roles board-changer, halls-admin, hall-responsible and station-responsible (x-hall 1), anyone, and no x-role",
+      "when": "GET /api/report/privacy is called, POST/PUT/PATCH/DELETE are tried as Santa, and the page #/report/privacy is opened as each role",
+      "then": "every role except Santa gets 403 with body exactly {\"error\":\"Forbidden\"}; Santa gets 200; the write methods are 404; the page is not rendered for the other roles (no page-report-privacy element) and makes no /api/report/ request (PERM-04)",
+      "suites": [
+        "api",
+        "security",
+        "ui"
+      ]
+    }
+  ]
+}
