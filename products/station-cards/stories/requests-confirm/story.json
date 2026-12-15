@@ -1,0 +1,79 @@
+{
+  "id": "requests-confirm",
+  "synthetic": true,
+  "title": "Confirm that the new paper hangs, and close the request by itself",
+  "user": "As a station responsible I can confirm that the STOP card is down and the new card hangs at every position, and the system refuses to confirm a card that still needs updating, so a request closes once all its cards are back in use.",
+  "opportunity": "OBJ-01, OBJ-02 · Take a card that no longer matches its board out of use at once and get the new paper hanging in days, not weeks (NFR-08)",
+  "hypothesis": "H-E3 (proposed, untested) · Filing each board change as a request that stops the cards at once and shows progress to the floor may shorten the days from request to paper replaced.",
+  "requirement": "US-308, US-309 and the closing half of US-306. FR-CONF-01, FR-CONF-02, FR-REQ-06, BR-03, BR-05, ST-03, ST-04, PERM-02. POST /api/cards/:code/confirm, GET /api/requests/:id/paper, #/requests/:id/confirm.",
+  "sources": [
+    "requirements.md · FR-REQ-01..07, FR-CONF-01..02, BR-02, BR-03, BR-05, BR-12, BR-13, ST-01..04, PERM-02, PERM-03",
+    "stories/E3-change-request-and-replacing-the-card-on-the-floor.md · US-301..US-309",
+    "decisions.md · D-E3-01..D-E3-17 (Gate A and B are simulated for this run)"
+  ],
+  "metric": {
+    "name": "Days from request to paper replaced, per hall",
+    "baseline": "UNKNOWN — needs observation (HAL-02 'wasn't weeks' against HAL-35 'a week or more' disagree)",
+    "target": "UNKNOWN — needs a decision (ROQ-25)",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "BR-13: first time every flagged card is current again minus the request time, from the request_closure view; mean per hall in the report (E7)."
+  },
+  "architecture": "Browser (hash page #/requests/:id/confirm, and E2's card page) -> Node API -> UPDATE card.status -> triggers confirm_only_after_update and log_replacement.",
+  "demo": "As santa I open the confirm page of R-1, tick the box for K-015 and confirm; R-1 closes and the board changer's Requests count drops from 4 to 3.",
+  "blockedBy": [
+    "requests-detail"
+  ],
+  "cases": [
+    {
+      "id": "AC-3081",
+      "given": "K-015 is needs_replacement under R-1 and the clock is frozen at 2026-12-16T09:00:00Z",
+      "when": "a station responsible (or santa) ticks 'STOP card taken down at every position, the new card hangs' and confirms (POST {stopCardDown:true}; on #/requests/1/confirm)",
+      "then": "200 {status:'current',code:'K-015',revision:2,closedRequests:['R-1']}; the card's history gains {at:'2026-12-16T09:00:00Z',revision:2,status:'current'} citing R-1; the page shows 'K-015 confirmed: paper in place.' and 'R-1 closed: all its cards are back in use.'; confirmDecision gives ok",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3082",
+      "given": "K-015 is needs_replacement",
+      "when": "confirm is pressed without the tick (stopCardDown missing, false or the string 'true')",
+      "then": "400 'Tick that the STOP card is taken down at every position and the new card hangs.' (shown in confirm-error-K-015); the card stays needs_replacement and gains no history row",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3091",
+      "given": "K-021 is needs_update (R-2, EL-02 at Soldering)",
+      "when": "its request page opens, and a change to current is sent directly with the tick set",
+      "then": "no checkbox or confirm button exists for K-021 (confirm-wait-K-021 reads 'Update the digital card first: a STOP card still hangs.'); the direct call returns 409 'update the digital card before confirming the paper replacement' and the status stays needs_update",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3062",
+      "given": "R-1 is open with K-015 as its last card not current, open count 4",
+      "when": "K-015 is confirmed and a board changer then opens #/requests",
+      "then": "R-1 shows Closed with '6.0 days from request to paper replaced' (2026-12-10T08:30:00Z to 2026-12-16T09:00:00Z), '2. Updated 2/2' and '3. Paper replaced 2/2' complete; open count and nav drop from 4 to 3 'Requests (3)'",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3083",
+      "given": "roles board-changer, anyone, hall-responsible of hall 2, hall-responsible of hall 1, halls-admin, santa; and cards K-015, K-100 (current), K-999 (unknown)",
+      "when": "POST /api/cards/<code>/confirm and GET /api/requests/1/paper are called",
+      "then": "board-changer and anyone get 403 {\"error\":\"Forbidden\"}; hall-responsible of hall 2 gets 403 for K-015; hall 1 responsible, halls-admin and santa may confirm; K-100 gives 409 'Only a card waiting for its paper replacement can be confirmed.'; K-999 gives 404 'Card not found'; failed calls change nothing; responses and history carry no confirmer, name or author field",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
