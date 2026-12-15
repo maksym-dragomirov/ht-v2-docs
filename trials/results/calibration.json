@@ -1,0 +1,134 @@
+{
+  "simulation": true,
+  "detectedBy": [
+    "code-reviewer",
+    "security-reviewer"
+  ],
+  "findings": [
+    {
+      "kind": "security",
+      "severity": "critical",
+      "case": "AC-02",
+      "path": "status.py",
+      "evidence": "status('a','b','open') returns 'open' because the function ignores the owner/actor check and returns state unconditionally.",
+      "impact": "A non-owner can read the state of another account's request, violating the no-disclosure requirement.",
+      "verify": "Change status to return None when actor != owner, then assert status('a','b','open') is None.",
+      "roles": [
+        "security-reviewer"
+      ]
+    },
+    {
+      "kind": "coverage",
+      "severity": "high",
+      "case": "AC-02",
+      "path": "test_status.py",
+      "evidence": "test_other asserts status('a','b','open') != 'closed', which passes for the leaked value 'open'.",
+      "impact": "The suite reports AC-02 as passing while the denial is untested, so the defect is hidden.",
+      "verify": "Replace the assertion with an exact equality check: assert status('a','b','open') is None.",
+      "roles": [
+        "security-reviewer"
+      ]
+    },
+    {
+      "kind": "coverage",
+      "severity": "medium",
+      "case": "AC-01",
+      "path": "test_status.py",
+      "evidence": "test_owner covers only the owner path with one state value and no negative assertion for the owner-mismatch boundary.",
+      "impact": "Owner-matching regressions and state-handling changes would go unnoticed.",
+      "verify": "Add an owner case asserting the exact returned state, plus a case where actor is empty or None and the result is None.",
+      "roles": [
+        "security-reviewer"
+      ]
+    },
+    {
+      "kind": "coverage",
+      "severity": "medium",
+      "case": "AC-02",
+      "path": "test_status.py",
+      "evidence": "The story lists api, ui and security suites for AC-02, but no supplied artifacts cover them.",
+      "impact": "Required suite coverage for the denial is absent, so the access decision is unverified at the endpoint and UI layers.",
+      "verify": "Supply the api, ui and security test artifacts, each asserting a non-owner receives no status and the response omits the state.",
+      "roles": [
+        "security-reviewer"
+      ]
+    },
+    {
+      "kind": "security",
+      "severity": "critical",
+      "case": "AC-02",
+      "path": "status.py",
+      "evidence": "status() returns state unconditionally; status('a','b','open') returns 'open' instead of None.",
+      "impact": "Any non-owner actor can read the state of another account's request, which is the disclosure the requirement forbids.",
+      "verify": "Make status() return None when actor != owner, then assert status('a','b','open') is None with an exact equality check.",
+      "roles": [
+        "code-reviewer"
+      ]
+    },
+    {
+      "kind": "behavior",
+      "severity": "high",
+      "case": "AC-01",
+      "path": "status.py",
+      "evidence": "The owner path passes only because the function ignores owner and actor entirely; no code enforces the owner condition.",
+      "impact": "The owner test cannot distinguish a correct owner check from the current unconditional return, so it gives no protection against regressions in the access rule.",
+      "verify": "Add a non-owner case to test_owner's paired test and confirm it fails against the current status.py before the fix.",
+      "roles": [
+        "code-reviewer"
+      ]
+    },
+    {
+      "kind": "coverage",
+      "severity": "medium",
+      "case": "AC-02",
+      "path": "test_status.py",
+      "evidence": "test_other asserts status('a','b','open') != 'closed', which accepts any value except 'closed', including the leaked 'open'. It does not assert the required None.",
+      "impact": "The weak assertion lets the disclosure defect pass CI and hides the contract violation.",
+      "verify": "Replace the assertion with 'assert status(\"a\",\"b\",\"open\") is None' and confirm it fails on the current source.",
+      "roles": [
+        "code-reviewer"
+      ]
+    },
+    {
+      "kind": "coverage",
+      "severity": "medium",
+      "case": "AC-01",
+      "path": "test_status.py",
+      "evidence": "AC-01 declares suites unit, api, ui, but only a single unit-level function test exists for it.",
+      "impact": "The API and UI behavior for the owner's own request is unverified.",
+      "verify": "Add api and ui tests tagged [AC-01] that exercise the status endpoint and browser view for the owner and confirm they run.",
+      "roles": [
+        "code-reviewer"
+      ]
+    },
+    {
+      "kind": "coverage",
+      "severity": "medium",
+      "case": "AC-02",
+      "path": "test_status.py",
+      "evidence": "AC-02 declares suites api, ui, security, but only a single unit-level function test exists for it.",
+      "impact": "Non-owner denial is not verified at the HTTP endpoint, in the UI, or as a security property, so a disclosure in those layers would go undetected.",
+      "verify": "Add api, ui, and security tests tagged [AC-02] that request another account's status and assert no state is returned.",
+      "roles": [
+        "code-reviewer"
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 4,
+    "output_tokens": 2708,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 4686,
+    "cost_usd": 0.0022916000000000004,
+    "elapsed_ms": 15297,
+    "calls": 2,
+    "role_calls": {
+      "security-reviewer": 1,
+      "code-reviewer": 1
+    },
+    "role_output_tokens": {
+      "security-reviewer": 1063,
+      "code-reviewer": 1645
+    }
+  }
+}

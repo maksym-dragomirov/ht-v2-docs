@@ -1,0 +1,47 @@
+{
+  "id": "print-binding",
+  "synthetic": true,
+  "title": "Include optional binding",
+  "user": "As a print clerk I can show a quote with or without binding.",
+  "opportunity": "O-02 · Prevent missed binding charges",
+  "hypothesis": "H-02 · Quoting extras with the base price may reduce missed charges.",
+  "requirement": "MVP-02 · Keep page pricing. Require exactly pages and bound, a boolean. Add 200 cents once for bound=true, zero for false. Reject invalid or missing values and extra fields.",
+  "sources": [
+    "S-001 · brief.md",
+    "S-002 · brief.md"
+  ],
+  "metric": {
+    "name": "Incorrect quotes per order",
+    "baseline": "UNKNOWN — observe manual quotes",
+    "target": "UNKNOWN — agree with shop owner",
+    "timeframe": "UNKNOWN — schedule trial",
+    "method": "Compare clerk quotes to the price sheet before and during trial."
+  },
+  "architecture": "Stateless browser form → loopback quote calculation in integer cents.",
+  "demo": "Given 12 pages, I quote with binding switched on and then off. I see $3.20 (320 cents) then $1.20 (120 cents).",
+  "blockedBy": [
+    "print-pages"
+  ],
+  "cases": [
+    {
+      "id": "AC-21",
+      "given": "12 pages",
+      "when": "I quote with binding switched on and then off",
+      "then": "I see $3.20 (320 cents) then $1.20 (120 cents)",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-22",
+      "given": "bound missing or set to a string, invalid pages or extra fields",
+      "when": "I submit a quote request",
+      "then": "the server rejects each invalid order with no quote",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

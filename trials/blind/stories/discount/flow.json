@@ -1,0 +1,32 @@
+{
+  "story": "stories/discount/story.json",
+  "checks": "checks.json",
+  "contract": "Node 24 ESM. app/discount.mjs exports synchronous function run(input) returning integer cents or null for invalid JSON values. Accept only non-null plain JSON objects with exactly the specified own keys. No mutation or coercion. Import run as prior from ./binding.mjs and call with only its expected fields. Preserve a null result. Keep page and binding rules. Require exactly pages, bound and member, where member must be boolean. For member=true and subtotal INCLUDING binding at least 1000 cents, subtract 100 cents once. Otherwise use full subtotal. Reject invalid or missing values and extra fields. app/discount-ui.mjs exports functions fields(group) appending labeled DOM controls to fieldset group, payload(data) taking FormData and returning the request object, summary(cents) returning a dollar string like \"$1.20\" (two decimals). Import fields and payload from ./binding-ui.mjs and extend them. Append an initially unchecked checkbox labeled Member named member. Include member as a boolean from FormData.has('member'). Never compute the quote in the browser. The shared harness handles rendering, events, disabled state, errors and fetch. GET /discount serves the form with button Get quote and output element. POST /api/discount JSON example {pages:80,bound:true,member:true} → HTTP 200 {value:integerCents}, invalid order → 400 {error:\"Invalid input\"}. QA use node:test, node:assert/strict and ../app/discount.mjs for unit tests. Use @playwright/test page for ui, request for api and security via request.post(relativePath,{data:order}). Assert all examples for required suites. Tag each test name with the exact bracketed case ID e.g. [AC-31]. Tests already isolated and screens captured by config. No extra dependencies, mocks, unused imports or variables. Keep code concise. Previous stories remain accessible and their tests contribute to overall totals.",
+  "files": {
+    "backend-engineer": [
+      "app/discount.mjs"
+    ],
+    "frontend-engineer": [
+      "app/discount-ui.mjs"
+    ],
+    "qa-engineer": [
+      "tests/discount.unit.test.mjs",
+      "tests/discount.api.spec.mjs",
+      "tests/discount.ui.spec.mjs",
+      "tests/discount.security.spec.mjs"
+    ]
+  },
+  "resolved": [
+    "print-binding"
+  ],
+  "context_files": [
+    "app/server.mjs",
+    "app/index.html",
+    "app/shell.mjs",
+    "playwright.config.mjs",
+    "app/pages.mjs",
+    "app/pages-ui.mjs",
+    "app/binding.mjs",
+    "app/binding-ui.mjs"
+  ]
+}

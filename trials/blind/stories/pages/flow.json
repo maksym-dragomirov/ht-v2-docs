@@ -1,0 +1,26 @@
+{
+  "story": "stories/pages/story.json",
+  "checks": "checks.json",
+  "contract": "Node 24 ESM. app/pages.mjs exports synchronous function run(input) returning integer cents or null for invalid JSON values. Accept only non-null plain JSON objects with exactly the specified own keys. No mutation or coercion. Charge 10 cents per page. Require pages, a JSON integer between 1 and 500 inclusive. Reject other types, out-of-range values and extra fields. app/pages-ui.mjs exports functions fields(group) appending labeled DOM controls to fieldset group, payload(data) taking FormData and returning the request object, summary(cents) returning a dollar string like \"$1.20\" (two decimals). Only pages. Append an accessible required numeric input labeled Pages named pages, min=1 max=500 step=1. Read pages as a number. Never compute the quote in the browser. The shared harness handles rendering, events, disabled state, errors and fetch. GET /pages serves the form with button Get quote and output element. POST /api/pages JSON example {pages:12} → HTTP 200 {value:integerCents}, invalid order → 400 {error:\"Invalid input\"}. QA use node:test, node:assert/strict and ../app/pages.mjs for unit tests. Use @playwright/test page for ui, request for api and security via request.post(relativePath,{data:order}). Assert all examples for required suites. Tag each test name with the exact bracketed case ID e.g. [AC-11]. Tests already isolated and screens captured by config. No extra dependencies, mocks, unused imports or variables. Keep code concise. Previous stories remain accessible and their tests contribute to overall totals.",
+  "files": {
+    "backend-engineer": [
+      "app/pages.mjs"
+    ],
+    "frontend-engineer": [
+      "app/pages-ui.mjs"
+    ],
+    "qa-engineer": [
+      "tests/pages.unit.test.mjs",
+      "tests/pages.api.spec.mjs",
+      "tests/pages.ui.spec.mjs",
+      "tests/pages.security.spec.mjs"
+    ]
+  },
+  "resolved": [],
+  "context_files": [
+    "app/server.mjs",
+    "app/index.html",
+    "app/shell.mjs",
+    "playwright.config.mjs"
+  ]
+}

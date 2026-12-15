@@ -1,0 +1,30 @@
+{
+  "story": "stories/binding/story.json",
+  "checks": "checks.json",
+  "contract": "Node 24 ESM. app/binding.mjs exports synchronous function run(input) returning integer cents or null for invalid JSON values. Accept only non-null plain JSON objects with exactly the specified own keys. No mutation or coercion. Import run as prior from ./pages.mjs and call with only its expected fields. Preserve a null result. Keep page pricing. Require exactly pages and bound, a boolean. Add 200 cents once for bound=true, zero for false. Reject invalid or missing values and extra fields. app/binding-ui.mjs exports functions fields(group) appending labeled DOM controls to fieldset group, payload(data) taking FormData and returning the request object, summary(cents) returning a dollar string like \"$1.20\" (two decimals). Import fields and payload from ./pages-ui.mjs and extend them. Append an initially unchecked checkbox labeled Binding named bound. Include bound as a boolean from FormData.has('bound'). Never compute the quote in the browser. The shared harness handles rendering, events, disabled state, errors and fetch. GET /binding serves the form with button Get quote and output element. POST /api/binding JSON example {pages:12,bound:true} → HTTP 200 {value:integerCents}, invalid order → 400 {error:\"Invalid input\"}. QA use node:test, node:assert/strict and ../app/binding.mjs for unit tests. Use @playwright/test page for ui, request for api and security via request.post(relativePath,{data:order}). Assert all examples for required suites. Tag each test name with the exact bracketed case ID e.g. [AC-21]. Tests already isolated and screens captured by config. No extra dependencies, mocks, unused imports or variables. Keep code concise. Previous stories remain accessible and their tests contribute to overall totals.",
+  "files": {
+    "backend-engineer": [
+      "app/binding.mjs"
+    ],
+    "frontend-engineer": [
+      "app/binding-ui.mjs"
+    ],
+    "qa-engineer": [
+      "tests/binding.unit.test.mjs",
+      "tests/binding.api.spec.mjs",
+      "tests/binding.ui.spec.mjs",
+      "tests/binding.security.spec.mjs"
+    ]
+  },
+  "resolved": [
+    "print-pages"
+  ],
+  "context_files": [
+    "app/server.mjs",
+    "app/index.html",
+    "app/shell.mjs",
+    "playwright.config.mjs",
+    "app/pages.mjs",
+    "app/pages-ui.mjs"
+  ]
+}

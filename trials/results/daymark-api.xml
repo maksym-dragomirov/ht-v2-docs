@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="1.2350680000000003">
+  <testsuite name="capture.api.spec.mjs" timestamp="2026-12-15T15:47:19.944Z" hostname="" tests="4" failures="0" skipped="0" time="0.089" errors="0">
+    <testcase name="[AC-01] POST returns a created task with trimmed fields" classname="capture.api.spec.mjs" time="0.034">
+</testcase>
+    <testcase name="[AC-01] GET returns saved tasks newest first in the same session" classname="capture.api.spec.mjs" time="0.018">
+</testcase>
+    <testcase name="[AC-02] invalid bodies return 400 and leave the list unchanged" classname="capture.api.spec.mjs" time="0.02">
+</testcase>
+    <testcase name="[AC-02] recovers with a valid task after a rejected one" classname="capture.api.spec.mjs" time="0.017">
+</testcase>
+  </testsuite>
+  <testsuite name="focus.api.spec.mjs" timestamp="2026-12-15T15:47:19.944Z" hostname="" tests="2" failures="0" skipped="0" time="0.044" errors="0">
+    <testcase name="[AC-21] star persists and keeps done" classname="focus.api.spec.mjs" time="0.02">
+</testcase>
+    <testcase name="[AC-22] unstar keeps both tasks in All" classname="focus.api.spec.mjs" time="0.024">
+</testcase>
+  </testsuite>
+  <testsuite name="progress.api.spec.mjs" timestamp="2026-12-15T15:47:19.944Z" hostname="" tests="2" failures="0" skipped="0" time="0.035" errors="0">
+    <testcase name="[AC-11] completed task persists and repeated true stays done" classname="progress.api.spec.mjs" time="0.02">
+</testcase>
+    <testcase name="[AC-12] reopened task is active again" classname="progress.api.spec.mjs" time="0.015">
+</testcase>
+  </testsuite>
+</testsuites>

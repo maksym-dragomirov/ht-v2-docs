@@ -1,0 +1,62 @@
+{
+  "lint": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app",
+    "tests",
+    "playwright.config.mjs",
+    "strict-reporter.mjs",
+    "--max-warnings=0"
+  ],
+  "build": [
+    "{python}",
+    "preflight.py",
+    "build"
+  ],
+  "secrets": [
+    "{python}",
+    "preflight.py",
+    "secrets"
+  ],
+  "sast": [
+    "node",
+    "node_modules/eslint/bin/eslint.js",
+    "app",
+    "--rule",
+    "no-proto:error",
+    "--rule",
+    "no-extend-native:error",
+    "--max-warnings=0"
+  ],
+  "dependencies": [
+    "npm",
+    "audit",
+    "--audit-level=moderate",
+    "--fetch-retries=1"
+  ],
+  "unit": [
+    "node",
+    "--test",
+    "--test-reporter=junit",
+    "--test-reporter-destination={xml}",
+    "tests/*.unit.test.mjs"
+  ],
+  "api": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "api.spec.mjs"
+  ],
+  "ui": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "ui.spec.mjs"
+  ],
+  "security": [
+    "node",
+    "node_modules/@playwright/test/cli.js",
+    "test",
+    "security.spec.mjs"
+  ]
+}

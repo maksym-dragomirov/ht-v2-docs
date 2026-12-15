@@ -1,0 +1,353 @@
+[
+  {
+    "story": "print-pages",
+    "usage": {
+      "input_tokens": 22,
+      "output_tokens": 25162,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 64749,
+      "cost_usd": 0.025533,
+      "elapsed_ms": 125364,
+      "calls": 11,
+      "role_calls": {
+        "business-analyst": 1,
+        "architect": 1,
+        "qa-engineer": 3,
+        "backend-engineer": 1,
+        "frontend-engineer": 1,
+        "security-reviewer": 2,
+        "code-reviewer": 2
+      },
+      "role_output_tokens": {
+        "business-analyst": 1084,
+        "architect": 1515,
+        "qa-engineer": 8660,
+        "backend-engineer": 2048,
+        "frontend-engineer": 1948,
+        "security-reviewer": 4510,
+        "code-reviewer": 5397
+      }
+    },
+    "calls": [
+      {
+        "role": "business-analyst",
+        "model": "haiku",
+        "output": 1084,
+        "outcome": "returned"
+      },
+      {
+        "role": "architect",
+        "model": "haiku",
+        "output": 1515,
+        "outcome": "returned"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 6196,
+        "outcome": "returned"
+      },
+      {
+        "role": "backend-engineer",
+        "model": "haiku",
+        "output": 2048,
+        "outcome": "returned"
+      },
+      {
+        "role": "frontend-engineer",
+        "model": "haiku",
+        "output": 1948,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 3132,
+        "outcome": "repair"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 3104,
+        "outcome": "pass"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 1617,
+        "outcome": "returned"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 847,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 1378,
+        "outcome": "pass"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 2293,
+        "outcome": "pass"
+      }
+    ],
+    "tests": {
+      "unit": 3,
+      "api": 2,
+      "ui": 1,
+      "security": 11
+    },
+    "suitesByCase": {
+      "AC-11": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-12": [
+        "security"
+      ]
+    },
+    "nineGates": "pass",
+    "review": [
+      "- **security-reviewer** pass · AC-12 in tests/pages.security.spec.mjs now asserts 400 and {error:'Invalid input'} for 0, 501, -1, 1.5, '12', null, missing, extra price, true, [12] and {}. Prior medium coverage finding is resolved.",
+      "- **code-reviewer** pass · AC-11 has unit, api and ui tests tracing to run() and the server 200 path. AC-12 security tests trace to run() null and the 400 body for all listed invalid inputs, including boundaries 0, 501, and the wrong-type cases."
+    ]
+  },
+  {
+    "story": "print-binding",
+    "usage": {
+      "input_tokens": 14,
+      "output_tokens": 23302,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 38910,
+      "cost_usd": 0.0194344,
+      "elapsed_ms": 108334,
+      "calls": 7,
+      "role_calls": {
+        "business-analyst": 1,
+        "architect": 1,
+        "qa-engineer": 1,
+        "backend-engineer": 1,
+        "frontend-engineer": 1,
+        "security-reviewer": 1,
+        "code-reviewer": 1
+      },
+      "role_output_tokens": {
+        "business-analyst": 366,
+        "architect": 1083,
+        "qa-engineer": 7499,
+        "backend-engineer": 1002,
+        "frontend-engineer": 1549,
+        "security-reviewer": 6886,
+        "code-reviewer": 4917
+      }
+    },
+    "calls": [
+      {
+        "role": "business-analyst",
+        "model": "haiku",
+        "output": 366,
+        "outcome": "returned"
+      },
+      {
+        "role": "architect",
+        "model": "haiku",
+        "output": 1083,
+        "outcome": "returned"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 7499,
+        "outcome": "returned"
+      },
+      {
+        "role": "backend-engineer",
+        "model": "haiku",
+        "output": 1002,
+        "outcome": "returned"
+      },
+      {
+        "role": "frontend-engineer",
+        "model": "haiku",
+        "output": 1549,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 6886,
+        "outcome": "pass"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 4917,
+        "outcome": "pass"
+      }
+    ],
+    "tests": {
+      "unit": 11,
+      "api": 6,
+      "ui": 2,
+      "security": 20
+    },
+    "suitesByCase": {
+      "AC-11": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-12": [
+        "security"
+      ],
+      "AC-21": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-22": [
+        "security"
+      ]
+    },
+    "nineGates": "pass",
+    "review": [
+      "- **security-reviewer** pass · AC-21 and AC-22 traced through binding.mjs, server.mjs, binding-ui.mjs and the four test files: pricing, bound validation, 400 bodies and UI toggle match the contract. No exposure found. Report totals differ from supplied current-story tests.",
+      "- **code-reviewer** pass · Traced AC-21 unit/api/ui and AC-22 security. Imports, JSON key checks, 200/400 bodies, the checkbox wiring and UI expectations match the contract. Only a low-severity gap remains."
+    ]
+  },
+  {
+    "story": "print-discount",
+    "usage": {
+      "input_tokens": 20,
+      "output_tokens": 30149,
+      "cache_read_input_tokens": 0,
+      "cache_creation_input_tokens": 69079,
+      "cost_usd": 0.028892300000000003,
+      "elapsed_ms": 142366,
+      "calls": 10,
+      "role_calls": {
+        "business-analyst": 1,
+        "architect": 1,
+        "qa-engineer": 2,
+        "backend-engineer": 1,
+        "frontend-engineer": 1,
+        "security-reviewer": 2,
+        "code-reviewer": 2
+      },
+      "role_output_tokens": {
+        "business-analyst": 1211,
+        "architect": 1044,
+        "qa-engineer": 10258,
+        "backend-engineer": 1303,
+        "frontend-engineer": 1972,
+        "security-reviewer": 6324,
+        "code-reviewer": 8037
+      }
+    },
+    "calls": [
+      {
+        "role": "business-analyst",
+        "model": "haiku",
+        "output": 1211,
+        "outcome": "returned"
+      },
+      {
+        "role": "architect",
+        "model": "haiku",
+        "output": 1044,
+        "outcome": "returned"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 9139,
+        "outcome": "returned"
+      },
+      {
+        "role": "backend-engineer",
+        "model": "haiku",
+        "output": 1303,
+        "outcome": "returned"
+      },
+      {
+        "role": "frontend-engineer",
+        "model": "haiku",
+        "output": 1972,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 2957,
+        "outcome": "repair"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 3296,
+        "outcome": "pass"
+      },
+      {
+        "role": "qa-engineer",
+        "model": "haiku",
+        "output": 1119,
+        "outcome": "returned"
+      },
+      {
+        "role": "security-reviewer",
+        "model": "haiku",
+        "output": 3367,
+        "outcome": "pass"
+      },
+      {
+        "role": "code-reviewer",
+        "model": "haiku",
+        "output": 4741,
+        "outcome": "pass"
+      }
+    ],
+    "tests": {
+      "unit": 16,
+      "api": 10,
+      "ui": 5,
+      "security": 30
+    },
+    "suitesByCase": {
+      "AC-11": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-12": [
+        "security"
+      ],
+      "AC-21": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-22": [
+        "security"
+      ],
+      "AC-31": [
+        "unit",
+        "api",
+        "ui"
+      ],
+      "AC-32": [
+        "security"
+      ]
+    },
+    "nineGates": "pass",
+    "review": [
+      "- **security-reviewer** pass · AC-31 unit, api and ui cases and AC-32 security rows match app/discount.mjs and the reference contract. The prior AC-32 coverage gap is resolved: tests/discount.security.spec.mjs now includes missing bound, missing pages and string pages rows, and the supplied report lists them as passing.",
+      "- **code-reviewer** pass · Traced AC-31 unit, api and ui rows and AC-32 security rows against discount.mjs, binding.mjs, pages.mjs, server.mjs, shell.mjs and discount-ui.mjs. Expected cents, $ strings and 400 paths match. Required suites are covered."
+    ]
+  }
+]

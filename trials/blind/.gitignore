@@ -1,0 +1,6 @@
+node_modules/
+.delivery/
+test-results/
+playwright-report/
+__pycache__/
+.env*

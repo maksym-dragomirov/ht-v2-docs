@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites id="" name="" tests="5" failures="0" skipped="0" errors="0" time="3.8957030000000006">
+  <testsuite name="binding.ui.spec.mjs" timestamp="2026-12-15T15:39:55.159Z" hostname="" tests="1" failures="0" skipped="0" time="0.982" errors="0">
+    <testcase name="[AC-21] shows the 12-page quote with binding switched on and off" classname="binding.ui.spec.mjs" time="0.982">
+</testcase>
+  </testsuite>
+  <testsuite name="discount.ui.spec.mjs" timestamp="2026-12-15T15:39:55.159Z" hostname="" tests="3" failures="0" skipped="0" time="0.864" errors="0">
+    <testcase name="[AC-31] member at 1000 cents shows $9.00" classname="discount.ui.spec.mjs" time="0.304">
+</testcase>
+    <testcase name="[AC-31] member at 990 cents shows $9.90" classname="discount.ui.spec.mjs" time="0.291">
+</testcase>
+    <testcase name="[AC-31] nonmember at 1000 cents shows $10.00" classname="discount.ui.spec.mjs" time="0.269">
+</testcase>
+  </testsuite>
+  <testsuite name="pages.ui.spec.mjs" timestamp="2026-12-15T15:39:55.159Z" hostname="" tests="1" failures="0" skipped="0" time="0.25" errors="0">
+    <testcase name="[AC-11] 12 pages shows $1.20 from the server quote" classname="pages.ui.spec.mjs" time="0.25">
+</testcase>
+  </testsuite>
+</testsuites>

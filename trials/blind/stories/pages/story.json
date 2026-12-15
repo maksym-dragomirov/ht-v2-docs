@@ -1,0 +1,44 @@
+{
+  "id": "print-pages",
+  "synthetic": true,
+  "title": "Get a base print quote",
+  "user": "As a print clerk I can price a print job in cents without using a calculator.",
+  "opportunity": "O-01 · Prevent per-page pricing errors",
+  "hypothesis": "H-01 · A page calculator may reduce wrong base prices.",
+  "requirement": "MVP-01 · Charge 10 cents per page. Require pages, a JSON integer between 1 and 500 inclusive. Reject other types, out-of-range values and extra fields.",
+  "sources": [
+    "S-001 · brief.md"
+  ],
+  "metric": {
+    "name": "Incorrect quotes per order",
+    "baseline": "UNKNOWN — observe manual quotes",
+    "target": "UNKNOWN — agree with shop owner",
+    "timeframe": "UNKNOWN — schedule trial",
+    "method": "Compare clerk quotes to the price sheet before and during trial."
+  },
+  "architecture": "Stateless browser form → loopback quote calculation in integer cents.",
+  "demo": "Given 12 pages, I request a quote. I receive 120 cents and see $1.20.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-11",
+      "given": "12 pages",
+      "when": "I request a quote",
+      "then": "I receive 120 cents and see $1.20",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-12",
+      "given": "pages outside 1–500, a string count or an added price field",
+      "when": "I submit a quote request",
+      "then": "the server rejects each invalid order with no quote",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

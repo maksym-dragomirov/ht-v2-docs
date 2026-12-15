@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites id="" name="" tests="13" failures="0" skipped="0" errors="0" time="1.370797">
+  <testsuite name="capture.security.spec.mjs" timestamp="2026-12-15T15:47:30.922Z" hostname="" tests="3" failures="0" skipped="0" time="0.073" errors="0">
+    <testcase name="[AC-02] rejects non-JSON, extra-key and prototype-key bodies" classname="capture.security.spec.mjs" time="0.045">
+</testcase>
+    <testcase name="[AC-02] rejects oversized bodies and keeps the list empty" classname="capture.security.spec.mjs" time="0.01">
+</testcase>
+    <testcase name="[AC-03] stores HTML-like text literally and hides it from another session" classname="capture.security.spec.mjs" time="0.018">
+</testcase>
+  </testsuite>
+  <testsuite name="focus.security.spec.mjs" timestamp="2026-12-15T15:47:30.922Z" hostname="" tests="4" failures="0" skipped="0" time="0.071" errors="0">
+    <testcase name="[AC-23] bad flags are rejected and state is unchanged" classname="focus.security.spec.mjs" time="0.035">
+</testcase>
+    <testcase name="[AC-23] other session cannot star and owner state is unchanged" classname="focus.security.spec.mjs" time="0.017">
+</testcase>
+    <testcase name="[AC-23] missing task star is rejected" classname="focus.security.spec.mjs" time="0.006">
+</testcase>
+    <testcase name="[AC-23] other session denial leaks no task fields" classname="focus.security.spec.mjs" time="0.013">
+</testcase>
+  </testsuite>
+  <testsuite name="progress.security.spec.mjs" timestamp="2026-12-15T15:47:30.922Z" hostname="" tests="6" failures="0" skipped="0" time="0.101" errors="0">
+    <testcase name="[AC-13] other session cannot change a task" classname="progress.security.spec.mjs" time="0.02">
+</testcase>
+    <testcase name="[AC-13] missing task is rejected and nothing changes" classname="progress.security.spec.mjs" time="0.011">
+</testcase>
+    <testcase name="[AC-13] rejects string flag and keeps owner state" classname="progress.security.spec.mjs" time="0.015">
+</testcase>
+    <testcase name="[AC-13] rejects numeric flag and keeps owner state" classname="progress.security.spec.mjs" time="0.016">
+</testcase>
+    <testcase name="[AC-13] rejects empty body and keeps owner state" classname="progress.security.spec.mjs" time="0.025">
+</testcase>
+    <testcase name="[AC-13] rejects extra key and keeps owner state" classname="progress.security.spec.mjs" time="0.014">
+</testcase>
+  </testsuite>
+</testsuites>
