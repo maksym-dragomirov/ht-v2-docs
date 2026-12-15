@@ -53,7 +53,7 @@ python dark-factory/factory.py review flow.json
 ```
 
 - **Run** gives QA the cases and its test files before the builders see the slice. Backend and frontend workers each return full contents for changed owned files. Only a short service handoff crosses that boundary.
-- **Verify** runs the nine commands on each attempt. A failed gate returns failing case names and a short diagnostic, never raw logs. Reviewers independently receive the selected files, contract and passing matrix. Neither gets the other's verdict. Both must pass.
+- **Verify** runs the nine commands on each attempt. A failed gate returns failing case names and a short diagnostic, never raw logs. Reviewers independently receive the selected files, contract and passing matrix. Neither gets the other's verdict. Both must pass. See [severity, evidence and advisory findings](review.md).
 - **Repair** returns failures to the builders up to twice. QA edits again only when a reviewer explicitly requests a test correction. Inspect test changes for weakened assertions. A blocked review, invalid output, stale document, budget limit or unresolved dependency stops the run. Failed attempts retain local reports.
 - **Review** runs checks and two fresh reviewers without implementation edits or automatic repairs. Use it after an authorized commit on a clean checkout. Use `--rehearsal` only with synthetic stories. Synthetic evidence is rejected for publication.
 - **Publish** requires explicit authority. Review the successful folder, verify the approved commit was pushed and follow [the connector instructions](../integrations/README.md). A run never commits, pushes, merges or deploys.

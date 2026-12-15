@@ -7,6 +7,7 @@ import uuid
 
 from dispatch import BUILDERS, REVIEWERS, Session, load, read, require, save
 import run as gates
+from review import assess
 from evidence import digest, proof_files
 
 
@@ -160,6 +161,8 @@ def deliver(session, job_path, rehearsal=False, review_only=False):
     require(isinstance(editable, list) and set(editable) <= names, "Unknown editable file")
     context = {"story": story, "contract": job["contract"], "reference": contents(reference),
                "editable": editable}
+    context["review_files"] = job.get("review_files", {})
+    previous = None
     feedback = ""
     repair_tests = False
     for attempt in range(session.repairs + 1):
@@ -185,20 +188,16 @@ def deliver(session, job_path, rehearsal=False, review_only=False):
         if failed:
             feedback = diagnostics(folder, summary)
         else:
-            decisions = []
-            for role in REVIEWERS:
-                answer = session.ask(role, "Review this exact slice independently.",
-                                     {**context, "source": contents(paths), "report": summary},
-                                     '{"verdict":"pass|repair|blocked","reason":"brief evidence with path or case","target":"implementation|tests"}')
-                gates.fields(answer, "reason")
-                require(answer["verdict"] in ("pass", "repair"), f"{role} blocked: {answer['reason'][:350]}")
-                if answer["verdict"] == "repair" and answer.get("target") == "tests":
-                    repair_tests = True
-                decisions.append((role, answer["verdict"], answer["reason"][:1600]))
-            feedback = "\n".join(reason for _, verdict, reason in decisions if verdict == "repair")
+            previous = assess(session, context, contents(paths), summary, previous)
+            decisions = previous["decisions"]
+            feedback = previous["feedback"]
+            repair_tests = bool(set(previous["targets"]).intersection(owners["qa-engineer"]))
+            session.record(attempt=attempt, findings=previous["findings"])
             if not feedback:
                 require(all(digest(p) == h for p, h in {**initial, **before}.items()),
                         "Inputs changed during review")
+                for row in previous["findings"]:
+                    summary += f"\n- Advisory · {row['case']} · {row['path']} · {row['evidence']}\n"
                 finish(session, folder, story, decisions, summary, review_only)
                 return
         if review_only or attempt >= session.repairs:

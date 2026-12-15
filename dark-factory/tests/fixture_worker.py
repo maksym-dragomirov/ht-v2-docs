@@ -12,7 +12,7 @@ if sys.argv[1] == "model":
     assert sys.argv[2] == "low-" + role
     if role in ("security-reviewer", "code-reviewer"):
         assert "source" in request and "report" in request and "verdict" not in request
-        response = {"verdict": "pass", "reason": "checked the fixture behavior"}
+        response = {"verdict": "pass", "reason": "AC-01 checked the fixture behavior", "findings": []}
     else:
         path, = request["owned"]
         if role == "qa-engineer":
