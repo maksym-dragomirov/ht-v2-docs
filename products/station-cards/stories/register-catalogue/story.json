@@ -1,0 +1,77 @@
+{
+  "id": "register-catalogue",
+  "synthetic": true,
+  "title": "Administer boards and responsible roles",
+  "user": "As a halls administrator I can create, edit and retire boards and create, rename and delete responsible roles, so that the register matches the factory and a role is never a person's name.",
+  "opportunity": "O-E1 · Keep the register true without developer help (epic E1, CAP-01)",
+  "hypothesis": "H-E1-3 · Letting the halls administrator maintain boards and roles may keep stations and cards pointing at real boards and roles; baseline UNKNOWN.",
+  "requirement": "FR-REG-05, INV-01, ROQ-05, US-105 parts (b) boards and (c) roles · Create/edit/retire boards, create/rename/delete roles. Retiring a board with cards is refused with a clear message; a role still assigned to a station cannot be deleted; only Santa and the halls administrator may do this.",
+  "sources": [
+    "S-E1-01 · prototype/stories/E1-hall-and-station-register.md US-105",
+    "S-E1-02 · prototype/requirements.md FR-REG-05, INV-01, ROQ-05",
+    "S-E1-03 · products/station-cards/decisions.md D-E1-03, D-E1-08, D-E1-09, D-E1-10, D-E1-11, D-E1-13"
+  ],
+  "metric": {
+    "name": "Stations with a responsible role, per hall",
+    "baseline": "UNKNOWN — never counted; needs the first run of the register (E7 FR-RPT-01 column 'x of y')",
+    "target": "UNKNOWN — needs a decision by the halls administrator and Santa",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Count stations with and without a responsible role per hall from the register (E7 report column), before and during the pilot."
+  },
+  "architecture": "Browser (#/admin/catalogue) -> /api/admin/boards* and /api/admin/roles* (PERM-02 plus a role check) -> board and responsible tables; no migration.",
+  "demo": "As the halls administrator I add board TT-01 'Test', see 'Board added.', retire it, and try to retire EL-03: 'This board still has 19 cards. Retire or move them first.' I add the role 'night inspector' and delete it; deleting 'shift lead' is refused because 8 stations use it.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-1051",
+      "given": "the halls administrator is working and board code TT-01 is free",
+      "when": "he or she adds board TT-01 'Test', renames it, and lists boards (POST/PUT/GET /api/admin/boards, #/admin/catalogue)",
+      "then": "the API answers 201 with {id:15,code:'TT-01',name:'Test',retired:false,cards:0}, the screen shows banner 'Board added.' and row board-row-15; a second TT-01 is refused with 409 'A board with this code already exists'; the validators accept 'EL-01' and refuse 'el-01', 'EL-1' and an empty or 61-character name with the exact messages",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1052",
+      "given": "EL-03 has 19 cards, EL-02 has 1 card and the new board TT-01 has none",
+      "when": "the administrator retires each board and then restores TT-01",
+      "then": "EL-03 is refused with 409 'This board still has 19 cards. Retire or move them first.' and stays Active; EL-02 is refused with '... 1 card. Retire or move it first.'; TT-01 retires (retired true, status 'Retired', banner 'Board retired.') and restoring it makes it 'Active' again (banner 'Board restored.')",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1053",
+      "given": "the 5 seed roles (setup technician, repair technician, quality technician, intake technician, shift lead) and the rule that a role is a job title, never a name",
+      "when": "the administrator adds 'night inspector', renames it, and tries 'anna@elf.pl', 'ELF-1001', 'Role 2' and a duplicate 'SHIFT LEAD'",
+      "then": "'night inspector' is created (201, id 6, stations 0, banner 'Role added.') and renamed; the three bad texts are refused with 'A role is a job title, not a person: use letters, spaces and hyphens only' and the duplicate with 409 'This role already exists'; the screen shows the hint 'A role is a job title, like setup technician. Never a person's name.'",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1054",
+      "given": "shift lead is assigned to 8 stations, intake technician to 1, and 'night inspector' to none",
+      "when": "the administrator deletes each role",
+      "then": "shift lead is refused with 409 'This role is still assigned to 8 stations. Assign them another role first.', intake technician with '... 1 station. Assign it another role first.', and both stay in the list; 'night inspector' is deleted (204, banner 'Role deleted.') and disappears",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1055",
+      "given": "all six roles, refused inputs and extra fields",
+      "when": "every /api/admin/boards* and /api/admin/roles* route is called",
+      "then": "board-changer, anyone, hall-responsible (hall 1) and station-responsible (hall 1) get 403 {\"error\":\"Forbidden\"} on GET, POST, PUT and DELETE and nothing changes; halls-admin and santa succeed; unknown fields (author), missing fields and bad ids are refused (400/404) with nothing stored; no actor, author or time appears in any response; a hall responsible opening #/admin/catalogue is redirected to #/halls/1",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
