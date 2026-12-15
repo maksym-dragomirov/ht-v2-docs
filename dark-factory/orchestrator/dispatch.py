@@ -110,6 +110,16 @@ class Session:
     def totals(self):
         return budget.totals(self.ledger)
 
+    def check_capacity(self, roles):
+        """Do not start a mandatory review pair if either call is already unaffordable."""
+        with budget.exclusive(self.ledger):
+            totals = self.totals()
+            require(self.calls + len(roles) <= self.limit and
+                    totals["calls"] + len(roles) <= self.config["story_calls"],
+                    "Insufficient call budget for both independent reviews")
+            for role in roles:
+                budget.check(self.config, totals, role)
+
     def escalate(self, role):
         """One targeted retry, only if configured by the operator."""
         model = self.config.get("escalation", {}).get(role)

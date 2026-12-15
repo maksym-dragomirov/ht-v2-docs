@@ -9,7 +9,7 @@ The [economy profile](economy.yaml) runs Haiku with a 42,000 output token budget
 | `story_calls`, `story_output_tokens` | All calls sharing a ledger, including failed attempts |
 | `role_calls`, `role_output_tokens` | Optional maps of role name to positive integer per story |
 
-The dispatcher checks limits before each call and records usage before returning edits. An exact limit accepts that response and prevents another call against the exhausted budget. A single response can exceed the remaining allowance. Its full reported usage counts and the dispatcher rejects the result. Use provider-side spending limits for a hard financial ceiling.
+Before a review pair starts, the dispatcher checks for two remaining calls and validates each role budget. This preflight cannot predict response sizes. The dispatcher checks limits before each call and records usage before returning edits. An exact limit accepts that response and prevents another call against the exhausted budget. A single response can exceed the remaining allowance. Its full reported usage counts and the dispatcher rejects the result. Use provider-side spending limits for a hard financial ceiling.
 
 If omitted, the cumulative story call limit defaults to `max_calls`. Use the optional Claude `effort` field (low, medium or high) only for compatible providers.
 

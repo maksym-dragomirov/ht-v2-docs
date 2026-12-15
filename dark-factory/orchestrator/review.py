@@ -84,6 +84,7 @@ def assess(session, context, source, summary, previous=None):
     if previous:
         require(changed, "No changes after review. Escalate unresolved findings.")
         task += " Recheck your prior findings, changed files and affected behavior against the fresh report."
+    session.check_capacity(REVIEWERS)
     decisions, by_role = [], {}
     for role in REVIEWERS:
         selected = selection.get(role, list(reference))

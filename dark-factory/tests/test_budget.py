@@ -30,6 +30,14 @@ class Budget(unittest.TestCase):
     def ask(self, session, role=None):
         return session.ask(role or self.role, "test", {}, "{}")
 
+    def test_no_orphan_review_when_only_one_call_remains(self):
+        self.config["story_calls"] = 2
+        with patch.object(dispatch, "invoke", return_value=({}, {"output_tokens": 1})) as call:
+            self.ask(self.start())
+            with self.assertRaisesRegex(ValueError, "both independent reviews"):
+                self.start().check_capacity(dispatch.REVIEWERS)
+            self.assertEqual(call.call_count, 1)
+
     def test_limit_survives_new_invocations(self):
         self.config["story_calls"] = 2
         with patch.object(dispatch, "invoke", return_value=({}, {"output_tokens": 1})) as call:
