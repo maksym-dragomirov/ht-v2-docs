@@ -1,0 +1,43 @@
+{
+  "slice": "register-halls",
+  "epic": "E1",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 8.0,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Exhausted budget for code-reviewer output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 22,
+    "output_tokens": 98974,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 251894,
+    "cost_usd": 0.1981018,
+    "elapsed_ms": 409473,
+    "calls": 11,
+    "role_calls": {
+      "qa-engineer": 3,
+      "backend-engineer": 1,
+      "frontend-engineer": 1,
+      "security-reviewer": 3,
+      "code-reviewer": 3
+    },
+    "role_output_tokens": {
+      "qa-engineer": 34916,
+      "backend-engineer": 6665,
+      "frontend-engineer": 10423,
+      "security-reviewer": 12359,
+      "code-reviewer": 34611
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 23,
+    "playwright": 48
+  },
+  "status": "review_open"
+}
