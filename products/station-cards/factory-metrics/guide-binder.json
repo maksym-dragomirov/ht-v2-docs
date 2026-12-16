@@ -1,0 +1,50 @@
+{
+  "slice": "guide-binder",
+  "epic": "E6",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 4.4,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 security-reviewer blocked: AC-6072 ownership and count decisions depend on stationOf, questionOf and bump in app/modules/guide-ask.api.mjs, which are not supplied. Hall and station denials and no-PII writes cannot be traced to source."
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 6.3,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Exhausted budget for story output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 22,
+    "output_tokens": 124488,
+    "cache_read_input_tokens": 47756,
+    "cache_creation_input_tokens": 159850,
+    "cost_usd": 0.20270686,
+    "elapsed_ms": 528848,
+    "calls": 11,
+    "role_calls": {
+      "qa-engineer": 3,
+      "backend-engineer": 1,
+      "frontend-engineer": 1,
+      "security-reviewer": 4,
+      "code-reviewer": 2
+    },
+    "role_output_tokens": {
+      "qa-engineer": 36126,
+      "backend-engineer": 6770,
+      "frontend-engineer": 21625,
+      "security-reviewer": 33860,
+      "code-reviewer": 26107
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 40,
+    "playwright": 105
+  },
+  "status": "review_open"
+}
