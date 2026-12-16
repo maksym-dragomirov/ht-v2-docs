@@ -53,5 +53,187 @@
     "unit": 24,
     "playwright": 58
   },
-  "status": "review_open"
+  "status": "review_open",
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 2.9,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        }
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 39533,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 31190,
+        "cost_usd": 0.026005100000000003,
+        "elapsed_ms": 149774,
+        "calls": 3,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 22589,
+          "backend-engineer": 3823,
+          "frontend-engineer": 13121
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 2.7,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        }
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 35460,
+        "cache_read_input_tokens": 20048,
+        "cache_creation_input_tokens": 11090,
+        "cost_usd": 0.02014908,
+        "elapsed_ms": 135902,
+        "calls": 3,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 19189,
+          "backend-engineer": 4023,
+          "frontend-engineer": 12248
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 2.8,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        }
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 36376,
+        "cache_read_input_tokens": 20048,
+        "cache_creation_input_tokens": 11131,
+        "cost_usd": 0.02061528,
+        "elapsed_ms": 137325,
+        "calls": 3,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 20352,
+          "backend-engineer": 3834,
+          "frontend-engineer": 12190
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 5.2,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2081] K-014 sample sits in the card-body row after the steps"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2081] K-014 sample sits in the card-body row after the steps"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2081] K-014 sample sits in the card-body row after the steps"
+        }
+      ],
+      "usage": {
+        "input_tokens": 16,
+        "output_tokens": 55575,
+        "cache_read_input_tokens": 20048,
+        "cache_creation_input_tokens": 79515,
+        "cost_usd": 0.04389258000000001,
+        "elapsed_ms": 230090,
+        "calls": 8,
+        "role_calls": {
+          "qa-engineer": 2,
+          "backend-engineer": 2,
+          "frontend-engineer": 2,
+          "security-reviewer": 1,
+          "code-reviewer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 20958,
+          "backend-engineer": 6031,
+          "frontend-engineer": 15291,
+          "security-reviewer": 5627,
+          "code-reviewer": 7668
+        }
+      }
+    }
+  ]
 }
