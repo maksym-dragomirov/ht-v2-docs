@@ -1,0 +1,11 @@
+{
+  "tests": 65,
+  "passed_first_run": 64,
+  "findings": [
+    {
+      "id": "ORA-502-13",
+      "class": "integration-only",
+      "detail": "Check the back-link target when E2's cards-list page module is installed, as the notes-leave flow conditions the link on canOpen. Always verify text retention, validation and successful correction."
+    }
+  ]
+}
