@@ -1,0 +1,57 @@
+{
+  "slice": "guide-ask",
+  "epic": "E6",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 8.2,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"security\", \"severity\": \"high\", \"case\": \"AC-6041\", \"path\": \"app/modules/guide-ask.api.mjs\", \"evidence\": \"NAME lacks the i flag, so refuses('Ask Veteran Halvard about this') and refuses('the new Elf Pip') return false and the POST stores the text.\", \"impact\": \"A named person reaches the binder, breaking US-604 (text must not name a person).\", \"verify\": \"Add refuses() and POST negative assertions for capitalised keyword plus name, e.g. NAME=/\\\\b([Nn]ewcomer|[Nn]ew [Ee]lf|[Vv]eteran|[Ee]lf)\\\\s+[A-Z][a-z]+/, and keep 'Ask Halvard' passing.\", \"roles\": [\"secur"
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 1.5,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-6083\", \"path\": \"tests/guide-ask.security.spec.mjs\", \"evidence\": \"The refused-questions test REFUSED list has only too-short, name, Polish-only and duplicate texts; no shift or time text (e.g. 'Check at 14:30 please', 'Ask on the night shift') is asserted to leave ask counts unchanged.\", \"impact\": \"The required counts-unchanged guarantee for shift and time refusals is unverified in the security suite.\", \"verify\": \"Add a shift text and a time text with expected status 400 to REFUSED and assert december() stays "
+    },
+    {
+      "n": 3,
+      "exit": 1,
+      "minutes": 1.0,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Exhausted budget for story output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 20,
+    "output_tokens": 120183,
+    "cache_read_input_tokens": 65921,
+    "cache_creation_input_tokens": 107325,
+    "cost_usd": 0.15043911,
+    "elapsed_ms": 501330,
+    "calls": 10,
+    "role_calls": {
+      "qa-engineer": 1,
+      "backend-engineer": 1,
+      "frontend-engineer": 3,
+      "security-reviewer": 3,
+      "code-reviewer": 2
+    },
+    "role_output_tokens": {
+      "qa-engineer": 35937,
+      "backend-engineer": 19965,
+      "frontend-engineer": 20035,
+      "security-reviewer": 22413,
+      "code-reviewer": 21833
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 24,
+    "playwright": 61
+  },
+  "status": "review_open"
+}

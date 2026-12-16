@@ -1,0 +1,78 @@
+{
+  "id": "guide-review",
+  "synthetic": true,
+  "title": "Run the January review: record the talk, confirm, correct or remove each sheet",
+  "user": "As a hall responsible I can record once a season per station what the veteran said has changed, is missing or is wrong, and confirm, correct or remove each sheet, so that the binder is corrected before the next season.",
+  "opportunity": "P-05 · The same questions reach the veteran every season because guidance at the bench is hard to find and use",
+  "hypothesis": "H-E6-5 · If every sheet is confirmed, corrected or removed each January, fewer printed answers are found wrong during the season.",
+  "requirement": "US-610 one talk per station and season (season = calendar year, minus 1 before September; a new save replaces it), at least one of changed, missing, wrong, refused when it names a person, a shift or a time; ROQ-15: the talk is stored only, no scheduling feature. US-611 \"Confirmed\" sets the check date to today without changing state; \"Correct\" opens the answer form; \"Remove\" needs a second press (\"Remove for good\") and deletes the question.",
+  "sources": [
+    "S-E6-1 · prototype/stories/E6-station-guide.md",
+    "S-E6-2 · prototype/repeat_interruptions/business_requirements.md, sections 4 and 5",
+    "S-E6-3 · prototype/requirements.md, FR-GUIDE-01..10, BR-15..19"
+  ],
+  "metric": {
+    "name": "Sheets confirmed, corrected or removed in the January review, per station",
+    "baseline": "UNKNOWN — needs the first January review",
+    "target": "UNKNOWN — needs the team",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Compare check dates (checked_at) of the sheets with the review season."
+  },
+  "architecture": "Hash-router review page → JSON API on SQLite (guide_review_talk keyed by station and season, guide_question updates and deletes); the season rule is one pure function.",
+  "demo": "On Flashing I open \"January binder review\", write what changed, save the talk, press \"Confirmed\" on a sheet (its check date becomes today), and \"Remove\" then \"Remove for good\" on another.",
+  "blockedBy": [
+    "guide-answer"
+  ],
+  "cases": [
+    {
+      "id": "AC-6101",
+      "given": "Flashing (station 4), the clock frozen at 2026-12-15T10:00:00Z and config season_start_month 9",
+      "when": "the talk { changed: \"The programmer was replaced.\", missing: \"\", wrong: \"\" } is saved (API and through #/stations/4/guide/review), and then a talk with all three fields empty",
+      "then": "the first is stored for station 4 and season \"2026\" (GET .../guide/review shows season \"2026\" and the talk) and the page shows \"Talk saved.\" (banner-talk); the empty one is refused with 400 \"Write down at least one of the veteran's answers.\" and the form keeps its text; seasonOf(\"2026-12-15\", 9) is \"2026\", seasonOf(\"2027-01-10\", 9) \"2026\", seasonOf(\"2026-09-01\", 9) \"2026\" and seasonOf(\"2026-08-31\", 9) \"2025\"",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6102",
+      "given": "a talk already saved for Flashing in season 2026 and another for Soldering (station 3)",
+      "when": "another talk is saved for Flashing in season 2026, then the clock moves to 2027-01-10 and one more is saved",
+      "then": "the second replaces the first (GET shows only the second); Soldering's talk is untouched; at 2027-01-10 the season is still \"2026\" and the save replaces again",
+      "suites": [
+        "api"
+      ]
+    },
+    {
+      "id": "AC-6103",
+      "given": "the review routes and a talk field naming a person, a shift or a time",
+      "when": "a talk with changed \"Ask veteran Halvard\" or wrong \"on the night shift\" is saved, and board-changer, anyone or a hall responsible of hall 2 call the routes",
+      "then": "the save is refused with 400 \"Remove the name, shift or time: the guide must not point at anyone.\" and nothing is stored; the other callers get 403 {\"error\":\"Forbidden\"}; an unknown station is 404 {\"error\":\"Station not found\"}; the talk response has only season, talk and message (no author, asker, shift or time)",
+      "suites": [
+        "api",
+        "security"
+      ]
+    },
+    {
+      "id": "AC-6111",
+      "given": "the printed question 1 at Flashing (checked 2026-10-06) and the open question 6, the clock frozen at 2026-12-15T10:00:00Z",
+      "when": "\"Confirmed\" is pressed for question 1 (UI) and posted for question 6",
+      "then": "question 1 has checkedAt \"2026-12-15\" and stays \"printed\"; the page shows its new date in review-checked-1; question 6 is refused with 409 \"An open question has no answer to confirm.\" and stays open; the Correct link of question 1 points at #/stations/4/guide/questions/1",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6112",
+      "given": "Flashing's question 3 (printed) and the open question 6",
+      "when": "\"Remove\" is pressed for question 3, then \"No\", then \"Remove\" and \"Remove for good\"; DELETE is also sent without and with ?confirm=yes",
+      "then": "after the first press \"Remove for good\" and \"No\" are offered and nothing is deleted; \"No\" restores the buttons; \"Remove for good\" deletes question 3 with its translations, shows \"\"May I change the firmware version myself?\" is removed from the binder. It will not be in the next print.\" (banner-review) and the row disappears; DELETE without confirm=yes is 400 \"Press Remove for good to confirm.\" and deletes nothing; with it the open question 6 is deleted too; deleting an unknown or foreign question is 404 {\"error\":\"Question not found\"}",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    }
+  ]
+}

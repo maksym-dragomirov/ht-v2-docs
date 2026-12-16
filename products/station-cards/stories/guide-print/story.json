@@ -1,0 +1,78 @@
+{
+  "id": "guide-print",
+  "synthetic": true,
+  "title": "Print a sheet or the whole binder in the station's languages",
+  "user": "As a hall responsible I can print one sheet or the whole binder, with a contents page by topic and each sheet in every station language labelled as corrected or machine translation, so that the binder at the station is complete and says how each translation was made.",
+  "opportunity": "P-05 · The same questions reach the veteran every season because guidance at the bench is hard to find and use",
+  "hypothesis": "H-E6-4 · If every station has a complete printed binder in its languages, newcomers look there before they go to the veteran.",
+  "requirement": "US-609 one sheet or the whole binder starting a page per sheet (station · topic, English question, each station language labelled \"(<Language>, corrected translation)\" or \"(<Language>, machine translation)\", footer \"Checked by: <role>, <date>. Printed <date time>.\"), a contents page by topic, printing sets the questions to printed (WF-03) and the station's sheet_printed_at; \"Print the whole binder\" disabled with nothing to print. ROQ-07: a language with no stored translation prints a copy of the English labelled machine translation.",
+  "sources": [
+    "S-E6-1 · prototype/stories/E6-station-guide.md",
+    "S-E6-2 · prototype/repeat_interruptions/business_requirements.md, sections 4 and 5",
+    "S-E6-3 · prototype/requirements.md, FR-GUIDE-01..10, BR-15..19"
+  ],
+  "metric": {
+    "name": "Sheets in the binders (printed questions) per hall",
+    "baseline": "UNKNOWN — needs the first printed binder",
+    "target": "UNKNOWN — needs the team",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Count printed questions per hall (report, US-702)."
+  },
+  "architecture": "Hash-router print page (a .print-area element) → preview and print JSON API on SQLite; printing is one transaction that sets question state, printed_at and station.sheet_printed_at.",
+  "demo": "On Flashing I press \"Print the sheet and contents\" on the closed question: the contents page and the sheet in English, Polish and Ukrainian appear with their labels, the question becomes printed; \"Print the whole binder\" prints the contents and all five sheets.",
+  "blockedBy": [
+    "guide-answer"
+  ],
+  "cases": [
+    {
+      "id": "AC-6091",
+      "given": "the closed question 5 at Flashing (languages en, pl, uk, checked by \"setup technician\" on 2026-12-12), the clock frozen at 2026-12-15T10:00:00Z",
+      "when": "GET .../guide/print?question=5 is read, then POST .../guide/print {question: 5}, and #/stations/4/guide/print?question=5 is opened and \"Print the sheet and contents\" pressed (window.print replaced by a counter)",
+      "then": "one sheet with heading \"Flashing · When something is wrong\", the English question and answer, the stored Polish question and answer labelled \"(Polish, machine translation)\", Ukrainian labelled \"(Ukrainian, machine translation)\" and the footer \"Checked by: setup technician, 2026-12-12. Printed 2026-12-15 10:00.\"; the contents page lists printed questions 1 to 5 under their topics; after the POST question 5 is \"printed\" with printedAt \"2026-12-15\" and station.sheetPrintedAt is \"2026-12-15T10:00:00Z\" while the preview before it said null; the UI shows banner-printed and window.print ran once; stamp, sheetFooter and kindLabel are exact",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6092",
+      "given": "question 5 at Flashing with its Polish answer corrected by the answer API to \"Połóż ją na tacy Retry.\" (same English answer, tick set), and the closed question 9 at Board intake (station 1, languages en, fr, pl, uk) which has no French row",
+      "when": "their sheets are previewed and printed",
+      "then": "Flashing's Polish block is labelled \"(Polish, corrected translation)\" with the corrected text and Ukrainian stays \"(Ukrainian, machine translation)\"; Board intake's French block is a copy of the English question and answer labelled \"(French, machine translation)\" and no language ever prints a blank (D-E6-02: \"Translation to come.\" is only the placeholder of an empty translation field)",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6093",
+      "given": "Flashing with questions 1 to 4 printed, 5 closed and 6 open",
+      "when": "POST .../guide/print {} (the whole binder) runs, and #/stations/4/guide/print is opened",
+      "then": "mode \"binder\" with five sheets for questions 1 to 5 in id order and a contents page \"Station guide: Flashing\" with the topics \"Places and materials\" (1), \"How the work goes\" (3) and \"When something is wrong\" (2, 4, 5) in that order, each topic and question also shown in Polish and Ukrainian, footer \"Contents printed 2026-12-15 10:00. Replace the earlier contents page.\"; every one of the five has state \"printed\" and printedAt \"2026-12-15\", question 6 stays \"open\"; the UI button reads \"Print the whole binder\"",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6094",
+      "given": "Lathe (station 11, no question) and the open question 6 at Flashing",
+      "when": "the whole binder of Lathe is previewed, question 6 is posted for printing, and #/stations/11/guide/print is opened",
+      "then": "both are refused with 409 \"Nothing to print: no question is closed or printed.\" and 409 \"Only a closed or printed question can be printed.\"; nothing changes (question 6 still open, sheetPrintedAt still null: the print is atomic); the page shows print-empty with that text and print-now is disabled",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6095",
+      "given": "the print routes of Flashing",
+      "when": "board-changer, anyone or a hall responsible of hall 2 calls them, with an unknown station, and with question 1 requested under station 5",
+      "then": "403 {\"error\":\"Forbidden\"} (a refused POST changes nothing), 404 {\"error\":\"Station not found\"}, 404 {\"error\":\"Question not found\"}; no response carries an author, asker, shift or time-of-day field other than the print stamp",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slice": "guide-review",
+  "epic": "E6",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 10.5,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Exhausted budget for story output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 22,
+    "output_tokens": 124769,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 206463,
+    "cost_usd": 0.20027909999999996,
+    "elapsed_ms": 527564,
+    "calls": 11,
+    "role_calls": {
+      "qa-engineer": 3,
+      "backend-engineer": 1,
+      "frontend-engineer": 1,
+      "security-reviewer": 3,
+      "code-reviewer": 3
+    },
+    "role_output_tokens": {
+      "qa-engineer": 35426,
+      "backend-engineer": 9709,
+      "frontend-engineer": 20620,
+      "security-reviewer": 27664,
+      "code-reviewer": 31350
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 49,
+    "playwright": 143
+  },
+  "status": "review_open"
+}
