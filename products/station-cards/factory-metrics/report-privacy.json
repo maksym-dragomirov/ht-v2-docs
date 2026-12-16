@@ -1,0 +1,50 @@
+{
+  "slice": "report-privacy",
+  "epic": "E7",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 6.8,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-7032\", \"path\": \"tests/report-privacy.ui.spec.mjs\", \"evidence\": \"privacy-rule is asserted only with toContainText('shown as *'). The exact RULE_TEXT required by AC-7032 is not asserted.\", \"impact\": \"The rule wording on the explainer page can change or drift without any test failing, although AC-7032 requires that text.\", \"verify\": \"Assert toHaveText with the full rule sentence from the contract on getByTestId('privacy-rule').\", \"roles\": [\"security-reviewer\"]}]"
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 1.5,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Exhausted budget for code-reviewer output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 26,
+    "output_tokens": 95278,
+    "cache_read_input_tokens": 46450,
+    "cache_creation_input_tokens": 231389,
+    "cost_usd": 0.1803399,
+    "elapsed_ms": 416557,
+    "calls": 13,
+    "role_calls": {
+      "qa-engineer": 3,
+      "backend-engineer": 1,
+      "frontend-engineer": 1,
+      "security-reviewer": 4,
+      "code-reviewer": 4
+    },
+    "role_output_tokens": {
+      "qa-engineer": 25518,
+      "backend-engineer": 3184,
+      "frontend-engineer": 5042,
+      "security-reviewer": 29394,
+      "code-reviewer": 32140
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 25,
+    "playwright": 37
+  },
+  "status": "review_open"
+}
