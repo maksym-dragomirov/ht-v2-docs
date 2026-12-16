@@ -53,5 +53,51 @@
     "unit": 27,
     "playwright": 54
   },
-  "status": "review_open"
+  "status": "review_open",
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 4.9,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: unit: [AC-5041] orderNotes lists open notes first, newest month first"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: unit: [AC-5041] orderNotes lists open notes first, newest month first"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: unit: [AC-5041] orderNotes lists open notes first, newest month first"
+        }
+      ],
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 53727,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 132760,
+        "cost_usd": 0.21428039999999998,
+        "elapsed_ms": 219719,
+        "calls": 7,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 3,
+          "frontend-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 31647,
+          "backend-engineer": 11511,
+          "frontend-engineer": 10569
+        }
+      }
+    }
+  ]
 }
