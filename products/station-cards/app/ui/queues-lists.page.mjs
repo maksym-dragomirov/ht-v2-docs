@@ -1,5 +1,6 @@
 import { h, mount, errorBox } from './dom.mjs';
 import { panel, scroll } from './common.mjs';
+import { noticePanel } from './queues-notice-panel.mjs';
 
 const COLUMNS = ['Card', 'Board', 'Where', 'Responsible', 'Revision'];
 const UPDATE_TITLE = '1. Update the digital card: a STOP card hangs (';
@@ -36,14 +37,18 @@ export const page = {
     const token = ++latest;
     mount(ctx.el, heading(), h('p', { testid: 'queue-loading' }, 'Loading...'));
     let data;
+    let notice;
     try {
-      data = await ctx.api('/api/queues/cards');
+      [data, notice] = await Promise.all([
+        ctx.api('/api/queues/cards'),
+        noticePanel(ctx.api)
+      ]);
     } catch (error) {
       if (token === latest) mount(ctx.el, heading(), errorBox(error, 'queue-error'));
       return;
     }
     if (token !== latest) return;
-    mount(ctx.el, heading(),
+    mount(ctx.el, heading(), notice,
       section('update', UPDATE_TITLE, data.update, 'Every digital card matches its board.'),
       section('replace', REPLACE_TITLE, data.replace, 'No paper card is waiting to be replaced.'));
   }
