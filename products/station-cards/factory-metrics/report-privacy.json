@@ -46,5 +46,47 @@
     "unit": 25,
     "playwright": 37
   },
-  "status": "review_open"
+  "status": "review_open",
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 1.4,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Write outside assigned paths"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 1.2,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Model response must be an object. Check provider and quota."
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 1.1,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Exhausted budget for qa-engineer output"
+        }
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 61145,
+        "cache_read_input_tokens": 31568,
+        "cache_creation_input_tokens": 17010,
+        "cost_usd": 0.03429077999999999,
+        "elapsed_ms": 223576,
+        "calls": 3,
+        "role_calls": {
+          "qa-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 61145
+        }
+      }
+    }
+  ]
 }
