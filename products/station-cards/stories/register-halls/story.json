@@ -1,0 +1,79 @@
+{
+  "id": "register-halls",
+  "synthetic": true,
+  "title": "See every hall and its stations with their bells",
+  "user": "As a halls administrator I can see every hall with its station count and bells, and as a hall responsible I can see each station of my hall with its workers, cards, responsible role, notes, guide counts and bells, so that I know where work waits.",
+  "opportunity": "O-E1 · Know which stations exist and where work waits (epic E1, CAP-01)",
+  "hypothesis": "H-E1-1 · Showing halls and stations with bells and the missing-owner gap may let people find waiting work and unowned stations without asking around; baseline UNKNOWN.",
+  "requirement": "FR-REG-01, FR-REG-02, BR-06, BR-07, BR-08, US-101, US-102 · Halls page with station count and bells shown only when above 0; hall page with station tiles (workers, cards, responsible role or 'No responsible assigned', open notes link only when above 0, guide sheets and open questions). Hall-limited roles see only their own hall.",
+  "sources": [
+    "S-E1-01 · prototype/stories/E1-hall-and-station-register.md US-101, US-102",
+    "S-E1-02 · prototype/requirements.md FR-REG-01, FR-REG-02, BR-06..BR-08",
+    "S-E1-03 · products/station-cards/decisions.md D-E1-04, D-E1-05, D-E1-06, D-E1-14"
+  ],
+  "metric": {
+    "name": "Stations with a responsible role, per hall",
+    "baseline": "UNKNOWN — never counted; needs the first run of the register (E7 FR-RPT-01 column 'x of y')",
+    "target": "UNKNOWN — needs a decision by the halls administrator and Santa",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Count stations with and without a responsible role per hall from the register (E7 report column), before and during the pilot."
+  },
+  "architecture": "Browser (#/halls, #/halls/:hallId) -> GET /api/halls, GET /api/halls/:hallId -> SQLite views hall_tile and station_tile (read only).",
+  "demo": "As Santa I open Halls: six tiles, Electronics with '9 stations' and red bell 4 and yellow bell 4. I open Electronics: Soldering shows Workers 3, Cards 7, Responsible setup technician, Near-miss notes 1 and Station guide 3 sheets with 1 open question; Lathe in Woodcraft shows 'No responsible assigned'.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-1011",
+      "given": "the demo seed: 6 halls, Electronics with 9 stations and the other halls with 3 each; one retired station or hall in a unit test",
+      "when": "the halls page opens (GET /api/halls, listHalls(db,null), #/halls)",
+      "then": "6 tiles show, each with the hall name and 'N stations' (Electronics '9 stations', Woodcraft '3 stations', a hall with one station '1 station'); retired halls are not listed and retired stations are not counted; the legend reads 'A red bell on a hall: open board change requests · A yellow bell: open questions in the station guides'; at 375 px width the page has no horizontal overflow",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1012",
+      "given": "Electronics has 4 open requests and 4 open guide questions and every other hall has 0 and 0; in a unit test a hall with exactly 1 open request and 3 open guide questions and a hall with none",
+      "when": "the halls page opens",
+      "then": "the Electronics tile shows a red bell with 4 (bell-red) and a yellow bell with 4 (bell-yellow); the Woodcraft tile shows no bell-red and no bell-yellow; the unit hall has redBell 1 and yellowBell 3 and the empty hall has 0 and 0",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1021",
+      "given": "Soldering (station 3) has 3 workers, 7 cards, responsible 'setup technician', 3 guide sheets, 1 open question, 1 open near-miss note, red bell 2 and yellow bell 1",
+      "when": "the Electronics hall page opens",
+      "then": "its tile shows 'Workers: 3', 'Cards: 7', 'Responsible: setup technician', 'Near-miss notes: 1' and 'Station guide: 3 sheets · 1 open question', a red bell 2 and a yellow bell 1; link-station-cards points to #/stations/3/cards, link-station-notes to #/stations/3/notes, link-station-guide to #/stations/3/guide and link-station-page to #/stations/3; retired stations are not shown",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1022",
+      "given": "Lathe (station 11, Woodcraft) has no responsible role; Component fitting (station 2) has 0 open notes, 0 open questions and 2 guide sheets",
+      "when": "their hall pages open",
+      "then": "the Lathe tile shows 'No responsible assigned' in the warning style (class vacant, colour rgb(138, 90, 0)) and nothing like 'Responsible:'; the Component fitting tile has no link-station-notes element, shows only 'Station guide: 2 sheets' (no open-questions-count) and no bell; the API returns responsible null for Lathe",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1023",
+      "given": "roles board-changer, anyone, hall-responsible (hall 1), station-responsible (hall 1), halls-admin and santa",
+      "when": "each calls GET /api/halls and GET /api/halls/1 or /api/halls/2, and opens #/halls/2 in the browser",
+      "then": "board-changer and anyone (also with no headers) get 403 {\"error\":\"Forbidden\"}; hall-responsible and station-responsible see only hall 1 in the list, get 200 for hall 1 and 403 for hall 2 and in the browser are redirected to #/halls/1 without a hall-tile-2; santa and halls-admin see all 6 halls; hall and station objects have exactly the documented keys, with no person name, author, time or worker code",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

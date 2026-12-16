@@ -1,0 +1,71 @@
+{
+  "id": "register-admin",
+  "synthetic": true,
+  "title": "Administer halls and stations",
+  "user": "As a halls administrator I can create, edit and retire halls and stations and choose each station's responsible role, so that the register matches the factory, and a station with cards is never retired by mistake.",
+  "opportunity": "O-E1 · Keep the register true without developer help (epic E1, CAP-01)",
+  "hypothesis": "H-E1-3 · Letting the halls administrator maintain halls, stations and their responsible roles may keep the register current and make gaps visible; baseline UNKNOWN.",
+  "requirement": "FR-REG-05, INV-01, ROQ-05, US-105 part (a) halls and stations · Create/edit/retire halls and stations, assign or clear the responsible role. A new station appears empty on its hall page. Retiring a station with cards, or a hall with stations, is refused with a clear message. Only Santa and the halls administrator administer.",
+  "sources": [
+    "S-E1-01 · prototype/stories/E1-hall-and-station-register.md US-105",
+    "S-E1-02 · prototype/requirements.md FR-REG-05, INV-01, ROQ-05",
+    "S-E1-03 · products/station-cards/decisions.md D-E1-03, D-E1-08, D-E1-09, D-E1-11, D-E1-12, D-E1-13"
+  ],
+  "metric": {
+    "name": "Stations with a responsible role, per hall",
+    "baseline": "UNKNOWN — never counted; needs the first run of the register (E7 FR-RPT-01 column 'x of y')",
+    "target": "UNKNOWN — needs a decision by the halls administrator and Santa",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Count stations with and without a responsible role per hall from the register (E7 report column), before and during the pilot."
+  },
+  "architecture": "Browser (#/admin) -> /api/admin/halls* and /api/admin/stations* (PERM-02 plus a role check) -> hall and station tables; retired rows leave the register but stay in the admin lists.",
+  "demo": "As the halls administrator I add hall 'Test hall' and see it as '0 stations' on Halls, add station 'Test bench' to Electronics and see it on the hall page with Cards 0 and 'No responsible assigned'. Retiring Soldering is refused: 'This station still has 7 cards. Retire or move them first.' Retiring Test bench works and it disappears from the hall page.",
+  "blockedBy": [
+    "register-halls",
+    "register-catalogue"
+  ],
+  "cases": [
+    {
+      "id": "AC-1056",
+      "given": "the halls administrator is working and the hall name 'Test hall' is free",
+      "when": "he or she adds the hall with icon gear, edits its icon and lists halls (POST/PUT/GET /api/admin/halls, #/admin)",
+      "then": "the API answers 201 {id:7,name:'Test hall',icon:'gear',retired:false,stations:0}, the screen shows banner 'Hall added.', and #/halls then shows hall-tile-7 with '0 stations'; a duplicate name is refused with 409 'A hall with this name already exists'",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1057",
+      "given": "the halls administrator and the roles of the seed (role 1 is 'setup technician')",
+      "when": "he or she adds station 'Test bench' to Electronics with no role, then with role 1, then clears the role again",
+      "then": "the station appears on #/halls/1 as station-tile-25 with Cards '0' and 'No responsible assigned' (then 'Responsible: setup technician', then the gap again), the Electronics hall tile reads '10 stations', and the stations table links the name to #/stations/25",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1058",
+      "given": "Soldering has 7 cards, Cutting has 1 card, Electronics has 9 stations and the new empty station 25 has none",
+      "when": "the administrator tries to retire Soldering, Cutting, Electronics and then station 25, and restores it",
+      "then": "Soldering is refused with 409 'This station still has 7 cards. Retire or move them first.', Cutting with '... 1 card. Retire or move it first.', Electronics with 'This hall still has 9 stations. Retire them first.' and all stay Active; station 25 retires (banner 'Station retired.'), disappears from #/halls/1 and GET /api/stations/25 gives 404, and restoring it (banner 'Station restored.') brings it back; restoring a station of a retired hall gives 409 'Restore its hall first.'",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1059",
+      "given": "all six roles, refused inputs and extra fields",
+      "when": "every /api/admin/halls* and /api/admin/stations* route is called",
+      "then": "board-changer, anyone, hall-responsible (hall 1) and station-responsible (hall 1) get 403 {\"error\":\"Forbidden\"} on GET, POST, PUT and DELETE and nothing changes, and a hall responsible opening #/admin is redirected to #/halls/1 with no nav-admin; halls-admin and santa succeed; empty or 61-character names, unknown icon, unknown hall, unknown role, duplicates, unknown fields (author, hallId on PUT) and bad ids are refused (400/404/409) with nothing stored; no actor, author or time appears in any response",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

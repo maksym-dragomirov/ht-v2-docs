@@ -1,0 +1,79 @@
+{
+  "id": "register-stations",
+  "synthetic": true,
+  "title": "See a station's responsible role and set its reading languages",
+  "user": "As a hall responsible I can open a station and see its responsible role (or the gap), and as a halls administrator I can set the languages a station's cards and guide come in, so that nobody assumes someone looks after its cards and nobody records which worker reads which language.",
+  "opportunity": "O-E1 · Know who answers for each station and which languages its cards need (epic E1, CAP-01)",
+  "hypothesis": "H-E1-2 · Setting languages per station, without worker rows, may give each station the cards in the languages its team reads while keeping individual language data out of the system; baseline UNKNOWN.",
+  "requirement": "FR-REG-03, FR-REG-04, EX-04, EX-06, BR-09, INV-01, US-103, US-104 (replaced by 'set a station's languages', D-P05) · Station page shows 'No responsible assigned' in the warning style when there is no role; languages are stored per station, English is always included, an empty set means English only; workers are only counted.",
+  "sources": [
+    "S-E1-01 · prototype/stories/E1-hall-and-station-register.md US-103, US-104",
+    "S-E1-02 · prototype/requirements.md FR-REG-03, FR-REG-04, BR-09, ROQ-06",
+    "S-E1-03 · products/station-cards/decisions.md D-P05, D-E1-01, D-E1-02, D-E1-03, D-E1-07"
+  ],
+  "metric": {
+    "name": "Stations with a responsible role, per hall",
+    "baseline": "UNKNOWN — never counted; needs the first run of the register (E7 FR-RPT-01 column 'x of y')",
+    "target": "UNKNOWN — needs a decision by the halls administrator and Santa",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Count stations with and without a responsible role per hall from the register (E7 report column), before and during the pilot."
+  },
+  "architecture": "Browser (#/stations/:stationId) -> GET /api/stations/:stationId and PUT /api/stations/:stationId/languages -> station, language, station_language_setting and the station_tile view.",
+  "demo": "As the halls administrator I open Soldering: 'Responsible: setup technician', 'Workers: 3' with the note that workers are only counted, languages 'English, Polski, Українська'. I tick Français, save, and see 'Languages saved.' with 'English, Français, Polski, Українська'. Lathe shows 'No responsible assigned' in the warning style.",
+  "blockedBy": [
+    "register-halls"
+  ],
+  "cases": [
+    {
+      "id": "AC-1031",
+      "given": "Lathe (station 11) has no responsible role and Soldering (station 3) has 'setup technician'",
+      "when": "each station page opens (GET /api/stations/<id>, getStation, #/stations/<id>)",
+      "then": "Lathe shows 'No responsible assigned' in the warning style (class vacant, colour rgb(138, 90, 0)), API responsible is null and there is no 'Responsible:' text; Soldering shows 'Responsible: setup technician'",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1032",
+      "given": "Soldering (station 3) with 1 open near-miss note and Component fitting (station 2) with none",
+      "when": "their station pages open",
+      "then": "both contain link-station-cards (#/stations/<id>/cards) and link-station-guide (#/stations/<id>/guide); link-station-notes (#/stations/3/notes, 'Near-miss notes: 1') exists only on Soldering; the breadcrumb links back to the hall (#/halls/1) and the page shows 'Workers: 3' and the red and yellow bells of the station",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1041",
+      "given": "Soldering has the languages English, Polski, Українська; the halls administrator is working",
+      "when": "he or she ticks Français and saves, then saves again with nothing ticked",
+      "then": "the first save shows 'Languages saved.' and station-languages 'English, Français, Polski, Українська' (API codes en, fr, pl, uk); the second leaves English only; English cannot be unticked (disabled box); card translations stay stored; parseLanguages drops duplicates and refuses 'en', unknown codes and non-lists with the exact messages",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1042",
+      "given": "Board intake (station 1) has 4 workers and 3 set languages (fr, pl, uk)",
+      "when": "the station page and GET /api/stations/1 are read",
+      "then": "only the count 'Workers: 4' is shown, with the note 'Workers are only counted here: no names, and the languages are set for the station, not for each worker.'; the API has workers 4 as a number, no per-worker rows or fields, and GET /api/stations/1/workers answers 404 {\"error\":\"Not found\"}",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-1043",
+      "given": "every role, valid and invalid language bodies, other halls' stations",
+      "when": "GET /api/stations/<id> and PUT /api/stations/<id>/languages are called",
+      "then": "board-changer and anyone get 403 {\"error\":\"Forbidden\"}; hall-responsible and station-responsible read their own hall's station (200) but get 403 for another hall's station and 403 on every PUT, database unchanged; invalid bodies from halls-admin are refused with 400 and the exact messages, including 'Unknown field: author', and change nothing; unknown or non-numeric ids give 404 'Station not found'; nothing about who or when is stored or returned",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
