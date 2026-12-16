@@ -1,0 +1,69 @@
+{
+  "id": "cards-lifecycle",
+  "synthetic": true,
+  "title": "Read a past revision, create a card and retire a card",
+  "user": "As a station responsible I can open what an older revision of a card said in every language, create a card for a board at my station, and retire a card that is no longer used while its history stays.",
+  "opportunity": "OBJ-03 · A card list that matches what hangs at the station, with history kept (CAP-02, CAP-05, E2)",
+  "hypothesis": "UNKNOWN — no hypothesis in the source; proposed: letting the responsible create and retire cards, and read old revisions, may keep the card list equal to what hangs at the station.",
+  "requirement": "US-212 + US-209 (FR-HIST-03, FR-CARD-09, ENT-08, ROQ-23, FR-HIST-01): a past revision opens from its history row with its steps in every stored language; a new card with an English title and at least 1 step gets a unique code, revision 1, status needs_replacement and a history row; a retired card leaves every list and bell and keeps its history and revisions; refused input creates nothing; nothing about who created or retired is stored.",
+  "sources": [
+    "E2 epic file, US-212 (the schema change ENT-08 is already in migrations/001_core.sql) and US-209 (ROQ-23)",
+    "requirements.md FR-HIST-03, FR-CARD-09, ENT-08"
+  ],
+  "metric": {
+    "name": "Cards on the station list that no longer hang at the station",
+    "baseline": "UNKNOWN — nobody keeps a list of the cards today (HAL-49, BRA-20)",
+    "target": "UNKNOWN — the team sets it (ROQ-25, SG-01); no target in the source",
+    "timeframe": "UNKNOWN — schedule it with the pilot",
+    "method": "Walk 2 stations at the start and the end of the pilot and compare the hanging cards with the station list."
+  },
+  "architecture": "Three JSON endpoints on SQLite (read a revision, create in one transaction, retire flag) and two pages; the new-card link and retire button join the card page through hooks.",
+  "demo": "Given K-014 at revision 2, I open revision 1 from its history row and read three languages; at Soldering I create \"Check the cable\" and land on K-162 at revision 1, \"Replace the paper card\"; I retire K-148 and the Sanding list is empty.",
+  "blockedBy": [
+    "cards-list",
+    "cards-history",
+    "cards-edit"
+  ],
+  "cases": [
+    {
+      "id": "AC-2121",
+      "given": "K-014 is at revision 2 and revision 1 is stored in English, Polish and Ukrainian",
+      "when": "GET /api/cards/K-014/revisions/1 is called and history-revision-link-3 on #/cards/K-014/history is clicked",
+      "then": "isCurrent false, currentRevision 2, savedAt \"2026-09-20T10:00:00Z\", languages en, pl, uk in order with the seeded steps; the page #/cards/K-014/revisions/1 shows revision-heading \"Revision 1 of K-014\", revision-old-note \"An older revision. The current one is revision 2.\", revision-saved \"Saved 2026-09-20 10:00\", revision-language-en/pl/uk with revision-steps-pl holding 3 items; revision 2 shows revision-current-note; revisions 3, 0 and \"abc\" answer 404 {\"error\":\"Revision not found\"} and the page shows card-not-found",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2091",
+      "given": "Soldering (station 3; en, pl, uk), board EL-01, highest code K-161",
+      "when": "a card is created with titles in three languages and 2 steps per language through POST /api/cards and through the form at #/stations/3/cards/new (reached by new-card); nextCardCode is called",
+      "then": "201 {code \"K-162\", revision 1, status \"needs_replacement\"}; the form lands on #/cards/K-162 showing status-needs-replacement and \"Revision 1\"; the station list has count 8, K-162 last in EL-01 and card-bell-K-162; history has one row (revision 1, needs_replacement, request null, \"New revision, paper waiting to be replaced\"); revision 1 readable in 3 languages; a second card is K-163; nextCardCode([\"K-014\",\"K-161\"]) \"K-162\", ([]) \"K-001\", ([\"K-999\"]) \"K-1000\", ([\"X-5\",\"K-7\"]) \"K-008\"",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2092",
+      "given": "K-148 is the only card of Sanding (station 12, hall 2); K-021 is needs_update at Soldering",
+      "when": "K-148 is retired through retire-card and retire-card-confirm; K-021 is retired through the API; in another run retire-card-cancel is pressed",
+      "then": "the page returns to #/stations/12/cards showing empty-cards \"This station has no cards yet.\"; GET /api/cards/K-148 is 404, the station list has count 0 and boards [], while /api/cards/K-148/history and /revisions/1 answer 200 with retired true; a second retire 404 {\"error\":\"Card not found\"}; retiring K-021 leaves 6 cards at Soldering and no card-bell-K-021; cancel hides retire-confirm and retires nothing",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2093",
+      "given": "board-changer, anyone and a hall-responsible of hall 2 may not create, retire or read revisions of Electronics cards; a hall-responsible of hall 1 may",
+      "when": "each calls POST /api/cards (station 3), POST /api/cards/K-021/retire and GET /api/cards/K-014/revisions/1; santa then sends invalid creations: no English title, boardId 9999, stationId 999, the field \"code\", title key \"de\", English with no step, 2 English and 1 Polish step; the hall 2 responsible creates a valid card at Woodcraft station 10 (uk)",
+      "then": "first three 403 {\"error\":\"Forbidden\"} on all three calls, nothing created or retired; hall 1 gets 201, 200, 200; invalid creations: 400 \"The English title cannot be empty.\", 400 \"Choose a board for the card.\", 404 {\"error\":\"Station not found\"}, 400 \"Unknown field: code.\", 400 \"de is not a language of this station.\", 400 \"The English instruction cannot be empty.\", 400 \"Every language must have as many steps as the English (2).\"; the station list count is unchanged after them; hall 2 at station 10 gets 201; no response has an author, user or actor key",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slice": "cards-list",
+  "epic": "E2",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 7.4,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 No changes after review. Escalate unresolved findings."
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 0.4,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 No changes after review. Escalate unresolved findings."
+    },
+    {
+      "n": 3,
+      "exit": 1,
+      "minutes": 0.4,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 No changes after review. Escalate unresolved findings."
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 18,
+    "output_tokens": 94417,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 144472,
+    "cost_usd": 0.1339958,
+    "elapsed_ms": 378208,
+    "calls": 9,
+    "role_calls": {
+      "qa-engineer": 2,
+      "backend-engineer": 3,
+      "frontend-engineer": 2,
+      "security-reviewer": 1,
+      "code-reviewer": 1
+    },
+    "role_output_tokens": {
+      "qa-engineer": 35717,
+      "backend-engineer": 13811,
+      "frontend-engineer": 29054,
+      "security-reviewer": 6080,
+      "code-reviewer": 9755
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 21,
+    "playwright": 47
+  },
+  "status": "review_open",
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 5.2,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: security: [AC-2013] the hall 2 responsible sees no Electronics card row in the browser"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: security: [AC-2013] the hall 2 responsible sees no Electronics card row in the browser"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: security: [AC-2013] the hall 2 responsible sees no Electronics card row in the browser"
+        }
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 59085,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 62379,
+        "cost_usd": 0.0968514,
+        "elapsed_ms": 227447,
+        "calls": 5,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 3,
+          "frontend-engineer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 28079,
+          "backend-engineer": 14645,
+          "frontend-engineer": 16361
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"tests": 33, "passed_first_run": 32, "findings": [{"id": "ORA-201-4", "class": "integration-only", "detail": "All API permission checks passed. The redirect assertion needs E1's hall page and now runs only when that page is present."}]}

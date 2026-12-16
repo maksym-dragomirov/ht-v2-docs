@@ -1,0 +1,43 @@
+{
+  "slice": "cards-history",
+  "epic": "E2",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 0,
+      "minutes": 3.2,
+      "resumed": false,
+      "stop": null
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 10,
+    "output_tokens": 40390,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 61854,
+    "cost_usd": 0.03256680000000001,
+    "elapsed_ms": 164208,
+    "calls": 5,
+    "role_calls": {
+      "qa-engineer": 1,
+      "backend-engineer": 1,
+      "frontend-engineer": 1,
+      "security-reviewer": 1,
+      "code-reviewer": 1
+    },
+    "role_output_tokens": {
+      "qa-engineer": 20407,
+      "backend-engineer": 2903,
+      "frontend-engineer": 6260,
+      "security-reviewer": 4772,
+      "code-reviewer": 6048
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 29,
+    "playwright": 67
+  },
+  "status": "passed"
+}

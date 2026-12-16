@@ -1,0 +1,112 @@
+{
+  "slice": "cards-lifecycle",
+  "status": "codex_completed",
+  "completed_by": "codex",
+  "interventions": [
+    {
+      "type": "codex-completion",
+      "root_cause": "Factory API tests read history or an array instead of the existing rows property. Factory UI tests looked for a standalone Revision 1 element although the revision is part of the card metadata line.",
+      "test_corrections": [
+        "AC-2091 and AC-2092 read the history rows property and assert the exact creation event and unchanged rows after retirement.",
+        "AC-2091 asserts that the visible card metadata ends with Revision 1 and still checks the card status, station count, board ordering and bell.",
+        "AC-2092 scopes the cancel assertion to the K-148 row because Sandpaper grit also matches the heading and a step. It verifies the card is still readable through the API.",
+        "AC-2091 and AC-2093 supply Ukrainian steps in valid Soldering fixtures to meet the station language contract."
+      ],
+      "code_changes": "Completed the scoped revision, creation and retirement endpoints plus the two pages and card hooks. Creation allocates a unique code and writes current text, revision text and one history row in a transaction. Retirement removes cards from active lists while preserving history and revision access."
+    }
+  ],
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 9.3,
+          "resumed": false,
+          "stop": "BLOCKED · Needs human review: api: [AC-2091] K-162 has exactly one history row for revision 1"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.7,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: api: [AC-2091] K-162 has exactly one history row for revision 1"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.7,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: api: [AC-2091] K-162 has exactly one history row for revision 1"
+        }
+      ],
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 112101,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 120812,
+        "cost_usd": 0.0802143,
+        "elapsed_ms": 443632,
+        "calls": 7,
+        "role_calls": {
+          "qa-engineer": 2,
+          "backend-engineer": 2,
+          "frontend-engineer": 1,
+          "security-reviewer": 1,
+          "code-reviewer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 46789,
+          "backend-engineer": 14868,
+          "frontend-engineer": 19940,
+          "security-reviewer": 14335,
+          "code-reviewer": 16169
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 7,
+          "resumed": false,
+          "stop": "BLOCKED · Needs human review: ui: [AC-2091] the new-card form creates K-162 and the station list shows it"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.8,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-2091] the new-card form creates K-162 and the station list shows it"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.8,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-2091] the new-card form creates K-162 and the station list shows it"
+        }
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 77919,
+        "cache_read_input_tokens": 24488,
+        "cache_creation_input_tokens": 45102,
+        "cost_usd": 0.11560168,
+        "elapsed_ms": 300368,
+        "calls": 5,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 36164,
+          "backend-engineer": 13109,
+          "frontend-engineer": 28646
+        }
+      }
+    }
+  ]
+}

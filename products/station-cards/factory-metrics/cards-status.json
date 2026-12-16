@@ -1,0 +1,239 @@
+{
+  "slice": "cards-status",
+  "epic": "E2",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 5.1,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-2081\", \"path\": \"app/ui/cards-status.page.mjs\", \"evidence\": \"Story requires the sample not to be printed. buildBeside renders card-sample with no print exclusion, and no spec emulates print media.\", \"impact\": \"A printed card may include the sample picture, contrary to the requirement, and the suite would still pass.\", \"verify\": \"Add a UI check that emulates print media and asserts card-sample is hidden, with the hiding rule supplied by platform print CSS on a testid or class the slice can set.\", \"roles\": [\"cod"
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 1.3,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-2082\", \"path\": \"tests/cards-status.security.spec.mjs\", \"evidence\": \"Only K-999 is asserted as 404. The handler's retired = 0 filter in app/modules/cards-status.api.mjs has no test.\", \"impact\": \"A retired card could regress to 200 with status, request and sample data and no test would fail.\", \"verify\": \"Add an [AC-2082] assertion that a retired card returns 404 {\\\"error\\\":\\\"Card not found\\\"} for a hall-responsible of its hall, using a seeded retired card or a db.run fixture in a unit or API test.\", \"roles\": [\""
+    },
+    {
+      "n": 3,
+      "exit": 1,
+      "minutes": 1.3,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-2081\", \"path\": \"tests/cards-status.ui.spec.mjs\", \"evidence\": \"Story requires the sample is not printed; no print-media assertion exists in the UI spec and no print rule appears in the supplied page source.\", \"impact\": \"A printed STOP-card instruction could include the sample picture and the requirement would pass unverified.\", \"verify\": \"Add an [AC-2081] UI check that emulates print media and expects sample-image to be hidden, or cite the print slice case that owns this requirement.\", \"roles\": [\"security-revi"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 24,
+    "output_tokens": 74975,
+    "cache_read_input_tokens": 83176,
+    "cache_creation_input_tokens": 80365,
+    "cost_usd": 0.12343686,
+    "elapsed_ms": 325543,
+    "calls": 12,
+    "role_calls": {
+      "qa-engineer": 1,
+      "backend-engineer": 2,
+      "frontend-engineer": 3,
+      "security-reviewer": 3,
+      "code-reviewer": 3
+    },
+    "role_output_tokens": {
+      "qa-engineer": 19345,
+      "backend-engineer": 5185,
+      "frontend-engineer": 20892,
+      "security-reviewer": 12625,
+      "code-reviewer": 16928
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 24,
+    "playwright": 58
+  },
+  "status": "review_open",
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 2.9,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        }
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 39533,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 31190,
+        "cost_usd": 0.026005100000000003,
+        "elapsed_ms": 149774,
+        "calls": 3,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 22589,
+          "backend-engineer": 3823,
+          "frontend-engineer": 13121
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 2.7,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        }
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 35460,
+        "cache_read_input_tokens": 20048,
+        "cache_creation_input_tokens": 11090,
+        "cost_usd": 0.02014908,
+        "elapsed_ms": 135902,
+        "calls": 3,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 19189,
+          "backend-engineer": 4023,
+          "frontend-engineer": 12248
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 2.8,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        }
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 36376,
+        "cache_read_input_tokens": 20048,
+        "cache_creation_input_tokens": 11131,
+        "cost_usd": 0.02061528,
+        "elapsed_ms": 137325,
+        "calls": 3,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 20352,
+          "backend-engineer": 3834,
+          "frontend-engineer": 12190
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 5.2,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2081] K-014 sample sits in the card-body row after the steps"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2081] K-014 sample sits in the card-body row after the steps"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2081] K-014 sample sits in the card-body row after the steps"
+        }
+      ],
+      "usage": {
+        "input_tokens": 16,
+        "output_tokens": 55575,
+        "cache_read_input_tokens": 20048,
+        "cache_creation_input_tokens": 79515,
+        "cost_usd": 0.04389258000000001,
+        "elapsed_ms": 230090,
+        "calls": 8,
+        "role_calls": {
+          "qa-engineer": 2,
+          "backend-engineer": 2,
+          "frontend-engineer": 2,
+          "security-reviewer": 1,
+          "code-reviewer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 20958,
+          "backend-engineer": 6031,
+          "frontend-engineer": 15291,
+          "security-reviewer": 5627,
+          "code-reviewer": 7668
+        }
+      }
+    }
+  ]
+}
