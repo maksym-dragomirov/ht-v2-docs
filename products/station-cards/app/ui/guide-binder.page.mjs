@@ -15,7 +15,7 @@ export const page = {
   title: 'Station guide',
   nav: null,
   perm: 'PERM-01',
-  render(ctx) {
+  async render(ctx) {
     const { h, api, el, params } = ctx;
     const id = params.stationId;
     const st = { q: '', lang: 'en', seq: 0, data: null, panel: null, tabs: [] };
@@ -94,6 +94,7 @@ export const page = {
       try {
         data = await api(`/api/stations/${id}/guide?q=${encodeURIComponent(st.q)}`);
       } catch (error) {
+        if (!st.data && (error.status === 403 || error.status === 404)) throw error;
         if (seq === st.seq) mount(listArea, errorBox(error, 'error-guide'));
         return;
       }
@@ -102,6 +103,6 @@ export const page = {
       st.data = data;
       draw();
     }
-    load();
+    await load();
   },
 };

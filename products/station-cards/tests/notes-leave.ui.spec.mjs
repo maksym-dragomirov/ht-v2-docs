@@ -10,8 +10,8 @@ const submit = page => page.getByRole('button', { name: 'Leave a note' });
 
 test.beforeEach(({ request }) => resetDb(request));
 
-test('[AC-5011] an anonymous note under K-014 shows the thanks for santa and anyone', async ({ page }) => {
-  for (const role of ['santa', 'anyone']) {
+test('[AC-5011] an anonymous note under K-014 shows the thanks for santa and halls-admin', async ({ page }) => {
+  for (const role of ['santa', 'halls-admin']) {
     await gotoAs(page, role, '#/cards/K-014/note');
     await expect(page.getByTestId('note-card-title')).toHaveText('K-014 · Solder the connector');
     await expect(page.getByTestId('note-privacy')).toContainText('Only the setup technician reads it, to fix the card.');
@@ -50,9 +50,9 @@ test('[AC-5031] a time and then a named person are refused, the text stays in th
 });
 
 test('[AC-5051] a 2-worker station shows the reason and no form; a 3-worker station shows the form', async ({ page }) => {
-  await gotoAs(page, 'anyone', '#/cards/K-116/note');
+  await gotoAs(page, 'halls-admin', '#/cards/K-116/note');
   await expect(page.getByTestId('note-not-offered')).toHaveText(OFFER_REASON);
   await expect(page.getByTestId('note-form')).toHaveCount(0);
-  await gotoAs(page, 'anyone', '#/cards/K-014/note');
+  await gotoAs(page, 'halls-admin', '#/cards/K-014/note');
   await expect(page.getByTestId('note-form')).toBeVisible();
 });

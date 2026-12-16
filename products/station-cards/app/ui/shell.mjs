@@ -95,11 +95,14 @@ async function refreshCounts(items) {
   if (mine === token) renderNav();
 }
 
-function notFound() {
-  mount(app, h('section', { class: 'page', testid: 'not-found' },
+function notFound(detailId) {
+  const content = [
     h('h1', null, 'Not found'),
     h('p', null, 'There is no such page.'),
-    h('a', { href: '#/halls', testid: 'not-found-halls' }, 'Halls')));
+    h('a', { href: '#/halls', testid: 'not-found-halls' }, 'Halls')
+  ];
+  mount(app, h('section', { class: 'page', testid: 'not-found' },
+    detailId ? h('div', { testid: detailId }, content) : content));
 }
 
 function forbidden(hash) {
@@ -114,8 +117,13 @@ async function route() {
   const mine = ++token;
   const hash = currentHash();
   const found = resolve(hash);
-  if (!found) { notFound(); renderNav(); return; }
   const { role, hall } = getActor();
+  if (!found) {
+    if (role === 'anyone') return forbidden(hash);
+    notFound();
+    renderNav();
+    return;
+  }
   if (!canOpenPage(role, hall, found.page, found.params.hallId)) { forbidden(hash); renderNav(); return; }
   const el = h('section', { class: 'page', testid: `page-${found.page.id}` });
   mount(app, el);
@@ -127,7 +135,7 @@ async function route() {
   } catch (e) {
     if (mine !== token) return;
     if (e instanceof ApiError && e.status === 403) { forbidden(hash); return; }
-    if (e instanceof ApiError && e.status === 404) { notFound(); return; }
+    if (e instanceof ApiError && e.status === 404) { notFound(found.page.notFoundId); renderNav(); return; }
     mount(el, errorBox(e, 'page-error'));
   }
   if (mine !== token) return;

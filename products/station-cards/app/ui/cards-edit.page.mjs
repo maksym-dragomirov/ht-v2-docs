@@ -18,10 +18,12 @@ export const page = { id: 'cards-edit', route: '/cards/:code/edit', title: 'Edit
     const loaded = await Promise.all(card.languages.map(l => l.code === 'en' ? card : api(`${path}?language=${l.code}`)));
     const { id: stationId, name: stationName, hallId, hall: hallName } = card.station;
     const fields = card.languages.map((lang, i) => {
-      const { stored, steps } = loaded[i].text;
+      const { stored, steps, title } = loaded[i].text;
+      const titleInput = h('input', { type: 'text', testid: `field-title-${lang.code}`, maxlength: 120, value: stored ? title : '' });
       const ta = h('textarea', { testid: `field-steps-${lang.code}`, rows: 6, value: stored ? steps.join('\n') : '' });
       const note = stored ? null : h('p', { testid: `field-note-${lang.code}` }, 'No translation stored yet: write it here.');
-      return { code: lang.code, ta, node: h('div', {}, h('label', {}, lang.name, ta), note) };
+      return { code: lang.code, ta, titleInput, node: h('div', {},
+        h('label', {}, `${lang.name} title`, titleInput), h('label', {}, lang.name, ta), note) };
     });
     const slot = h('div');
     const save = h('button', { type: 'submit', testid: 'save-card' }, `Save revision ${card.revision + 1}`);
@@ -30,8 +32,9 @@ export const page = { id: 'cards-edit', route: '/cards/:code/edit', title: 'Edit
       mount(slot);
       save.disabled = true;
       const steps = Object.fromEntries(fields.map(f => [f.code, f.ta.value]));
+      const titles = Object.fromEntries(fields.map(f => [f.code, f.titleInput.value]));
       try {
-        await api(path, { method: 'PUT', body: { revision: card.revision, steps } });
+        await api(path, { method: 'PUT', body: { revision: card.revision, titles, steps } });
         ctx.navigate(`#/cards/${code}`);
       } catch (e) {
         if (!(e instanceof ApiError)) throw e;

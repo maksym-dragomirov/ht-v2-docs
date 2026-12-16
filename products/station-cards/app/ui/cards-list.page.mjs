@@ -12,7 +12,7 @@ const runSlot = async (ctx, shared, list, slot, card) => {
   return out;
 };
 
-export const page = { id: 'cards-list', route: ['/stations/:stationId/cards', '/cards/:code'], title: 'Cards', nav: null, perm: 'PERM-01', render };
+export const page = { id: 'cards-list', route: ['/stations/:stationId/cards', '/cards/:code'], title: 'Cards', nav: null, perm: 'PERM-01', notFoundId: 'card-not-found', render };
 
 async function render(ctx) {
   const { h, api, params, query, el } = ctx;
@@ -27,8 +27,8 @@ async function render(ctx) {
       if (list.boards.some(b => b.cards.some(c => c.code === code))) detail = await api(cardPath(code, query.language));
     }
   } catch (e) {
-    if (e.status === 403) throw e;
-    if (mine === seq) el.replaceChildren(e.status === 404 ? notFound(h) : errorBox(ctx));
+    if (e.status === 403 || e.status === 404) throw e;
+    if (mine === seq) el.replaceChildren(errorBox(ctx));
     return;
   }
   if (mine !== seq) return;

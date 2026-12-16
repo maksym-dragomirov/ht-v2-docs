@@ -1,0 +1,74 @@
+{
+  "id": "access-actions",
+  "synthetic": true,
+  "title": "Every action is checked against the role on the server",
+  "user": "As IT I want every action checked against the actor's role on the server, not only hidden pages, so that a role cannot change what it may not change.",
+  "opportunity": "CAP-09 · Run the tool inside IT's and the Works Council's conditions (server-side role checks)",
+  "hypothesis": "H-E8-2 · If a route audit runs on every merge, no route can ship without a permission or without refusing the roles that lack it (PERM-07).",
+  "requirement": "US-802 · Given a role without PERM-02, when it posts a card edit, then the request is refused; every route declares a perm; hall-limited roles are refused outside their hall. The sign-in mechanism stays a header stand-in (ROQ-21, D-P03).",
+  "sources": [
+    "US-802 · E8-access-privacy-and-go-live-readiness.md",
+    "PERM-07, PERM-02, ROQ-21 · prototype requirements.md",
+    "D-P03, D-P04 · decisions.md",
+    "PIP-33 · knowledge/findings.csv"
+  ],
+  "metric": {
+    "name": "Registered routes without a perm, or that do not refuse a role lacking it",
+    "baseline": "UNKNOWN — the prototype had no action gating (agent read of L385, L562)",
+    "target": "0",
+    "timeframe": "UNKNOWN — set with Santa and IT before go-live",
+    "method": "Route audit over /api/test/routes and permissionAudit() in the unit, api and security suites on every merge"
+  },
+  "architecture": "Harness permission check (server.mjs) <- shared matrix; auditRoutes() in app/permissions.mjs is the pure audit used by tests.",
+  "demo": "A board changer posts to a PERM-02 route and gets 403 {\"error\":\"Forbidden\"}; the audit lists no route without a perm and no public route outside the allowlist; the UI shows 'You cannot do this as the current role.'.",
+  "blockedBy": [
+    "access-pages"
+  ],
+  "cases": [
+    {
+      "id": "AC-8021",
+      "given": "auditRoutes and PUBLIC_ROUTES in app/permissions.mjs and the routes registered by the real server",
+      "when": "synthetic route lists with a missing perm, PERM-06, a duplicate, an unlisted public route, a stray test route and a path outside /api/ are audited, and permissionAudit() of a started server is audited",
+      "then": "each fault is reported as '<key>: <reason>' and the real registration audits clean",
+      "suites": [
+        "unit"
+      ]
+    },
+    {
+      "id": "AC-8022",
+      "given": "every route listed by GET /api/test/routes",
+      "when": "each role without the route's perm calls it (mutating routes included)",
+      "then": "every route has a valid perm, the public routes are exactly the allowlist plus /api/test/*, and every refused call is 403 with the body {\"error\":\"Forbidden\"}",
+      "suites": [
+        "api"
+      ]
+    },
+    {
+      "id": "AC-8023",
+      "given": "routes with a :hallId parameter and PERM-01, PERM-02 or PERM-05",
+      "when": "hall-limited roles with x-hall 1, santa and halls-admin call them for hall 1 and hall 2, and a hall-limited role calls without x-hall",
+      "then": "hall-limited roles get 403 on hall 2 and without x-hall and not 403 on hall 1 for GET routes, santa and halls-admin are never 403",
+      "suites": [
+        "api"
+      ]
+    },
+    {
+      "id": "AC-8024",
+      "given": "mutating routes with PERM-02 (a card edit) and spoofing attempts",
+      "when": "board-changer and anyone post to them, and roles are claimed through query, body or header case",
+      "then": "the request is refused with 403 and exactly {\"error\":\"Forbidden\"} before body validation, with no www-authenticate header and no hint, and no spoof lifts the refusal",
+      "suites": [
+        "security"
+      ]
+    },
+    {
+      "id": "AC-8025",
+      "given": "a page with an action button as board-changer and as santa",
+      "when": "the button calls a PERM-04 route",
+      "then": "the board changer sees an alert reading 'You cannot do this as the current role.' and stays on the page, santa sees the success text",
+      "suites": [
+        "ui"
+      ]
+    }
+  ]
+}

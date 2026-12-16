@@ -1,0 +1,51 @@
+{
+  "story": "stories/access-actions/story.json",
+  "checks": "checks.json",
+  "contract": "Node 24 ESM, no new dependencies. Slice access-actions (US-802, PERM-07): every action is checked against the actor's role on the server, not only by hiding pages. The harness already enforces perms and answers 403 {\"error\":\"Forbidden\"} (see ARCHITECTURE section 5); this slice adds the audit helper and proves, over every route registered on the branch, that nothing escapes the matrix. Sign-in itself stays a header stand-in (D-P03, ROQ-21).\n\nBACKEND app/permissions.mjs (edit; keep `export * from './shared/permissions.mjs'`, registerRoutes and permissionAudit exactly as they are). Add:\nexport const PUBLIC_ROUTES = ['GET /api/health', 'GET /api/roles', 'GET /api/ui-modules', 'GET /api/access/me'];  // the only routes that may use perm 'public' (besides /api/test/*)\nexport function auditRoutes(routes, { publicAllowed = PUBLIC_ROUTES, testApi = false } = {}) -> array of problem strings, [] when clean. Pure: no I/O, does not mutate routes. routes = [{method, path, perm}]. Duplicates are found by comparing `${method} ${path}` with every ':name' segment replaced by ':'; the allowlist is compared with `${method} ${path}` as written. Each problem string is `${method} ${path}` as written, then ': ', then the reason text:\n 'perm missing or unknown' when perm is not in ROUTE_PERMS (undefined, '', 'PERM-06', 'PERM-7'...);\n 'duplicate' for the second and later route with the same key;\n 'public route not on the allowlist' when perm is 'public', path does not start '/api/test/', and `${method} ${path}` is not in publicAllowed;\n 'test route without the test API' when path starts '/api/test/' and testApi is false;\n 'path outside /api/' when path does not start '/api/'.\nOne route can yield several problems; order follows the input order. Nothing else changes (no startup behaviour, no logging).\n\nREAD-ONLY: app/ui/common.mjs (the 403 text lives in dom.mjs errorBox). Build nothing in the frontend.\n\nORACLE (literal; QA never derives it from app code): perm -> roles allowed. PERM-01, PERM-02, PERM-05: santa, halls-admin, hall-responsible and station-responsible (own hall only; a request without x-hall is refused for these two); PERM-05 also anyone. PERM-03: santa, board-changer. PERM-04: santa. Roles: santa, board-changer, halls-admin, hall-responsible, station-responsible, anyone. Test routes (GET /api/test/routes, GET /api/test/probe/PERM-0n, GET /api/test/halls/:hallId/probe/PERM-0n) exist because the server runs with ENABLE_TEST_API=1; /api/test/* is public by design.\n\nTESTS. Use tests/helpers.mjs (resetDb in beforeEach, asRole, gotoAs). Tag every test name with its case id. Route discovery: GET /api/test/routes -> {routes:[{method,path,perm}]}. To call a route, replace ':hallId' with 1 and any other ':name' with '1', except ':code' -> 'K-014'. Roles to try per route: every role without the perm per ORACLE (hall-limited roles with x-hall 1, so they are refused by perm alone) -> must give status 403 and body text exactly {\"error\":\"Forbidden\"}. Refusal happens before body parsing: for POST/PUT/PATCH/DELETE routes send data {} (and once content-type application/json with the body 'not json') and still expect 403, not 400/415. Never call an allowed role on a mutating route. Do not fail when a branch has no mutating protected route; do fail when fewer than 10 non-public routes are found.\n- AC-8021 unit (node:test): auditRoutes returns [] for a clean list; for synthetic lists returns the exact problem strings for: no perm, 'PERM-06', duplicate method+path (':a' and ':b' names are the same key), a public route not on the list, a public POST /api/halls, a /api/test/ route when testApi is false (and [] when true), a path 'x/y' with perm PERM-01 (only the 'path outside /api/' problem). PUBLIC_ROUTES equals the list above. After start({port:0, dbPath:':memory:', seed:true, testApi:true}) (../app/server.mjs) auditRoutes(permissionAudit(), {testApi:true}) is [] and auditRoutes(permissionAudit()) lists only '/api/test/' keys; with testApi:false the audit is [] (no test routes registered). Run the testApi:true start first, close it in finally, then the testApi:false start.\n- AC-8022 api: from /api/test/routes every route has a perm in the allowed set; the public ones are exactly PUBLIC_ROUTES plus /api/test/*, none is a POST/PUT/PATCH/DELETE outside /api/test/; every non-public route is refused (403, exact body) for each role without its perm per ORACLE, GET and mutating alike.\n- AC-8023 api: routes with ':hallId' and perm PERM-01, PERM-02 or PERM-05: hall-responsible and station-responsible with x-hall 1 get 403 on hall 2 for every method; on hall 1 a GET route is not 403; santa and halls-admin are never 403 on any hall for GET routes (any other status is fine, do not assert 200). A hall-limited role without x-hall is refused on :hallId routes.\n- AC-8024 security: US-802 scenario 'edit posted by a role without PERM-02': for every mutating route whose perm is PERM-02 on the branch, board-changer and anyone get 403 (hall-limited roles are covered by AC-8023); for every route a refusal body is exactly {\"error\":\"Forbidden\"} with no www-authenticate header and no hint of the missing role; role spoofing through query (?role=santa), JSON body {role:'santa'} and header names in other case ('X-ROLE' is the same header) cannot lift a refusal, while 'x-role: santa' still passes on GET /api/test/probe/PERM-04.\n- AC-8025 ui: inject a virtual page (as tests/platform.ui.spec.mjs) with a button testid do-action whose click calls api('/api/test/probe/PERM-04') from ./dom.mjs and shows errorBox(e, 'action-error') on failure, text ok in testid action-ok on success. As board-changer the click shows action-error reading exactly 'You cannot do this as the current role.' (role alert) and the page stays; as santa action-ok appears.\n\nPLATFORM GUARANTEES (implemented in locked platform code app/server.mjs, app/identity.mjs, app/shared/permissions.mjs and proven by the platform test suite; treat as given, out of scope for this slice and for review): the server parses x-role/x-hall, rejects unknown roles with 400, enforces each route's `perm` BEFORE the handler runs and answers 403 {\"error\":\"Forbidden\"} otherwise; it checks a `:hallId` path parameter against the actor's hall; `ctx.hallScope` is the actor's hall id for hall-responsible and station-responsible and null for santa, halls-admin, board-changer and anyone; `ctx.requireScope(hallId)` throws the same 403 outside that hall. The server does no request logging and handles CSP, host/origin checks, body limits and JSON parsing. Handlers use parameterised SQL through ctx.db.\n\nUNIT TEST API (exact; do not guess other exports): app/db.mjs exports only `openDb(path)` and `removeDbFiles(path)`. A seeded in-memory database is created with: `import { openDb } from '../app/db.mjs'; import { dirname, resolve } from 'node:path'; import { fileURLToPath } from 'node:url'; const root = resolve(dirname(fileURLToPath(import.meta.url)), '..'); function freshDb() { const db = openDb(':memory:'); db.migrate(resolve(root, 'migrations')); db.seed(resolve(root, 'seed')); return db; }` The db object has `get(sql, ...params)`, `all(sql, ...params)`, `run(sql, ...params)` and `tx(fn)`. Keep UI tests deterministic: web-first `expect` assertions only, no requestAnimationFrame tricks or sleeps.\n\nTEST-WRITING RULES: keep every test file short (at most 6 tests, under 110 lines). When the API answers 403 to a page render, the locked shell either redirects to the role's landing page or shows a section with heading 'Not available'; it never shows an error alert. UI tests for forbidden access must therefore assert only that the protected rows/content are absent (`toHaveCount(0)`), never a message text. Before asserting a count or value from the seed, derive it with SQL in the test instead of hard-coding a number that is not quoted in this contract.",
+  "files": {
+    "backend-engineer": [
+      "app/permissions.mjs"
+    ],
+    "frontend-engineer": [
+      "app/ui/common.mjs"
+    ],
+    "qa-engineer": [
+      "tests/access-actions.unit.test.mjs",
+      "tests/access-actions.api.spec.mjs",
+      "tests/access-actions.ui.spec.mjs",
+      "tests/access-actions.security.spec.mjs"
+    ]
+  },
+  "editable": [
+    "app/permissions.mjs",
+    "tests/access-actions.unit.test.mjs",
+    "tests/access-actions.api.spec.mjs",
+    "tests/access-actions.ui.spec.mjs",
+    "tests/access-actions.security.spec.mjs"
+  ],
+  "repair_routes": {
+    "unit": [
+      "app/permissions.mjs"
+    ],
+    "api": [
+      "app/permissions.mjs"
+    ],
+    "ui": [
+      "app/permissions.mjs"
+    ],
+    "security": [
+      "app/permissions.mjs"
+    ]
+  },
+  "resolved": [
+    "access-pages"
+  ],
+  "context_files": [
+    "app/modules/health.api.mjs",
+    "app/ui/dom.mjs",
+    "app/shared/permissions.mjs",
+    "app/identity.mjs",
+    "tests/helpers.mjs",
+    "tests/platform.ui.spec.mjs"
+  ]
+}
