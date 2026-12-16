@@ -44,6 +44,7 @@ async function withPages(page, only = Object.keys(PAGES)) {
 }
 
 test('[P-U1] the shell renders with no pages: brand, Working as switch, home message', async ({ page }) => {
+  await withPages(page, []);
   await gotoAs(page, 'santa', '#/');
   await expect(page.getByTestId('brand')).toHaveText('Station Cards');
   const select = page.getByLabel('Working as');
@@ -55,6 +56,7 @@ test('[P-U1] the shell renders with no pages: brand, Working as switch, home mes
 });
 
 test('[P-U2] the role switch is stored in sessionStorage and sent as headers', async ({ page }) => {
+  await withPages(page, []);
   await gotoAs(page, 'santa', '#/');
   const seen = [];
   page.on('request', r => { if (r.url().includes('/api/roles')) seen.push(r.headers()); });
@@ -75,6 +77,7 @@ test('[P-U2] the role switch is stored in sessionStorage and sent as headers', a
 });
 
 test('[P-U3] an unknown route shows Not found with a link to Halls', async ({ page }) => {
+  await withPages(page, []);
   await gotoAs(page, 'santa', '#/nowhere/at/all');
   await expect(page.getByRole('heading', { name: 'Not found' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Halls' })).toHaveAttribute('href', '#/halls');
