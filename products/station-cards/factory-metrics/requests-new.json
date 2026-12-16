@@ -1,0 +1,57 @@
+{
+  "slice": "requests-new",
+  "epic": "E3",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 11.1,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 security-reviewer blocked: AC-3031 'then' expects 'Request R-6 filed: 3 cards stopped at Electronics \u203a Soldering.' but its given station is Testing, and tests/requests-new.ui.spec.mjs asserts 'Electronics \u203a Testing'. The approved expected note is ambiguous, so the review cannot confirm it."
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 1.3,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 code-reviewer blocked: AC-3031 'then' expects 'Electronics \u203a Soldering' but its given station is Testing; tests/requests-new.ui.spec.mjs asserts 'Electronics \u203a Testing'. The list page that renders 'request-filed' is not supplied."
+    },
+    {
+      "n": 3,
+      "exit": 1,
+      "minutes": 1.3,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 code-reviewer blocked: AC-3031 is ambiguous. Its then clause expects 'Electronics \u203a Soldering', but its given files at Testing (EL-05, 3 cards). The UI test at tests/requests-new.ui.spec.mjs asserts 'Electronics \u203a Testing'. The approved expected text must be confirmed before this case can be judged."
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 20,
+    "output_tokens": 97038,
+    "cache_read_input_tokens": 78557,
+    "cache_creation_input_tokens": 142074,
+    "cost_usd": 0.18548937000000001,
+    "elapsed_ms": 418938,
+    "calls": 10,
+    "role_calls": {
+      "qa-engineer": 1,
+      "backend-engineer": 1,
+      "frontend-engineer": 3,
+      "security-reviewer": 3,
+      "code-reviewer": 2
+    },
+    "role_output_tokens": {
+      "qa-engineer": 34062,
+      "backend-engineer": 12902,
+      "frontend-engineer": 21780,
+      "security-reviewer": 12547,
+      "code-reviewer": 15747
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 30,
+    "playwright": 77
+  },
+  "status": "review_open"
+}

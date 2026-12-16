@@ -1,0 +1,79 @@
+{
+  "id": "requests-new",
+  "synthetic": true,
+  "title": "File a change request that stops a board's cards at one station",
+  "user": "As a board changer I can file a change request naming hall, station, board and what changed, after ticking that a STOP card hangs at every position, so the cards of that board at that station are stopped.",
+  "opportunity": "OBJ-01, OBJ-02 · Take a card that no longer matches its board out of use at once and get the new paper hanging in days, not weeks (NFR-08)",
+  "hypothesis": "H-E3 (proposed, untested) · Filing each board change as a request that stops the cards at once and shows progress to the floor may shorten the days from request to paper replaced.",
+  "requirement": "US-301, US-303, US-304 (and the save half of US-302). FR-REQ-01..04, BR-02, ST-01. Options API, POST /api/requests, the form page #/requests/new.",
+  "sources": [
+    "requirements.md · FR-REQ-01..07, FR-CONF-01..02, BR-02, BR-03, BR-05, BR-12, BR-13, ST-01..04, PERM-02, PERM-03",
+    "stories/E3-change-request-and-replacing-the-card-on-the-floor.md · US-301..US-309",
+    "decisions.md · D-E3-01..D-E3-17 (Gate A and B are simulated for this run)"
+  ],
+  "metric": {
+    "name": "Days from request to paper replaced, per hall",
+    "baseline": "UNKNOWN — needs observation (HAL-02 'wasn't weeks' against HAL-35 'a week or more' disagree)",
+    "target": "UNKNOWN — needs a decision (ROQ-25)",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "BR-13: first time every flagged card is current again minus the request time, from the request_closure view; mean per hall in the report (E7)."
+  },
+  "architecture": "Browser form -> Node API (validation) -> INSERT change_request -> SQLite trigger request_outdates_cards flags the cards and writes history.",
+  "demo": "As board changer I choose Electronics > Testing > 'EL-05 · Sensor board (3 cards)', describe the change, tick STOP, press 'Board replaced' and land on the list with 'Request R-6 filed: 3 cards stopped at Electronics › Testing.'",
+  "blockedBy": [
+    "requests-list"
+  ],
+  "cases": [
+    {
+      "id": "AC-3011",
+      "given": "the request form opens",
+      "when": "no hall is chosen, then Electronics is chosen, then Soldering and a board, then the hall is changed to Woodcraft",
+      "then": "field-station is disabled until a hall is chosen and field-board until a station is chosen; changing the hall clears station and board (both back to the placeholder, board disabled again); changing the station clears the board",
+      "suites": [
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3012",
+      "given": "station Testing (id 7) has EL-05 (3 cards) and EL-06 (3 cards); Soldering (id 3) has EL-01 (2 cards), EL-02 (1 card), EL-03 (4 cards)",
+      "when": "the board list opens (GET /api/request-options/boards?stationId=7 and the field-board options)",
+      "then": "only boards with cards at that station show, each labelled 'EL-05 · Sensor board (3 cards)' ('EL-02 · Power (1 card)' for one card); halls and stations options exclude nothing live and list 6 halls and Electronics' 9 stations; boardLabel is unit-tested",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3031",
+      "given": "the form is complete (Electronics, Testing, EL-05, reason 'Sensor board rev C, new connector') but the STOP tick is unticked",
+      "when": "the tick is ticked, unticked, ticked again and 'Board replaced' is pressed",
+      "then": "'Board replaced' is hidden while unticked and shown when ticked; saving returns 201 with request R-6 (createdAt = frozen clock) and the browser lands on '#/requests?filed=6' showing 'Request R-6 filed: 3 cards stopped at Electronics › Testing.'",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3032",
+      "given": "a complete, valid request without the STOP tick, or with stopCardTicked 'true' or 1, or with an extra field filedBy, or from a forbidden role",
+      "when": "it is submitted directly to POST /api/requests",
+      "then": "400 'Tick that a STOP card hangs in place of the old card at every position.' (400 'Unexpected field.' for the extra field), nothing is saved (GET /api/requests still has 5 requests, open count 4); halls-admin, hall-responsible, station-responsible and anyone get 403 {\"error\":\"Forbidden\"} on POST and on the three request-options routes; the 201 body has only RequestItem keys",
+      "suites": [
+        "api",
+        "security"
+      ]
+    },
+    {
+      "id": "AC-3041",
+      "given": "a request with no hall, no station, no board, or a reason under 5 characters (also: station 7 with hall 2, and WC-01 at Lathe which has no cards)",
+      "when": "it is saved (UI after ticking, and POST /api/requests)",
+      "then": "the message shows and nothing is saved: 'Choose a hall.', 'Choose a station.', 'Choose a board.', 'Describe what changed (a few words at least).', 'Choose a station.' (station not in hall), 'This station has no cards for this board.'; checkShape returns these in that order",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    }
+  ]
+}

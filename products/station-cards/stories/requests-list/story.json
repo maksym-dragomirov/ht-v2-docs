@@ -1,0 +1,76 @@
+{
+  "id": "requests-list",
+  "synthetic": true,
+  "title": "List change requests with their progress",
+  "user": "As a board changer I can see all change requests newest first with where, board, reason, time, state and progress, so I can see which changes have reached the floor.",
+  "opportunity": "OBJ-01, OBJ-02 · Take a card that no longer matches its board out of use at once and get the new paper hanging in days, not weeks (NFR-08)",
+  "hypothesis": "H-E3 (proposed, untested) · Filing each board change as a request that stops the cards at once and shows progress to the floor may shorten the days from request to paper replaced.",
+  "requirement": "US-305 and US-306 (derived Open/Closed state, nav count). FR-REQ-05, FR-REQ-06, BR-03, BR-12, BR-13, SG-08. Read-only: GET /api/requests, GET /api/requests/open-count, the Requests page and its nav count.",
+  "sources": [
+    "requirements.md · FR-REQ-01..07, FR-CONF-01..02, BR-02, BR-03, BR-05, BR-12, BR-13, ST-01..04, PERM-02, PERM-03",
+    "stories/E3-change-request-and-replacing-the-card-on-the-floor.md · US-301..US-309",
+    "decisions.md · D-E3-01..D-E3-17 (Gate A and B are simulated for this run)"
+  ],
+  "metric": {
+    "name": "Days from request to paper replaced, per hall",
+    "baseline": "UNKNOWN — needs observation (HAL-02 'wasn't weeks' against HAL-35 'a week or more' disagree)",
+    "target": "UNKNOWN — needs a decision (ROQ-25)",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "BR-13: first time every flagged card is current again minus the request time, from the request_closure view; mean per hall in the report (E7)."
+  },
+  "architecture": "Browser (hash page #/requests) -> Node API -> SQLite views request_closure and request_card (derived state, nothing stored).",
+  "demo": "As board changer I open Requests (4): R-3 first, R-1 shows Open with Updated 2/2 and Paper replaced 1/2, R-4 shows Closed with 2.1 days.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-3051",
+      "given": "R-1 flagged 2 cards, K-014 current and K-015 needs_replacement",
+      "when": "the requests list opens (and GET /api/requests is read)",
+      "then": "R-1 shows Open; '1. Board changed, STOP cards up' is informational (no count, SG-08); '2. Updated 2/2' is complete (data-done true); '3. Paper replaced 1/2' is incomplete (data-done false); buildProgress gives counts 2/2 and 1/2",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3052",
+      "given": "the five seed requests",
+      "when": "the requests list opens as board changer",
+      "then": "they show newest first R-3, R-2, R-5, R-1, R-4, each with code, 'hall › station', 'board code · name', reason and time such as '2026-12-13 11:45'; the nav shows 'Requests (4)'",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3061",
+      "given": "R-4's only card K-145 is current (its last card was confirmed on 2026-11-19T10:30:00Z)",
+      "when": "the list and GET /api/requests/open-count are read",
+      "then": "R-4 is Closed with closedAt '2026-11-19T10:30:00Z' and daysToReplace 2.1 shown as '2.1 days from request to paper replaced'; open requests are R-1, R-2, R-3, R-5 (count 4, openCount 4); roundDays(2.1041666)=2.1, roundDays(null)=null",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3053",
+      "given": "R-1 lists K-014 and K-015",
+      "when": "the page opens as board changer and as santa",
+      "then": "the board changer sees the card codes as plain text (no link) and only the Requests nav entry; santa sees links with href '#/cards/K-014' and '#/cards/K-015'",
+      "suites": [
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3054",
+      "given": "the roles halls-admin, hall-responsible, station-responsible and anyone, and each item the API returns",
+      "when": "they call GET /api/requests and GET /api/requests/open-count, and a board changer reads the list",
+      "then": "the four roles get 403 {\"error\":\"Forbidden\"}; board-changer and santa get 200; every item has exactly the RequestItem keys and no filer, author, name, user or time-of-day field; cards hold only code and status",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
