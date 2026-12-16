@@ -1,0 +1,43 @@
+{
+  "slice": "cards-print",
+  "epic": "E2",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 9.0,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Exhausted budget for code-reviewer output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 22,
+    "output_tokens": 101835,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 180558,
+    "cost_usd": 0.1700594,
+    "elapsed_ms": 444544,
+    "calls": 11,
+    "role_calls": {
+      "qa-engineer": 3,
+      "backend-engineer": 1,
+      "frontend-engineer": 1,
+      "security-reviewer": 3,
+      "code-reviewer": 3
+    },
+    "role_output_tokens": {
+      "qa-engineer": 28356,
+      "backend-engineer": 7478,
+      "frontend-engineer": 9079,
+      "security-reviewer": 24353,
+      "code-reviewer": 32569
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 38,
+    "playwright": 98
+  },
+  "status": "review_open"
+}

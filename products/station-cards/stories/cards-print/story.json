@@ -1,0 +1,67 @@
+{
+  "id": "cards-print",
+  "synthetic": true,
+  "title": "Print a card for the hook, and block printing while the card needs updating",
+  "user": "As a station responsible I can print a card with its code, board, station, revision, print time and a take-down instruction, and I cannot print a card that no longer matches its board.",
+  "opportunity": "OBJ-01 · Keep the paper card at the hook matching its board (CAP-02 station cards, E2)",
+  "hypothesis": "UNKNOWN — no hypothesis in the source; proposed: a printed card that states its revision and print time, and cannot be printed while stale, may keep wrong paper off the hook.",
+  "requirement": "US-205 + US-206 (FR-CARD-05, FR-CARD-06, INV-07, NFR-04, ROQ-10): Print puts only that card in the print area: title and steps in the selected language, \"code · board · station · Revision n\", \"Printed <date time>\", \"Take the old card down and throw it away\"; sheet at most 15 cm wide, title at least 22 pt, steps at least 16 pt, 3 pt border; a needs_update card has Print disabled with \"Printing is not available: first update the card for the new board.\" and a direct POST /api/cards/:code/print answers 409 and records nothing; printing never changes status; a language without a stored translation is not printed.",
+  "sources": [
+    "E2 epic file, US-205 (caveat ROQ-10) and US-206",
+    "requirements.md FR-CARD-05, FR-CARD-06, INV-07, NFR-04, WF-01"
+  ],
+  "metric": {
+    "name": "Paper cards printed while the digital card did not match its board",
+    "baseline": "UNKNOWN — printing is not recorded today and may not be (NFR-03: no activity log)",
+    "target": "UNKNOWN — the team sets it (ROQ-25, SG-01); no target in the source",
+    "timeframe": "UNKNOWN — schedule it with the pilot",
+    "method": "Not measured by a log: the pilot checks by observation that no stale card hangs; the test suite proves the refusal."
+  },
+  "architecture": "One JSON endpoint that only reads and answers 409 when printing is not allowed; the UI adds a print button and a print-area sheet to the card page through hooks and calls window.print().",
+  "demo": "Given K-014 in Polish, Print card fills the sheet with \"Lutowanie złącza\", its steps, \"K-014 · EL-01 · Soldering · Revision 2\", \"Printed <time>\" and the take-down line; for K-116 the button is disabled with \"Printing is not available: first update the card for the new board.\".",
+  "blockedBy": [
+    "cards-list",
+    "cards-history"
+  ],
+  "cases": [
+    {
+      "id": "AC-2051",
+      "given": "K-014 is current at revision 2 (Soldering, EL-01); the clock is frozen at 2026-12-15T10:00:00Z; window.print is replaced by a counter",
+      "when": "Polski is selected and print-card is pressed; POST /api/cards/K-014/print is also called with {\"language\":\"pl\"}, with no body, with {\"language\":\"fr\"}, and for K-015 (needs_replacement)",
+      "then": "API: title \"Lutowanie złącza\", three steps, board \"EL-01\", station \"Soldering\", revision 2, printedAt \"2026-12-15T10:00:00Z\" (no body or fr -> language \"en\"; K-015 -> 200). Page: print-area holds only print-sheet with print-title \"Lutowanie złącza\", print-step-1..3, print-line \"K-014 · EL-01 · Soldering · Revision 2\", print-printed \"Printed 2026-12-15 10:00\", print-takedown containing \"Take the old card down and throw it away\"; window.print ran once; no sample image inside print-area; status, revision and history are unchanged",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2052",
+      "given": "the print sheet of K-014 is on the page and the media type is print",
+      "when": "computed styles and boxes are read",
+      "then": "print-sheet is at most 567 px (15 cm) wide; print-title font size at least 29.3 px (22 pt); each print step at least 21.3 px (16 pt); print-sheet border top width at least 4 px (3 pt); print-sheet visible, card-title hidden; exactly one element with class print-area",
+      "suites": [
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2061",
+      "given": "K-116 is needs_update (Flashing, request R-5); K-100 shown in French has no stored translation",
+      "when": "the K-116 page opens, then #/cards/K-100?language=fr opens, and POST /api/cards/K-116/print is called with no body",
+      "then": "print-card is disabled with print-blocked-reason \"Printing is not available: first update the card for the new board.\"; K-100 in French disabled with \"Printing is not available: this language has no stored translation of the card.\"; the direct call answers 409 {\"error\":\"Printing is not available: first update the card for the new board.\"} and nothing is recorded (K-116 stays needs_update, revision 1, same history row count); printRefusal gives the two messages (needs_update first) and null for printable cards",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-2062",
+      "given": "board-changer, anyone and a hall-responsible of hall 2 may not print Electronics cards; a hall-responsible of hall 1 may",
+      "when": "each calls POST /api/cards/K-014/print; santa then sends the field \"stamp\", language 5, K-999, and K-100 with language \"fr\"",
+      "then": "403 {\"error\":\"Forbidden\"} for the first three; 200 for hall 1; \"stamp\" 400 \"Unknown field: stamp.\"; language 5 400 \"language must be a language code.\"; K-999 404 {\"error\":\"Card not found\"}; K-100 French 409 \"Printing is not available: this language has no stored translation of the card.\"; the 200 body has exactly the keys code, language, title, steps, board, station, revision, printedAt and no actor key",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
