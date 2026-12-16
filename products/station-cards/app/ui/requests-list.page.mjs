@@ -13,7 +13,7 @@ function row(r, role) {
     return el;
   }));
   const days = r.state === 'closed' && r.daysToReplace != null
-    && h('div', { testid: `request-days-${r.id}` }, `${r.daysToReplace} days from request to paper replaced`);
+    && h('div', { testid: `request-days-${r.id}` }, `${r.daysToReplace.toFixed(1)} days from request to paper replaced`);
   return h('tr', { testid: `request-row-${r.id}` },
     h('td', null,
       h('a', { href: `#/requests/${r.id}`, testid: `request-link-${r.id}` }, r.code),
