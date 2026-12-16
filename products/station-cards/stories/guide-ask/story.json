@@ -1,0 +1,75 @@
+{
+  "id": "guide-ask",
+  "synthetic": true,
+  "title": "Record a new guide question that keeps no name, shift or time",
+  "user": "As a hall responsible I can record a question that is not in the station binder, in English and optionally in another station language, so that a veteran can answer it, without the guide ever pointing at an elf.",
+  "opportunity": "P-05 · The same questions reach the veteran every season because guidance at the bench is hard to find and use",
+  "hypothesis": "H-E6-1 · If a newcomer's question is written down once under a fixed topic instead of put to the veteran again, repeat interruptions of the veteran fall.",
+  "requirement": "US-601 binder data rules (three topics; open means no answer; role and date, never a name), US-604 refuse text that names a person, a shift or a time (ROQ-13), US-608 record a new question as open and count a new ask for the hall and month (ROQ-14: English is required, so INV-06 holds).",
+  "sources": [
+    "S-E6-1 · prototype/stories/E6-station-guide.md",
+    "S-E6-2 · prototype/repeat_interruptions/business_requirements.md, sections 4 and 5",
+    "S-E6-3 · prototype/requirements.md, FR-GUIDE-01..10, BR-15..19"
+  ],
+  "metric": {
+    "name": "New questions recorded per hall and month",
+    "baseline": "UNKNOWN — needs the hall responsible's first month of records",
+    "target": "UNKNOWN — fewer is not yet success (newcomers may not dare to ask)",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Read guide_ask_count (new) per hall and month."
+  },
+  "architecture": "Hash-router page + form part → JSON API module on SQLite (guide_question, guide_question_text, guide_ask_count); one pure privacy check shared by every guide text field.",
+  "demo": "On Flashing I record \"Where do I put the board after flashing?\" under \"How the work goes\": it shows as open and the hall's new asks go up by 1; \"Ask veteran Halvard\" and a Polish-only question are refused with a message and the text stays.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-6011",
+      "given": "the Flashing station (station 4, Electronics) and the binder rules",
+      "when": "topics, states and stored fields are checked and a question is recorded",
+      "then": "the topics are exactly \"Places and materials\", \"How the work goes\" and \"When something is wrong\" (GET .../guide/meta lists them in that order; POST with topic \"Other\" is refused with 400 \"Pick a topic.\"); the database refuses a topic outside the three, an open question with an answer, and a closed or printed question without one; a recorded question has state \"open\", answer null, checkedByRole null and checkedAt null; no guide table has a name, author, asker, shift, user or time-of-day column",
+      "suites": [
+        "unit",
+        "api"
+      ]
+    },
+    {
+      "id": "AC-6041",
+      "given": "the guide privacy check refuses(text)",
+      "when": "it is applied to texts, and \"Ask veteran Halvard about this\" is posted as a new question",
+      "then": "it is true for \"14:30\", \"6.15\", \"night shift\", \"on my shift\", \"yesterday\", \"tonight\", \"this morning\", \"Ask veteran Halvard\" and \"the new elf Pip\", and false for \"Where are the spare programmer cables?\", \"A veteran shows this at the station. Call them.\" and the bare name \"Ask Halvard\" (EX-09); the post is refused with 400 \"Remove the name, shift or time: the guide must not point at anyone.\" and nothing is recorded",
+      "suites": [
+        "unit",
+        "api"
+      ]
+    },
+    {
+      "id": "AC-6081",
+      "given": "Flashing (station 4), the clock frozen at 2026-12-15T10:00:00Z, and Electronics at new 2 and repeat 9 asks for 2026-12",
+      "when": "a hall responsible of hall 1 records the English question \"Where do I put the board after flashing?\" under \"How the work goes\", by API and once through the form at #/stations/4/guide/new",
+      "then": "the answer is 201 with state \"open\", that English text and counted \"new\"; Electronics' new asks for 2026-12 go up by 1 and repeat stays 9 (GET /api/guide/ask-counts as santa); the form shows \"Recorded. The question waits for the veteran: take it in the batch at the end of the shift, or at once together with the newcomer if they are standing without work.\" and empties its fields",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6082",
+      "given": "Flashing (station 4)",
+      "when": "a question is submitted with no text, with fewer than 8 characters, equal ignoring case to an existing English question, only in Polish, or in a language the station does not have",
+      "then": "the form's submit is disabled while no language is filled; the API refuses with the quoted messages (\"Write the question in at least one language.\", \"Describe the question (a few words at least).\", 409 \"This question is already in the binder. Find it with the search.\", \"Write the question in English too.\", \"Unknown language for this station.\"); nothing is stored or counted; the form keeps the typed text",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6083",
+      "given": "the routes of this slice",
+      "when": "board-changer, anyone, a hall responsible of hall 2 (for station 4) or a halls-admin (for ask-counts) calls them, and refused questions are posted",
+      "then": "the answer is 403 {\"error\":\"Forbidden\"}; an unknown station is 404 {\"error\":\"Station not found\"}; refused questions (name, shift, time, too short, duplicate, no English) leave the ask counts unchanged; ask-counts rows have exactly the keys hallId, hall, month, new, repeat and no response carries an author, asker, shift or time field",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}

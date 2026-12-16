@@ -1,0 +1,80 @@
+{
+  "id": "guide-answer",
+  "synthetic": true,
+  "title": "Save a veteran's answer after reading it back, with translations kept apart",
+  "user": "As a station responsible I can save the veteran's answer only after I tick that I read it back, set the fixed \"a veteran shows this\" answer with one press, and keep a hand-corrected translation apart from the machine one, so that what is printed is what the veteran said.",
+  "opportunity": "P-05 · The same questions reach the veteran every season because guidance at the bench is hard to find and use",
+  "hypothesis": "H-E6-2 · If every printed answer was read back to the veteran and says whether each translation is machine-made, newcomers act on fewer wrong or unchecked answers.",
+  "requirement": "US-602 save an answer only with the read-back tick (state closed, checking role, today's date; default role = station responsible else \"shift lead\", SG-03; changing a printed answer warns and returns it to closed), US-603 one press sets the fixed hands-on answer in every language (ROQ-28), US-605 a corrected translation is kept apart from the machine copy and stored only when it differs (ROQ-07: no real translator, NFR-02).",
+  "sources": [
+    "S-E6-1 · prototype/stories/E6-station-guide.md",
+    "S-E6-2 · prototype/repeat_interruptions/business_requirements.md, sections 4 and 5",
+    "S-E6-3 · prototype/requirements.md, FR-GUIDE-01..10, BR-15..19"
+  ],
+  "metric": {
+    "name": "Answers saved with a read-back, per hall and month (sheets in the binder)",
+    "baseline": "UNKNOWN — needs the first season of use",
+    "target": "UNKNOWN — needs the team",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Count closed and printed questions per hall; January review reports answers found wrong."
+  },
+  "architecture": "Hash-router answer form → JSON API on SQLite; pure functions decide how a translation row changes; the server holds no translator, so an untouched language shows a copy of the English labelled as machine.",
+  "demo": "On Flashing I open the open question about breaks, type the answer, tick \"I read the answer back\", save, and it is closed with checking role \"setup technician\" and today's date; \"The veteran shows this\" fills the fixed sentence in all languages.",
+  "blockedBy": [
+    "guide-ask"
+  ],
+  "cases": [
+    {
+      "id": "AC-6021",
+      "given": "the open question 6 at Flashing (station 4, responsible role \"setup technician\"), the clock frozen at 2026-12-15T10:00:00Z",
+      "when": "the answer \"Yes. Switch it off at the wall socket during every break.\" is saved with readBack true and no role given, by API and through the form at #/stations/4/guide/questions/6",
+      "then": "the question is state \"closed\" with that answer, checkedByRole \"setup technician\" and checkedAt \"2026-12-15\"; the form's role select starts on \"setup technician\" and after saving shows \"Answer saved. The question \"Should the programmer be switched off during a break?\" is closed: print the sheet and the new contents page.\" with state \"Closed\"; for Lathe (station 11, no responsible) GET .../guide/meta gives defaultRole \"shift lead\"",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6022",
+      "given": "the open question 6 at Flashing",
+      "when": "an answer is saved without the tick, with fewer than 5 characters, containing \"Ask veteran Halvard\", with a Polish translation containing \"on the night shift\", or with the role \"Halvard\"; or the caller is board-changer, anyone, or a hall responsible of hall 2; or the question id belongs to another station",
+      "then": "the refusals are 400 \"Tick that the answer was read back to the veteran and the veteran confirmed it.\", 400 \"Enter the veteran's answer (at least 5 characters).\", 400 \"Remove the name, shift or time: the guide must not point at anyone.\" (twice) and 400 \"Pick the role of the veteran who checked it.\"; the question stays open with answer null; the form keeps the typed text and shows the message in form-error-answer; the other callers get 403 {\"error\":\"Forbidden\"} and the foreign question 404 {\"error\":\"Question not found\"}",
+      "suites": [
+        "api",
+        "ui",
+        "security"
+      ]
+    },
+    {
+      "id": "AC-6023",
+      "given": "the printed question 1 at Flashing (printed_at 2026-10-06) with stored Polish and Ukrainian machine texts",
+      "when": "its answer is changed to \"In the blue drawer under the programmer table.\" and saved with the tick",
+      "then": "the response has reprintWarning true and state \"closed\", printedAt is still \"2026-10-06\", the Polish and Ukrainian answers are now a copy of the new English with kind \"machine\" (the stale machine text is dropped); the form shows note-printed before saving and \"The sheet is already in the binder. Print it again and replace it.\" (banner-reprint) after",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6031",
+      "given": "Flashing (languages en, pl, uk) and Board intake (station 1, languages en, fr, pl, uk)",
+      "when": "GET .../guide/hands is read and an answer is saved with hands true (the supplied answer text is ignored), and \"The veteran shows this\" is pressed in the form",
+      "then": "the English answer is exactly \"A veteran shows this at the station. Call them.\" and the Polish and Ukrainian translations are the fixed texts \"To pokazuje weteran przy stanowisku. Zawołaj go.\" and \"Це показує ветеран біля станції. Покличте його.\" (kind \"machine\"); French has no fixed text and is a copy of the English; the button fills field-answer-en and every translation field with those texts",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-6051",
+      "given": "the open question 6 at Flashing with the form's English answer and Polish and Ukrainian fields",
+      "when": "the English answer is typed with the translation fields untouched, then a Polish field is edited by hand, then the English changes again, then a Polish text equal to the English is saved",
+      "then": "untouched fields follow the English (data-following \"true\", value equal to the English text); the edited Polish field has data-following \"false\" and no longer changes; a saved hand text gives kind \"corrected\" (label \"Corrected translation\") and survives a later English change while Ukrainian follows the new English; a translation equal to the English or blank is not stored (kind \"machine\"); applyEdit follows the table in the contract",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "slice": "guide-binder",
+  "epic": "E6",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 4.4,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 security-reviewer blocked: AC-6072 ownership and count decisions depend on stationOf, questionOf and bump in app/modules/guide-ask.api.mjs, which are not supplied. Hall and station denials and no-PII writes cannot be traced to source."
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 6.3,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Exhausted budget for story output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 22,
+    "output_tokens": 124488,
+    "cache_read_input_tokens": 47756,
+    "cache_creation_input_tokens": 159850,
+    "cost_usd": 0.20270686,
+    "elapsed_ms": 528848,
+    "calls": 11,
+    "role_calls": {
+      "qa-engineer": 3,
+      "backend-engineer": 1,
+      "frontend-engineer": 1,
+      "security-reviewer": 4,
+      "code-reviewer": 2
+    },
+    "role_output_tokens": {
+      "qa-engineer": 36126,
+      "backend-engineer": 6770,
+      "frontend-engineer": 21625,
+      "security-reviewer": 33860,
+      "code-reviewer": 26107
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 40,
+    "playwright": 105
+  },
+  "status": "review_open",
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 4.5,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: lint points to a locked test or read-only file"
+        }
+      ],
+      "usage": {
+        "input_tokens": 6,
+        "output_tokens": 61833,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 45809,
+        "cost_usd": 0.0400789,
+        "elapsed_ms": 238093,
+        "calls": 3,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 32253,
+          "backend-engineer": 5075,
+          "frontend-engineer": 24505
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 4.8,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 security-reviewer blocked: AC-6072 cross-station 404 and repeat counting depend on stationOf, questionOf and bump in guide-ask.api.mjs, which were not supplied. Also ambiguous: 'time field' in AC-6072 vs checkedAt/printedAt in questionJson (AC-6063 needs them); security spec checks only exact key 'time'."
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 4.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: security: [AC-6072] list and station objects have exactly the agreed keys"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.6,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: security: [AC-6072] list and station objects have exactly the agreed keys"
+        }
+      ],
+      "usage": {
+        "input_tokens": 18,
+        "output_tokens": 101649,
+        "cache_read_input_tokens": 17875,
+        "cache_creation_input_tokens": 143584,
+        "cost_usd": 0.07972185000000001,
+        "elapsed_ms": 424306,
+        "calls": 9,
+        "role_calls": {
+          "qa-engineer": 2,
+          "backend-engineer": 2,
+          "frontend-engineer": 2,
+          "security-reviewer": 2,
+          "code-reviewer": 1
+        },
+        "role_output_tokens": {
+          "qa-engineer": 38047,
+          "backend-engineer": 7071,
+          "frontend-engineer": 28125,
+          "security-reviewer": 14724,
+          "code-reviewer": 13682
+        }
+      }
+    }
+  ]
+}
