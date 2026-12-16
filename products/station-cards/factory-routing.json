@@ -9,19 +9,19 @@
     "security-reviewer": "haiku",
     "code-reviewer": "haiku"
   },
-  "max_calls": 12,
+  "max_calls": 16,
   "max_repairs": 2,
   "max_input_chars": 130000,
-  "story_calls": 16,
-  "story_output_tokens": 65000,
+  "story_calls": 22,
+  "story_output_tokens": 120000,
   "role_output_tokens": {
     "business-analyst": 24000,
     "architect": 24000,
-    "backend-engineer": 28000,
-    "frontend-engineer": 28000,
-    "qa-engineer": 32000,
-    "security-reviewer": 20000,
-    "code-reviewer": 20000
+    "backend-engineer": 40000,
+    "frontend-engineer": 40000,
+    "qa-engineer": 48000,
+    "security-reviewer": 32000,
+    "code-reviewer": 32000
   },
   "escalation": {
     "backend-engineer": "sonnet",
