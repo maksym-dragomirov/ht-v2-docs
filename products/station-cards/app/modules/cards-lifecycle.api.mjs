@@ -1,5 +1,5 @@
 import { splitSteps, orderLanguages } from './cards-list.api.mjs';
-import { validateSteps } from './cards-edit.api.mjs';
+import { validateSteps, validateTitles } from './cards-edit.api.mjs';
 
 export function nextCardCode(codes) {
   let max = 0n;
@@ -47,12 +47,9 @@ function createCard(ctx) {
   if (!isStringMap(body.titles) || !isStringMap(body.steps)) return ctx.fail(400, 'Send the title and the steps for every language.');
   const langs = ctx.db.all('SELECT language FROM station_language WHERE station_id = ?', station.id).map(r => r.language);
   const titles = body.titles;
-  for (const key of Object.keys(titles)) {
-    if (!langs.includes(key)) return ctx.fail(400, `${key} is not a language of this station.`);
-  }
-  const en = (titles.en ?? '').trim();
-  if (!en) return ctx.fail(400, 'The English title cannot be empty.');
-  if (Object.values(titles).some(t => t.trim().length > 120)) return ctx.fail(400, 'A title can have at most 120 characters.');
+  const titleError = validateTitles(titles, langs);
+  if (titleError) return ctx.fail(400, titleError);
+  const en = titles.en.trim();
   const checked = validateSteps(body.steps, langs);
   if (checked.error) return ctx.fail(400, checked.error);
   const at = ctx.iso();
