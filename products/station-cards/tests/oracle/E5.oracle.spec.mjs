@@ -100,18 +100,21 @@ test('[ORA-501-1] Anonymous submission stores the trimmed note and frozen UTC mo
   expect((await listNotes(request, testing)).notes).toEqual([testingSeedNote]);
 });
 
-test('[ORA-501-2] Anyone can leave a note at 375 px without persisting form state', async ({ page, request }) => {
+test('[ORA-501-2] Halls administrators can leave an anonymous note at 375 px without persisting form state', async ({ page, request }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await freezeClock(request, '2026-12-15T10:00:00Z');
   const before = await listNotes(request, soldering);
   await gotoAs(page, 'anyone', leaveHash(card));
+  await expect(page).toHaveURL(/#\/home$/);
+  await expect(page.getByTestId('note-form')).toHaveCount(0);
+  await gotoAs(page, 'halls-admin', leaveHash(card));
   await expect(page.getByTestId('note-card-title')).toHaveText('K-014 · Solder the connector');
   await expect(page.getByTestId('note-privacy')).toHaveText(
     'No name. The note keeps only the card and the month: no shift, no time, nothing about who wrote it. ' +
     'Only the setup technician reads it, to fix the card.',
   );
-  await expect(page.getByTestId('link-back-card')).toHaveCount(0);
+  await expect(page.getByTestId('link-back-card')).toHaveAttribute('href', '#/cards/' + card);
   await expect(page.getByTestId('nav-note-leave')).toHaveCount(0);
   const field = page.getByTestId('field-text');
   const url = page.url();
@@ -285,7 +288,7 @@ for (const [index, pattern] of refusedPatterns.entries()) {
 
 test('[ORA-503-20] The form keeps the refused time and name text for revision', async ({ page, request }) => {
   const before = await listNotes(request, soldering);
-  await gotoAs(page, 'anyone', leaveHash(card));
+  await gotoAs(page, 'halls-admin', leaveHash(card));
   const field = page.getByTestId('field-text');
   for (const [text, message] of [
     [combinedTime, messages.time],
@@ -492,10 +495,10 @@ test('[ORA-505-1] A small station refuses posts from every eligible role without
 });
 
 test('[ORA-505-2] An anonymous sender sees the reason and no form at a small station', async ({ page }) => {
-  await gotoAs(page, 'anyone', leaveHash('K-116'));
+  await gotoAs(page, 'halls-admin', leaveHash('K-116'));
   await expect(page.getByTestId('note-not-offered')).toHaveText(messages.small);
   await expect(page.getByTestId('note-form')).toHaveCount(0);
-  await gotoAs(page, 'anyone', leaveHash(card));
+  await gotoAs(page, 'halls-admin', leaveHash(card));
   await expect(page.getByTestId('note-form')).toBeVisible();
   await expect(page.getByTestId('note-not-offered')).toHaveCount(0);
 });

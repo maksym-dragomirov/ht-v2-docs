@@ -6,7 +6,6 @@ export const page = {
   id: 'note-leave',
   route: '/cards/:code/note',
   perm: 'PERM-05',
-  section: 'note',
   nav: null,
   title: 'Leave a note',
   async render(ctx) {
