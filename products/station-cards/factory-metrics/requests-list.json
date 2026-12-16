@@ -1,0 +1,50 @@
+{
+  "slice": "requests-list",
+  "epic": "E3",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 3.9,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Finding cites an unknown case or file"
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 5.3,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Exhausted budget for code-reviewer output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 26,
+    "output_tokens": 108262,
+    "cache_read_input_tokens": 22009,
+    "cache_creation_input_tokens": 242290,
+    "cost_usd": 0.19068669000000002,
+    "elapsed_ms": 457906,
+    "calls": 13,
+    "role_calls": {
+      "qa-engineer": 3,
+      "backend-engineer": 2,
+      "frontend-engineer": 1,
+      "security-reviewer": 4,
+      "code-reviewer": 3
+    },
+    "role_output_tokens": {
+      "qa-engineer": 25637,
+      "backend-engineer": 12995,
+      "frontend-engineer": 15889,
+      "security-reviewer": 21161,
+      "code-reviewer": 32580
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 24,
+    "playwright": 46
+  },
+  "status": "review_open"
+}

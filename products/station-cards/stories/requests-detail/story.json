@@ -1,0 +1,68 @@
+{
+  "id": "requests-detail",
+  "synthetic": true,
+  "title": "Show one request: the cards it stopped and the history that cites it",
+  "user": "As a board changer I can open a request to see exactly which cards it stopped, their history rows, and any other request that shares those cards, so neither request's progress is misleading.",
+  "opportunity": "OBJ-01, OBJ-02 · Take a card that no longer matches its board out of use at once and get the new paper hanging in days, not weeks (NFR-08)",
+  "hypothesis": "H-E3 (proposed, untested) · Filing each board change as a request that stops the cards at once and shows progress to the floor may shorten the days from request to paper replaced.",
+  "requirement": "US-302 (flagged cards and history rows citing the request, other stations untouched) and US-307 (defined outcome for overlap, D-E3-01). FR-REQ-02, FR-REQ-07, BR-02, EX-01, EX-02, FR-HIST-01. GET /api/requests/:id/cards and #/requests/:id.",
+  "sources": [
+    "requirements.md · FR-REQ-01..07, FR-CONF-01..02, BR-02, BR-03, BR-05, BR-12, BR-13, ST-01..04, PERM-02, PERM-03",
+    "stories/E3-change-request-and-replacing-the-card-on-the-floor.md · US-301..US-309",
+    "decisions.md · D-E3-01..D-E3-17 (Gate A and B are simulated for this run)"
+  ],
+  "metric": {
+    "name": "Days from request to paper replaced, per hall",
+    "baseline": "UNKNOWN — needs observation (HAL-02 'wasn't weeks' against HAL-35 'a week or more' disagree)",
+    "target": "UNKNOWN — needs a decision (ROQ-25)",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "BR-13: first time every flagged card is current again minus the request time, from the request_closure view; mean per hall in the report (E7)."
+  },
+  "architecture": "Browser (hash page #/requests/:id) -> Node API -> request_card view and card_history rows (written by platform triggers).",
+  "demo": "As board changer I file EL-05 at Testing, open R-6 and see its 3 cards stopped with history rows; Calibration's cards are not listed; filing EL-01 at Soldering again shows 'Also open under R-1'.",
+  "blockedBy": [
+    "requests-new"
+  ],
+  "cases": [
+    {
+      "id": "AC-3021",
+      "given": "Testing has 3 EL-05 cards (K-131..K-133), Calibration also has EL-05 cards (K-129, K-130), and the clock is frozen at 2026-12-15T10:00:00Z",
+      "when": "a board changer files EL-05 at Testing (hall 1, station 7, board 5, reason 'Sensor board rev C, new connector') and the detail of R-6 is read and opened",
+      "then": "request R-6 lists exactly K-131, K-132, K-133, each needs_update at revision 1 with one history row {at:'2026-12-15T10:00:00Z',revision:1,status:'needs_update'} citing the request; no Calibration card (K-129, K-130) appears in any request; open count is 5; the page shows 3 rows with status chip 'Needs update' and the history text '2026-12-15 10:00 · Revision 1 · Board changed, STOP card hangs'",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3071",
+      "given": "R-1 is open: K-014 current, K-015 needs_replacement (EL-01 at Soldering)",
+      "when": "a second request for EL-01 at Soldering (station 3, board 1) is filed",
+      "then": "201 with pushedBack ['K-015'] and request R-6 with alsoUnder ['R-1']; both K-014 and K-015 are needs_update; R-1 shows 'Updated 0/2' and 'Paper replaced 0/2' and alsoUnder ['R-6']; R-5 (EL-01 at Flashing) is untouched; the detail page of R-6 shows detail-also-under naming R-1 and the list shows 'request-filed' and 'request-overlap-note'",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3072",
+      "given": "R-4 is closed (K-145 current, completed 2026-11-19T10:30:00Z)",
+      "when": "a request for WC-01 at Cutting (hall 2, station 10, board 7) is filed",
+      "then": "the new request has alsoUnder [] (R-4 had completed before it); R-4 becomes state 'open' with closedAt null, daysToReplace null and reopenedBy ['R-6']; open count is 6 (R-1, R-2, R-3, R-5, reopened R-4, new R-6); the list row of R-4 shows 'request-reopened-4' text 'Flagged again by R-6'",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-3022",
+      "given": "the roles halls-admin, hall-responsible, station-responsible and anyone, an unknown id, a non-numeric id, and the detail response of a filed request",
+      "when": "GET /api/requests/<id>/cards is called",
+      "then": "the four roles get 403 {\"error\":\"Forbidden\"}; board-changer and santa get 200; /api/requests/999/cards and /api/requests/abc/cards give 404 {\"error\":\"Request not found\"}; card objects have only code, title, status, revision, history and history items only at, revision, status: no filer, author, name, user or time-of-day field exists anywhere",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
