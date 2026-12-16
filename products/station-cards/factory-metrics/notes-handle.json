@@ -1,0 +1,103 @@
+{
+  "slice": "notes-handle",
+  "epic": "E5",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 4.8,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 code-reviewer blocked: AC-5041 is ambiguous. The contract's code-ascending tie-break gives [6,2] for the two open December notes, but the case lists [2,6]. tests/notes-handle.unit.test.mjs accepts either order. The api case's given state (one note already dealt with) is not set up; the seed has one open Testing note, and the test only marks one open note after adding another."
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 0.9,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 security-reviewer blocked: AC-5041 unit expectation is ambiguous: the case says ids [2,6,1,5,4] but the code-ascending tie rule gives [6,2,1,5,4]. Test tests/notes-handle.unit.test.mjs accepts either order. Other AC-5042/5043 checks were observed as covered."
+    },
+    {
+      "n": 3,
+      "exit": 1,
+      "minutes": 2.3,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Exhausted budget for qa-engineer output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 18,
+    "output_tokens": 97556,
+    "cache_read_input_tokens": 112635,
+    "cache_creation_input_tokens": 97976,
+    "cost_usd": 0.06950135,
+    "elapsed_ms": 409315,
+    "calls": 9,
+    "role_calls": {
+      "qa-engineer": 2,
+      "backend-engineer": 1,
+      "frontend-engineer": 1,
+      "security-reviewer": 3,
+      "code-reviewer": 2
+    },
+    "role_output_tokens": {
+      "qa-engineer": 49438,
+      "backend-engineer": 4672,
+      "frontend-engineer": 9775,
+      "security-reviewer": 18590,
+      "code-reviewer": 15081
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 27,
+    "playwright": 54
+  },
+  "status": "review_open",
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 4.9,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: unit: [AC-5041] orderNotes lists open notes first, newest month first"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: unit: [AC-5041] orderNotes lists open notes first, newest month first"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: unit: [AC-5041] orderNotes lists open notes first, newest month first"
+        }
+      ],
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 53727,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 132760,
+        "cost_usd": 0.21428039999999998,
+        "elapsed_ms": 219719,
+        "calls": 7,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 3,
+          "frontend-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 31647,
+          "backend-engineer": 11511,
+          "frontend-engineer": 10569
+        }
+      }
+    }
+  ]
+}

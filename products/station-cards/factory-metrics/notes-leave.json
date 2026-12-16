@@ -1,0 +1,57 @@
+{
+  "slice": "notes-leave",
+  "epic": "E5",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 3.7,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Finding cites an unknown case or file"
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 3.0,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 security-reviewer blocked: AC-5031: US-503 refuses names after trigger words, but the pinned pass 'the veteran halvard says...' conflicts with that and the NAME regex misses 'Veteran HALVARD'. Prior AC-5012 forbidden-sender finding is resolved by the new unit test."
+    },
+    {
+      "n": 3,
+      "exit": 1,
+      "minutes": 1.5,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Exhausted budget for security-reviewer output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 18,
+    "output_tokens": 95710,
+    "cache_read_input_tokens": 54063,
+    "cache_creation_input_tokens": 161775,
+    "cost_usd": 0.08075243000000001,
+    "elapsed_ms": 398757,
+    "calls": 9,
+    "role_calls": {
+      "qa-engineer": 2,
+      "backend-engineer": 1,
+      "frontend-engineer": 1,
+      "security-reviewer": 4,
+      "code-reviewer": 1
+    },
+    "role_output_tokens": {
+      "qa-engineer": 33303,
+      "backend-engineer": 7073,
+      "frontend-engineer": 6875,
+      "security-reviewer": 37274,
+      "code-reviewer": 11185
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 23,
+    "playwright": 43
+  },
+  "status": "review_open"
+}
