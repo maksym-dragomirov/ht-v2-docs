@@ -1,0 +1,57 @@
+{
+  "slice": "guide-print",
+  "epic": "E6",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 5.0,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 security-reviewer blocked: AC-6095: the hall-2 403 and the station/question 404s depend on stationOf and questionOf in guide-ask.api.mjs, which is not supplied, so the requireScope decision cannot be traced. Same-hall positive case is absent."
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 5.2,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 security-reviewer blocked: AC-6095 (tests/guide-print.security.spec.mjs): the hall-2 responsible 403 and station/question 404 decisions depend on stationOf and questionOf in app/modules/guide-ask.api.mjs, which is not supplied. Prior malformed-input finding is resolved: 'abc' and 0 tests now assert closed, printedAt null and sheetPrintedAt null."
+    },
+    {
+      "n": 3,
+      "exit": 1,
+      "minutes": 0.9,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Exhausted budget for story output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 26,
+    "output_tokens": 122656,
+    "cache_read_input_tokens": 44904,
+    "cache_creation_input_tokens": 225115,
+    "cost_usd": 0.21127414000000003,
+    "elapsed_ms": 513664,
+    "calls": 13,
+    "role_calls": {
+      "qa-engineer": 3,
+      "backend-engineer": 1,
+      "frontend-engineer": 2,
+      "security-reviewer": 5,
+      "code-reviewer": 2
+    },
+    "role_output_tokens": {
+      "qa-engineer": 40946,
+      "backend-engineer": 15643,
+      "frontend-engineer": 19640,
+      "security-reviewer": 23311,
+      "code-reviewer": 23116
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 43,
+    "playwright": 128
+  },
+  "status": "review_open"
+}
