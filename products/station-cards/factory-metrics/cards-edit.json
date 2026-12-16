@@ -20,21 +20,21 @@
           "exit": 1,
           "minutes": 6.5,
           "resumed": false,
-          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows revision 2 on the card"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2031] saves K-021 from the form and shows revision 2 on the card"
         },
         {
           "n": 2,
           "exit": 1,
           "minutes": 0.8,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows revision 2 on the card"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2031] saves K-021 from the form and shows revision 2 on the card"
         },
         {
           "n": 3,
           "exit": 1,
           "minutes": 0.7,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows revision 2 on the card"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2031] saves K-021 from the form and shows revision 2 on the card"
         }
       ],
       "usage": {
@@ -64,21 +64,21 @@
           "exit": 1,
           "minutes": 5.8,
           "resumed": false,
-          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows the replacement status"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2031] saves K-021 from the form and shows the replacement status"
         },
         {
           "n": 2,
           "exit": 1,
           "minutes": 0.5,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows the replacement status"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2031] saves K-021 from the form and shows the replacement status"
         },
         {
           "n": 3,
           "exit": 1,
           "minutes": 0.5,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows the replacement status"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-2031] saves K-021 from the form and shows the replacement status"
         }
       ],
       "usage": {
