@@ -24,7 +24,9 @@ function section(name, title, list, emptyText) {
       h('thead', null, h('tr', null, COLUMNS.map(c => h('th', { scope: 'col' }, c)))),
       h('tbody', null, list.rows.map(row))))
     : h('p', { class: 'muted', testid: `queue-${name}-empty` }, emptyText);
-  return panel([title, h('span', { testid: `queue-${name}-count` }, String(list.count)), ')'], body);
+  const queuePanel = panel([title, h('span', { testid: `queue-${name}-count` }, String(list.count)), ')'], body);
+  queuePanel.dataset.testid = `queue-${name}`;
+  return queuePanel;
 }
 
 export const page = {
