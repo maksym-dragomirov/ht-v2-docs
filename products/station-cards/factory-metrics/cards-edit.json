@@ -1,0 +1,105 @@
+{
+  "slice": "cards-edit",
+  "status": "codex_completed",
+  "completed_by": "codex",
+  "interventions": [
+    {
+      "type": "codex-completion",
+      "root_cause": "AC-2031 searched for a standalone exact-text Revision 2 element after a successful save. The cards-list contract renders the revision in the combined card-meta line.",
+      "test_corrections": [
+        "AC-2031 now asserts that card-meta is visible and contains the exact full line K-021 ? EL-02 Power ? Revision 2. It still checks navigation and replacement status."
+      ],
+      "code_changes": "Completed the multilingual save API and edit form from the last factory attempt. The form now reads the hall name from station.hall. Validation rejects empty unknown field names and language keys. Coverage also verifies all saved languages, a single appended history row for K-014 and K-015, and the unchanged revision after refused edits."
+    }
+  ],
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 6.5,
+          "resumed": false,
+          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows revision 2 on the card"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.8,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows revision 2 on the card"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.7,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows revision 2 on the card"
+        }
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 63143,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 56957,
+        "cost_usd": 0.11409609999999999,
+        "elapsed_ms": 248524,
+        "calls": 5,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 34198,
+          "backend-engineer": 10121,
+          "frontend-engineer": 18824
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 5.8,
+          "resumed": false,
+          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows the replacement status"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows the replacement status"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-2031] saves K-021 from the form and shows the replacement status"
+        }
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 62149,
+        "cache_read_input_tokens": 20853,
+        "cache_creation_input_tokens": 35979,
+        "cost_usd": 0.09484143,
+        "elapsed_ms": 246028,
+        "calls": 5,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 37845,
+          "backend-engineer": 8342,
+          "frontend-engineer": 15962
+        }
+      }
+    }
+  ]
+}
