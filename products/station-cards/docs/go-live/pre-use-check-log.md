@@ -17,8 +17,8 @@ It runs the whole existing Playwright suite plus two go-live checks (`tests/goli
 | Check | What it measures | Needs |
 |---|---|---|
 | Existing suite on 3 engines | every `*.spec.mjs` (platform and, after merge, all epics) | nothing |
-| `[GL-375]` | no horizontal page overflow at 375 px wide for 5 roles on 15 addresses (NFR-06); an address that is not a page for the role, or not merged yet, is counted separately | nothing |
-| `[GL-PRINT]` | in print emulation on the card page of K-014 and K-100: exactly one `.print-area`, width at most 15 cm, title at least 22 pt, steps at least 16 pt, border at least 3 pt, one sheet in the PDF (Chromium) (NFR-04) | epic E2 merged (the card print view) |
+| `[GL-375]` | No horizontal overflow at 375 px across 29 representative addresses and five roles (NFR-06). Redirected or unavailable combinations are counted separately. | Seeded product |
+| `[GL-PRINT]` | K-014 and K-100 each render one sheet in print emulation. The check measures the 15 cm maximum width, 22 pt minimum title, 16 pt minimum steps and 3 pt minimum border. Chromium also checks one page per PDF (NFR-04). | Seeded cards and E2 print view |
 
 Limits to state plainly: print emulation is not a printer; WebKit here is the engine Safari uses, built by Playwright, not Safari itself; Firefox is a real Firefox build. So the automated rows narrow the human checks below, they do not replace them.
 
@@ -44,7 +44,15 @@ Findings:
 
 | Date | Commit | Chromium | Firefox | WebKit | `[GL-375]` pages measured | `[GL-PRINT]` | Who ran it |
 |---|---|---|---|---|---|---|---|
-| UNKNOWN — run after the merge | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN — needs the person who runs it |
+| 2026-12-16 | `3fc4d5c` with the layout checks in this log's commit | 713 passed | 713 passed | 711 passed, 1 timed out, 1 failed | 69 per engine | 2 passed per engine, 0 skipped | Codex |
+
+**FACT** On 2026-12-16, Codex ran `PORT=43298 npx playwright test -c playwright.golive.config.mjs --grep '\[GL-'` on Windows with Node 24.18.0 and Playwright 1.64.1. Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2 each passed all three layout tests. Each engine measured 69 of 145 role and address combinations across every concrete screen in the list. The remaining 76 redirected or were unavailable for the role. Both cards met the print dimensions on all three engines. Chromium generated a one-page PDF for each card. Smoke results are in `.delivery/e8-golive-smoke.json`.
+
+**FACT** With `PORT=43298`, the full `npx playwright test -c playwright.golive.config.mjs` run executed 2,139 tests across the same three engines. It recorded 2,137 passes, two unsuccessful tests and zero skips. Each engine covered the same 69 accessible role and address combinations. The full run is archived at `.delivery/e8-golive-full.json`. All browser binaries were already installed.
+
+- **FACT** WebKit timed out at 30 seconds in the paper-only address check `[J-2] 4`. Commit `3839f74` allows 60 seconds for that test. The targeted rerun with `PORT=43298` and `npx playwright test -c playwright.golive.config.mjs --project webkit --grep '\[J-2\] 4'` passed in 32.2 seconds with every address and assertion exercised. Results are in `.delivery/e8-golive-webkit-rerun.json`.
+- **FACT** WebKit `[P-S7]` still reports a stylesheet Content Security Policy violation on startup, reproducing A1 finding 1. This is the remaining automated failure. The behavior on real Safari is UNKNOWN and needs B3.
+- **FACT** PDF pagination was checked on Chromium. Firefox and WebKit ran the print dimensions check in emulation. The real-paper, screen-reader, real Safari and Firefox walkthrough, touch-device and NPE checks in section B remain open.
 
 ## B. What still needs a human (US-807 AC1)
 
