@@ -1,0 +1,106 @@
+{
+    "slice":  "register-admin",
+    "status":  "codex_completed",
+    "completed_by":  "codex",
+    "interventions":  [
+                          {
+                              "type":  "codex-completion",
+                              "root_cause":  "Earlier factory runs imported errorBox from common.mjs and could not load Admin. The last AC-1058 runs clicked Cutting (station 10, Woodcraft) while the station list was filtered to Electronics. Separate verification reproduced a stale hall list in the Working as switch after retirement.",
+                              "test_corrections":  [
+                                                       "Select Woodcraft before trying to retire Cutting in AC-1058. Preserve the refusal messages and station restore assertions and verify that refused records remain Active.",
+                                                       "Place the AC-1059 navigation and redirect assertions in the security suite. Extend coverage for hall icon edits, assignment and clearing of the station role, the register after retirement and restore, and the same-session hall picker."
+                                                   ],
+                              "code_changes":  "Complete hall and station administration using the slice API and the corrected DOM import. Disable controls during updates, reload the selected hall and tables, and reset both edit forms after successful mutations. The separate platform fix refreshes the Working as hall choices when switching to a scoped role."
+                          }
+                      ],
+    "discarded":  [
+                      {
+                          "attempts":  [
+                                           {
+                                               "n":  1,
+                                               "exit":  1,
+                                               "minutes":  9.4,
+                                               "resumed":  false,
+                                               "stop":  "BLOCKED · Needs human review: ui: [AC-1058] refused retirements keep records active; an empty station retires and restores"
+                                           },
+                                           {
+                                               "n":  2,
+                                               "exit":  1,
+                                               "minutes":  1.2,
+                                               "resumed":  true,
+                                               "stop":  "BLOCKED · Needs human review: ui: [AC-1058] refused retirements keep records active; an empty station retires and restores"
+                                           },
+                                           {
+                                               "n":  3,
+                                               "exit":  1,
+                                               "minutes":  1.1,
+                                               "resumed":  true,
+                                               "stop":  "BLOCKED · Needs human review: ui: [AC-1058] refused retirements keep records active; an empty station retires and restores"
+                                           }
+                                       ],
+                          "usage":  {
+                                        "input_tokens":  10,
+                                        "output_tokens":  93103,
+                                        "cache_read_input_tokens":  0,
+                                        "cache_creation_input_tokens":  107585,
+                                        "cost_usd":  0.1828922,
+                                        "elapsed_ms":  369549,
+                                        "calls":  5,
+                                        "role_calls":  {
+                                                           "qa-engineer":  1,
+                                                           "backend-engineer":  1,
+                                                           "frontend-engineer":  3
+                                                       },
+                                        "role_output_tokens":  {
+                                                                   "qa-engineer":  42352,
+                                                                   "backend-engineer":  16418,
+                                                                   "frontend-engineer":  34333
+                                                               }
+                                    }
+                      },
+                      {
+                          "attempts":  [
+                                           {
+                                               "n":  1,
+                                               "exit":  1,
+                                               "minutes":  13.6,
+                                               "resumed":  false,
+                                               "stop":  "BLOCKED · Needs human review: ui: [AC-1056] adds a hall with an icon and lists it with zero stations"
+                                           },
+                                           {
+                                               "n":  2,
+                                               "exit":  1,
+                                               "minutes":  2.7,
+                                               "resumed":  true,
+                                               "stop":  "BLOCKED · Needs human review: ui: [AC-1056] adds a hall with an icon and lists it with zero stations"
+                                           },
+                                           {
+                                               "n":  3,
+                                               "exit":  1,
+                                               "minutes":  2.6,
+                                               "resumed":  true,
+                                               "stop":  "BLOCKED · Needs human review: ui: [AC-1056] adds a hall with an icon and lists it with zero stations"
+                                           }
+                                       ],
+                          "usage":  {
+                                        "input_tokens":  10,
+                                        "output_tokens":  88178,
+                                        "cache_read_input_tokens":  39342,
+                                        "cache_creation_input_tokens":  67237,
+                                        "cost_usd":  0.16068092,
+                                        "elapsed_ms":  338330,
+                                        "calls":  5,
+                                        "role_calls":  {
+                                                           "qa-engineer":  1,
+                                                           "backend-engineer":  1,
+                                                           "frontend-engineer":  3
+                                                       },
+                                        "role_output_tokens":  {
+                                                                   "qa-engineer":  38645,
+                                                                   "backend-engineer":  20990,
+                                                                   "frontend-engineer":  28543
+                                                               }
+                                    }
+                      }
+                  ]
+}

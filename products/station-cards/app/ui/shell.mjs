@@ -31,7 +31,7 @@ async function loadModules() {
 
 function renderActor() {
   const { role, hall } = getActor();
-  const roleSelect = h('select', { 'aria-label': 'Working as', testid: 'role-switch', onchange: e => switchRole(e.target.value) },
+  const roleSelect = h('select', { 'aria-label': 'Working as', testid: 'role-switch', onchange: e => switchRole(e.target) },
     ROLES.map(r => h('option', { value: r, selected: r === role }, ROLE_LABELS[r])));
   const hallSelect = SCOPED_ROLES.includes(role)
     ? h('select', { 'aria-label': 'Hall', testid: 'hall-switch', onchange: e => { setActor(role, Number(e.target.value)); afterActorChange(); } },
@@ -40,10 +40,26 @@ function renderActor() {
   mount(actorEl, h('label', { class: 'working-as' }, 'Working as ', roleSelect), hallSelect);
 }
 
-function switchRole(role) {
-  const hall = SCOPED_ROLES.includes(role) ? (getActor().hall ?? halls[0]?.id ?? null) : null;
-  setActor(role, hall);
+async function switchRole(select) {
+  const role = select.value;
+  const scoped = SCOPED_ROLES.includes(role);
+  if (scoped) {
+    select.disabled = true;
+    try {
+      ({ halls } = await api('/api/roles'));
+    } catch (e) {
+      renderActor();
+      actorEl.append(errorBox(e, 'role-switch-error'));
+      return;
+    }
+  }
+  const hall = getActor().hall;
+  setActor(role, scoped ? activeHall(hall) : null);
   afterActorChange();
+}
+
+function activeHall(hall) {
+  return halls.some(option => option.id === hall) ? hall : halls[0]?.id ?? null;
 }
 
 function afterActorChange() {
@@ -123,7 +139,8 @@ async function route() {
 async function boot() {
   const roles = await api('/api/roles');
   halls = roles.halls;
-  if (SCOPED_ROLES.includes(getActor().role) && !getActor().hall) setActor(getActor().role, halls[0]?.id ?? null);
+  const { role, hall } = getActor();
+  if (SCOPED_ROLES.includes(role)) setActor(role, activeHall(hall));
   await loadModules();
   renderActor();
   window.addEventListener('hashchange', route);

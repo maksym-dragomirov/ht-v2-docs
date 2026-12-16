@@ -1,0 +1,57 @@
+{
+  "slice": "register-stations",
+  "epic": "E1",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 5.9,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 security-reviewer must cite a supplied path or case"
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 1.4,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-1043\", \"path\": \"tests/register-stations.unit.test.mjs\", \"evidence\": \"No test asserts getStation(db,3) is null after UPDATE station SET retired=1 WHERE id=3. The required retired-station 404 path is untested.\", \"impact\": \"A regression that exposes retired station data through GET or PUT would pass the suite.\", \"verify\": \"Add an [AC-1043] unit test: run the UPDATE on a fresh db, then assert getStation(db,3) === null.\", \"roles\": [\"security-reviewer\"]}, {\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-1043\""
+    },
+    {
+      "n": 3,
+      "exit": 1,
+      "minutes": 1.7,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-1043\", \"path\": \"tests/register-stations.unit.test.mjs\", \"evidence\": \"No test asserts that a retired station returns null from getStation. The contract requires UPDATE station SET retired=1 WHERE id=3 then getStation(db,3)===null. No suite checks the retired 404 path.\", \"impact\": \"A retired station could become readable or writable in a regression without any test failing.\", \"verify\": \"In a freshDb(), run UPDATE station SET retired=1 WHERE id=3 and assert getStation(db,3) is null. Add a [AC-1043] test.\", \"role"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 20,
+    "output_tokens": 90728,
+    "cache_read_input_tokens": 82529,
+    "cache_creation_input_tokens": 155922,
+    "cost_usd": 0.17900669,
+    "elapsed_ms": 382255,
+    "calls": 10,
+    "role_calls": {
+      "qa-engineer": 1,
+      "backend-engineer": 1,
+      "frontend-engineer": 3,
+      "security-reviewer": 3,
+      "code-reviewer": 2
+    },
+    "role_output_tokens": {
+      "qa-engineer": 26015,
+      "backend-engineer": 7984,
+      "frontend-engineer": 20687,
+      "security-reviewer": 19383,
+      "code-reviewer": 16659
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 32,
+    "playwright": 79
+  },
+  "status": "review_open"
+}

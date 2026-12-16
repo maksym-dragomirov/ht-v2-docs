@@ -1,0 +1,57 @@
+{
+  "slice": "register-catalogue",
+  "epic": "E1",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 8.1,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-1051\", \"path\": \"tests/register-catalogue.unit.test.mjs\", \"evidence\": \"The file imports neither unknownField nor plural and asserts neither. Required: unknownField({code:'A',author:'x'},['code']) returns 'Unknown field: author' and plural(1,'card','cards') returns '1 card'.\", \"impact\": \"The shared helper contract is unverified; a regression in unknown-field rejection or plural text would pass the suite.\", \"verify\": \"Import unknownField and plural, then add a [AC-1051] test asserting both values exactly; run un"
+    },
+    {
+      "n": 2,
+      "exit": 1,
+      "minutes": 1.9,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Needs human review: [{\"kind\": \"coverage\", \"severity\": \"medium\", \"case\": \"AC-1055\", \"path\": \"tests/register-catalogue.security.spec.mjs\", \"evidence\": \"The refused-input test sends an unknown field only to POST boards. No PUT boards or PUT roles call with an unknown field, with {retired:true}, or with an empty body.\", \"impact\": \"A regression that accepts extra keys, retires a board through PUT, or accepts an empty PUT would not fail the suite.\", \"verify\": \"Add to the bad list: PUT boards/3 {name:'T',author:'x'} gives 400 'Unknown field: author'; PUT boards/3 {retired:true} gives 400 'U"
+    },
+    {
+      "n": 3,
+      "exit": 1,
+      "minutes": 1.2,
+      "resumed": true,
+      "stop": "BLOCKED \u00b7 Exhausted budget for story output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 22,
+    "output_tokens": 124234,
+    "cache_read_input_tokens": 87905,
+    "cache_creation_input_tokens": 169662,
+    "cost_usd": 0.21158424999999997,
+    "elapsed_ms": 514833,
+    "calls": 11,
+    "role_calls": {
+      "qa-engineer": 1,
+      "backend-engineer": 3,
+      "frontend-engineer": 2,
+      "security-reviewer": 3,
+      "code-reviewer": 2
+    },
+    "role_output_tokens": {
+      "qa-engineer": 33007,
+      "backend-engineer": 28392,
+      "frontend-engineer": 20405,
+      "security-reviewer": 20815,
+      "code-reviewer": 21615
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 28,
+    "playwright": 64
+  },
+  "status": "review_open"
+}
