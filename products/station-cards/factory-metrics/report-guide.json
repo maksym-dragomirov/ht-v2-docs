@@ -1,0 +1,13 @@
+{
+  "slice": "report-guide",
+  "status": "codex_completed",
+  "completed_by": "codex",
+  "interventions": [
+    {
+      "type": "codex-completion",
+      "root_cause": "The factory stopped on report-cards, a required predecessor, after the Haiku QA timeout and failed resume. No report-guide factory attempt ran.",
+      "test_corrections": [],
+      "code_changes": "Implemented the read-only, hall-scoped guide report with suppression for monthly ask counts, current binder and open-question counts, and the interpretation limit. Added all four tagged acceptance suites."
+    }
+  ]
+}
