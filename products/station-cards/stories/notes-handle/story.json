@@ -1,0 +1,59 @@
+{
+  "id": "notes-handle",
+  "synthetic": true,
+  "opportunity": "CAP-06 / OBJ-05 · Anyone can tell the card owner about a near miss without pointing at an elf",
+  "metric": {
+    "name": "Near-miss notes left per hall and month",
+    "baseline": "UNKNOWN — needs the first pilot month: no near-miss form exists today and the organisers' synthetic incident log is not NPE data",
+    "target": "UNKNOWN — needs agreement with the halls administrator and the Works Council",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Count near_miss_note rows per hall and month (view hall_month_notes, read by E7); never per elf, station or day."
+  },
+  "title": "Read and handle a station's near-miss notes",
+  "user": "As a station responsible I read my station's notes, open first and newest month first, and mark each one dealt with, so that I can fix the cards that nearly hurt someone.",
+  "hypothesis": "H-E5-02 · If the responsible role gets one list of open notes per station, notes are dealt with instead of lost (a proposal: no baseline exists).",
+  "requirement": "US-504: the list is ordered open first then newest month first; \"Dealt with\" greys a note out and cannot be undone; a station with no responsible shows \"No responsible assigned. Nobody reads these notes.\"; only santa, halls administrator and the hall's own responsible roles may read or handle (PERM-02). US-505 (responsible side): the page says when the station does not offer notes.",
+  "sources": [
+    "E5-anonymous-near-miss-notes.md · US-504, US-505",
+    "requirements.md · FR-NM-04, WF-04, PERM-02, BR-14, INV-02",
+    "decisions.md · D-E5-09 to D-E5-12"
+  ],
+  "architecture": "Browser page → loopback GET /api/stations/:stationId/notes and POST /api/notes/:noteId/dealt-with; the server checks PERM-02 and the hall scope; a trigger keeps dealt-with one way.",
+  "demo": "Given Testing has 2 notes, one dealt with, its notes page lists the open note first. When I mark the open note dealt with it is greyed out and has no button to reopen. At Lathe a banner says \"No responsible assigned. Nobody reads these notes.\"",
+  "blockedBy": [
+    "notes-leave"
+  ],
+  "cases": [
+    {
+      "id": "AC-5041",
+      "given": "Testing has 2 notes, one dealt with (and notes of different months)",
+      "when": "its notes page opens and the open note is marked dealt with",
+      "then": "open notes come first and newest month first, the handled note is greyed out with \"dealt with\", it has no button to open it again, and the open count drops",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-5042",
+      "given": "a station with no responsible role (Lathe), one without notes (Board intake) and one with a responsible (Testing)",
+      "when": "its notes page opens",
+      "then": "the banner \"No responsible assigned. Nobody reads these notes.\" shows only for Lathe, which also says it does not offer notes; an empty station shows \"No notes.\"",
+      "suites": [
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-5043",
+      "given": "roles allowed and not allowed by PERM-02, other halls, unknown ids and attempts to reopen or edit a note",
+      "when": "notes are read or handled",
+      "then": "only santa, halls administrator and the hall's own responsible roles succeed, others get 403 {\"error\":\"Forbidden\"}, unknown ids 404, no route and no database update can reopen or edit a note, and no author or time is returned",
+      "suites": [
+        "unit",
+        "security"
+      ]
+    }
+  ]
+}

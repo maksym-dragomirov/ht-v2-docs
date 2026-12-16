@@ -1,0 +1,80 @@
+{
+  "id": "notes-leave",
+  "synthetic": true,
+  "opportunity": "CAP-06 / OBJ-05 · Anyone can tell the card owner about a near miss without pointing at an elf",
+  "metric": {
+    "name": "Near-miss notes left per hall and month",
+    "baseline": "UNKNOWN — needs the first pilot month: no near-miss form exists today and the organisers' synthetic incident log is not NPE data",
+    "target": "UNKNOWN — needs agreement with the halls administrator and the Works Council",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Count near_miss_note rows per hall and month (view hall_month_notes, read by E7); never per elf, station or day."
+  },
+  "title": "Leave an anonymous near-miss note under a card",
+  "user": "As any elf at a station I leave a short note about a near miss under a card, with no name, shift or time kept, so that the card gets fixed and nobody is blamed.",
+  "hypothesis": "H-E5-01 · If a note keeps only card, month and text and refuses times, shifts and named people, elves will leave near-miss notes that point at nobody (a proposal: no baseline exists).",
+  "requirement": "US-501 stores only card, month and text and shows \"Note left. Thank you.\"; US-502 refuses text under 10 characters after trimming; US-503 refuses clock times, shifts and named people (names after newcomer/new elf/veteran/elf, EX-09 accepted); US-505 does not offer the form at a station with fewer anonymous workers than config notes_min_workers (default 3). Extra fields are rejected.",
+  "sources": [
+    "E5-anonymous-near-miss-notes.md · US-501, US-502, US-503, US-505",
+    "requirements.md · FR-NM-01, FR-NM-02, FR-NM-03, FR-NM-05, BR-14, INV-02, EX-09, EX-10",
+    "decisions.md · D-E5-01 to D-E5-08, D-E5-12 to D-E5-15"
+  ],
+  "architecture": "Browser form on its own page → loopback POST /api/cards/:code/notes; the server validates and stores card_id, month and text only.",
+  "demo": "Given a note \"Hot\", I see \"Describe briefly what happened (a few words at least).\" and \"Hot\" stays in the box. Given \"at 14:30 on the night shift the guard closes badly\", I see \"Do not give a time or a shift: the note must be anonymous.\". Given a valid note under K-014, I see \"Note left. Thank you.\" At Flashing (2 workers) the form is not offered and says why.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-5011",
+      "given": "a valid note of at least 10 characters under K-014 (Soldering, 3 workers)",
+      "when": "it is sent",
+      "then": "a row with the card, the month as YYYY-MM from the server clock and the trimmed text is stored, \"Note left. Thank you.\" shows, and no author, time or shift is stored or returned",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-5012",
+      "given": "any sender, including forbidden roles, other halls, unknown cards and bodies with extra fields",
+      "when": "a note or the offer is requested",
+      "then": "extra fields are refused with \"Only the note text is accepted.\", forbidden roles get 403 {\"error\":\"Forbidden\"}, an unknown card 404, the response echoes nothing, and refused posts store nothing",
+      "suites": [
+        "unit",
+        "security"
+      ]
+    },
+    {
+      "id": "AC-5021",
+      "given": "the note \"Hot\" or a 9-character note surrounded by spaces",
+      "when": "it is sent",
+      "then": "\"Describe briefly what happened (a few words at least).\" shows, the text stays in the box and nothing is stored; 10 characters after trimming are accepted",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-5031",
+      "given": "the note \"at 14:30 on the night shift the guard closes badly\" or any of 14:30, 6.15, night shift, on my shift, yesterday, tonight, this morning, or a name after a trigger word such as \"veteran Halvard\"",
+      "when": "it is sent",
+      "then": "\"Do not give a time or a shift: the note must be anonymous.\" (or \"Do not name a person: the note must be anonymous.\") shows, the text stays in the box and nothing is stored; a bare name passes",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-5051",
+      "given": "a station with at most 2 anonymous workers (Flashing, Lathe) and one with 3 or more (Soldering)",
+      "when": "the note page or a note post is requested for a card",
+      "then": "the small station does not offer the form and says why without a headcount (409 on post), the larger one offers it; the threshold is the config key notes_min_workers",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    }
+  ]
+}
