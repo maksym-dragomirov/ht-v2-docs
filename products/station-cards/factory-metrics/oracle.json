@@ -1,0 +1,11 @@
+{
+  "tests": 24,
+  "passed_first_run": 23,
+  "findings": [
+    {
+      "id": "ORA-606-1",
+      "class": "oracle-bug",
+      "detail": "Search for JAKOŚCI from the Polish answer of seeded Final check question 26 instead of DZIAŁU, which is absent from that question. This preserves the D-E6-09 check for Unicode case-insensitive search in a stored but inactive language."
+    }
+  ]
+}
