@@ -1,0 +1,43 @@
+{
+  "slice": "queues-notice",
+  "epic": "E4",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 0,
+      "minutes": 6.2,
+      "resumed": false,
+      "stop": null
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 18,
+    "output_tokens": 73066,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 176696,
+    "cost_usd": 0.07187400000000001,
+    "elapsed_ms": 304611,
+    "calls": 9,
+    "role_calls": {
+      "qa-engineer": 2,
+      "backend-engineer": 2,
+      "frontend-engineer": 1,
+      "security-reviewer": 2,
+      "code-reviewer": 2
+    },
+    "role_output_tokens": {
+      "qa-engineer": 33493,
+      "backend-engineer": 7098,
+      "frontend-engineer": 5463,
+      "security-reviewer": 7998,
+      "code-reviewer": 19014
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 29,
+    "playwright": 94
+  },
+  "status": "passed"
+}
