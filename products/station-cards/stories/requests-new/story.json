@@ -19,7 +19,7 @@
     "method": "BR-13: first time every flagged card is current again minus the request time, from the request_closure view; mean per hall in the report (E7)."
   },
   "architecture": "Browser form -> Node API (validation) -> INSERT change_request -> SQLite trigger request_outdates_cards flags the cards and writes history.",
-  "demo": "As board changer I choose Electronics > Testing > 'EL-05 · Sensor board (3 cards)', describe the change, tick STOP, press 'Board replaced' and land on the list with 'Request R-6 filed: 3 cards stopped at Electronics › Soldering.' style confirmation.",
+  "demo": "As board changer I choose Electronics > Testing > 'EL-05 · Sensor board (3 cards)', describe the change, tick STOP, press 'Board replaced' and land on the list with 'Request R-6 filed: 3 cards stopped at Electronics › Testing.'",
   "blockedBy": [
     "requests-list"
   ],
@@ -48,7 +48,7 @@
       "id": "AC-3031",
       "given": "the form is complete (Electronics, Testing, EL-05, reason 'Sensor board rev C, new connector') but the STOP tick is unticked",
       "when": "the tick is ticked, unticked, ticked again and 'Board replaced' is pressed",
-      "then": "'Board replaced' is hidden while unticked and shown when ticked; saving returns 201 with request R-6 (createdAt = frozen clock) and the browser lands on '#/requests?filed=6' showing 'Request R-6 filed: 3 cards stopped at Electronics › Soldering.'",
+      "then": "'Board replaced' is hidden while unticked and shown when ticked; saving returns 201 with request R-6 (createdAt = frozen clock) and the browser lands on '#/requests?filed=6' showing 'Request R-6 filed: 3 cards stopped at Electronics › Testing.'",
       "suites": [
         "api",
         "ui"

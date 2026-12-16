@@ -1,0 +1,150 @@
+{
+  "slice": "requests-detail",
+  "status": "codex_completed",
+  "completed_by": "codex",
+  "interventions": [
+    {
+      "type": "codex-completion",
+      "root_cause": "The browser could not load the detail page because it imported an API module outside the static module paths. Earlier overlap tests expected filing banners on the plain list URL and the last generated test scoped them to a table row. The history label lookup resolved inherited object keys, and unnecessary regex escapes in the locked security test failed lint.",
+      "test_corrections": [
+        "AC-3071 now submits the real form, checks the filing and overlap banners after the redirect to #/requests?filed=6, and retains both detail pages and R-1 progress assertions.",
+        "AC-3022 removes unnecessary double-quote escapes from the regular expression without changing its match."
+      ],
+      "code_changes": "Completed the detail API and page, shared event labels in a browser-loadable module with a null-prototype lookup, and used the router parameters and shared ID parser. Corrected the AC-3031 story and demo to name Electronics at Testing. Lint, 33 unit tests, and 89 Playwright tests passed on port 43293."
+    }
+  ],
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 4.9,
+          "resumed": false,
+          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 names R-1, and R-1 shows 0/2 progress and the list overlap note"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.7,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 names R-1, and R-1 shows 0/2 progress and the list overlap note"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.7,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 names R-1, and R-1 shows 0/2 progress and the list overlap note"
+        }
+      ],
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 40029,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 118681,
+        "cost_usd": 0.2000993,
+        "elapsed_ms": 171016,
+        "calls": 7,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 3,
+          "frontend-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 20430,
+          "backend-engineer": 4775,
+          "frontend-engineer": 14824
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 4.7,
+          "resumed": false,
+          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 detail names R-1 and the list flags the overlap"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 detail names R-1 and the list flags the overlap"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 detail names R-1 and the list flags the overlap"
+        }
+      ],
+      "usage": {
+        "input_tokens": 10,
+        "output_tokens": 42011,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 85172,
+        "cost_usd": 0.12346109999999999,
+        "elapsed_ms": 172365,
+        "calls": 5,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 1,
+          "frontend-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 25912,
+          "backend-engineer": 2982,
+          "frontend-engineer": 13117
+        }
+      }
+    },
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 1.3,
+          "resumed": false,
+          "stop": "BLOCKED · Model response must be an object. Check provider and quota."
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 4.7,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-1 and R-6 name each other and the list shows the overlap"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.5,
+          "resumed": true,
+          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-1 and R-6 name each other and the list shows the overlap"
+        }
+      ],
+      "usage": {
+        "input_tokens": 16,
+        "output_tokens": 63329,
+        "cache_read_input_tokens": 48572,
+        "cache_creation_input_tokens": 87981,
+        "cost_usd": 0.21280412,
+        "elapsed_ms": 254442,
+        "calls": 8,
+        "role_calls": {
+          "qa-engineer": 2,
+          "backend-engineer": 3,
+          "frontend-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 43072,
+          "backend-engineer": 7313,
+          "frontend-engineer": 12944
+        }
+      }
+    }
+  ]
+}
