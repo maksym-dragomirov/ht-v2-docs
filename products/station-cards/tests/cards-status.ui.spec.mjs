@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test'
+import { resetDb, freezeClock, gotoAs } from './helpers.mjs'
+
+test.beforeEach(async ({ request }) => {
+  await resetDb(request)
+  await freezeClock(request, '2026-12-15T10:00:00Z')
+})
+
+test('[AC-2071] K-021 says why it is stopped and offers Update card', async ({ page }) => {
+  await gotoAs(page, 'santa', '#/cards/K-021')
+  await expect(page.getByTestId('status-needs-update')).toHaveText('Needs update')
+  const notice = page.getByTestId('notice-needs-update')
+  await expect(notice).toContainText('The board changed: a STOP card hangs at the positions')
+  await expect(notice).toContainText('EL-02')
+  await expect(notice).toContainText('R-2')
+  await expect(notice).toContainText('Different power terminal from the supplier, fixed from the top.')
+  await expect(page.getByTestId('notice-request')).toHaveText('Board EL-02, request R-2: Different power terminal from the supplier, fixed from the top.')
+  await expect(page.getByTestId('edit-card')).toHaveText('Update card')
+  await expect(page.getByTestId('edit-card')).toHaveAttribute('href', '#/cards/K-021/edit')
+  await expect(page.getByTestId('confirm-form')).toHaveCount(0)
+  await expect(page.getByTestId('confirm-replacement')).toHaveCount(0)
+})
+
+test('[AC-2072] K-015 shows the unticked confirm form, K-014 and K-021 do not', async ({ page }) => {
+  await gotoAs(page, 'santa', '#/cards/K-015')
+  await expect(page.getByTestId('status-needs-replacement')).toHaveText('Replace the paper card')
+  await expect(page.getByTestId('notice-needs-replacement')).toContainText('Print revision 2 and replace the paper card')
+  await expect(page.getByTestId('confirm-form')).toBeVisible()
+  await expect(page.getByTestId('field-stop-card-down')).not.toBeChecked()
+  await expect(page.getByTestId('confirm-replacement')).toBeVisible()
+  await expect(page.getByTestId('edit-card')).toHaveText('Edit')
+  await gotoAs(page, 'santa', '#/cards/K-014')
+  await expect(page.getByTestId('notice-needs-replacement')).toHaveCount(0)
+  await expect(page.getByTestId('notice-needs-update')).toHaveCount(0)
+  await expect(page.getByTestId('confirm-replacement')).toHaveCount(0)
+  await expect(page.getByTestId('edit-card')).toHaveText('Edit')
+  await gotoAs(page, 'santa', '#/cards/K-021')
+  await expect(page.getByTestId('confirm-replacement')).toHaveCount(0)
+})
+
+test('[AC-2081] K-014 shows its sample beside the steps, K-105 shows the placeholder', async ({ page }) => {
+  await gotoAs(page, 'santa', '#/cards/K-014')
+  const sample = page.getByTestId('card-sample')
+  await expect(sample.getByTestId('sample-image')).toHaveAttribute('src', /\/static\/sample\.svg$/)
+  await expect(sample.getByTestId('sample-image')).toHaveAttribute('alt', 'Sample picture of the finished card')
+  await expect(page.getByTestId('sample-placeholder')).toHaveCount(0)
+  const body = page.getByTestId('card-body')
+  await expect(body.getByTestId('card-sample')).toBeVisible()
+  await expect(body.getByTestId('card-steps')).toBeVisible()
+  const steps = await body.getByTestId('card-steps').boundingBox()
+  const picture = await sample.boundingBox()
+  expect(picture.x).toBeGreaterThanOrEqual(steps.x + steps.width)
+  await gotoAs(page, 'santa', '#/cards/K-105')
+  await expect(page.getByTestId('sample-placeholder')).toHaveText('No sample picture for this card.')
+  await expect(page.getByTestId('sample-image')).toHaveCount(0)
+})
