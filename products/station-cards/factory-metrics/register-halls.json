@@ -39,5 +39,51 @@
     "unit": 23,
     "playwright": 48
   },
-  "status": "review_open"
+  "status": "review_open",
+  "discarded": [
+    {
+      "attempts": [
+        {
+          "n": 1,
+          "exit": 1,
+          "minutes": 4.3,
+          "resumed": false,
+          "stop": "BLOCKED \u00b7 Needs human review: unit: [AC-1021] guide sheets count only printed sheets, while an open question raises the yellow bell"
+        },
+        {
+          "n": 2,
+          "exit": 1,
+          "minutes": 0.3,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: unit: [AC-1021] guide sheets count only printed sheets, while an open question raises the yellow bell"
+        },
+        {
+          "n": 3,
+          "exit": 1,
+          "minutes": 0.4,
+          "resumed": true,
+          "stop": "BLOCKED \u00b7 Needs human review: unit: [AC-1021] guide sheets count only printed sheets, while an open question raises the yellow bell"
+        }
+      ],
+      "usage": {
+        "input_tokens": 14,
+        "output_tokens": 47060,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 117970,
+        "cost_usd": 0.1862339,
+        "elapsed_ms": 184615,
+        "calls": 7,
+        "role_calls": {
+          "qa-engineer": 1,
+          "backend-engineer": 3,
+          "frontend-engineer": 3
+        },
+        "role_output_tokens": {
+          "qa-engineer": 27076,
+          "backend-engineer": 8964,
+          "frontend-engineer": 11020
+        }
+      }
+    }
+  ]
 }
