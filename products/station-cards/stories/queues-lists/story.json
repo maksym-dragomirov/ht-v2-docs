@@ -1,0 +1,79 @@
+{
+  "id": "queues-lists",
+  "synthetic": true,
+  "title": "Cards waiting for action: two queues and the nav count",
+  "user": "As a halls administrator I see two factory-wide lists, cards to update and paper cards to print and hang, and a count in the navigation, so that I can see what work waits and whose it is.",
+  "opportunity": "O-04 · Nobody has to stumble on a wrong card to learn it is wrong (BRA-20)",
+  "hypothesis": "H-04 · A queue of waiting cards plus a nav count may shorten the time a stopped card waits for update and replacement.",
+  "requirement": "MVP-401 · FR-Q-01 two lists with link, board, hall › station, responsible or \"not assigned\", revision; FR-Q-02 Cards tab count hidden at 0 (Requests tab is E3's).",
+  "sources": [
+    "S-401 · requirements.md FR-Q-01",
+    "S-402 · requirements.md FR-Q-02, BR-01, BR-06",
+    "S-403 · stories/E4-work-queues-and-notifications.md US-401, US-402"
+  ],
+  "metric": {
+    "name": "Cards not current (the nav count Cards (n))",
+    "baseline": "UNKNOWN — needs a first real count of stale cards in the live app",
+    "target": "UNKNOWN — needs a human owner (ROQ-25)",
+    "timeframe": "UNKNOWN — needs pilot dates",
+    "method": "Read the Cards (n) count and the two queue lengths daily during the pilot; compare with the first real count."
+  },
+  "architecture": "Browser page #/cards-queue -> GET /api/queues/cards and /api/queues/cards-count -> SQLite card/station/hall/board/responsible (read only, derived).",
+  "demo": "As Santa I open Cards (6): five cards to update and K-015 to replace; as hall responsible of Woodcraft I see \"Cards\" with no count and both empty texts.",
+  "blockedBy": [],
+  "cases": [
+    {
+      "id": "AC-4011",
+      "given": "cards in \"needs_update\" (K-021, K-116, K-137, K-138, K-139) and one in \"needs_replacement\" (K-015)",
+      "when": "the Cards queue opens",
+      "then": "\"update the digital card\" lists the five \"needs_update\" cards and \"print and hang the paper card\" lists K-015; each row shows the card (as a link to #/cards/<code>), board, hall › station, responsible role and revision; retired cards are left out",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-4012",
+      "given": "a queued card at a station with no responsible role, or no card \"needs_update\" and none \"needs_replacement\" in the actor's scope",
+      "when": "the Cards queue opens",
+      "then": "the row shows \"not assigned\" as responsible; when both lists are empty \"Every digital card matches its board.\" and \"No paper card is waiting to be replaced.\" show and no table is drawn",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-4021",
+      "given": "6 cards not \"current\"",
+      "when": "the navigation loads for Santa or a halls administrator",
+      "then": "the Cards tab reads \"Cards (6)\" and GET /api/queues/cards-count returns {\"count\":6}",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-4022",
+      "given": "0 cards not \"current\" in the actor's scope (hall responsible of Woodcraft)",
+      "when": "the navigation loads",
+      "then": "the tab reads \"Cards\" with no count, while the API still answers {\"count\":0}",
+      "suites": [
+        "unit",
+        "api",
+        "ui"
+      ]
+    },
+    {
+      "id": "AC-4013",
+      "given": "a board changer, an anyone role, a request without a role, a hall responsible of another hall",
+      "when": "they call /api/queues/cards or /api/queues/cards-count or open #/cards-queue",
+      "then": "board changer and anyone get 403 {\"error\":\"Forbidden\"} and no Cards tab or rows; a hall responsible sees only own-hall rows and count (a hall query parameter is ignored); responses carry exactly the documented keys and no name, author, reader or time",
+      "suites": [
+        "security"
+      ]
+    }
+  ]
+}
