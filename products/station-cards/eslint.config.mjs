@@ -14,5 +14,7 @@ export default [
     'no-eval': 'error', 'no-implied-eval': 'error', 'no-new-func': 'error',
     'no-script-url': 'error', 'no-unsafe-finally': 'error',
     'no-restricted-properties': ['error', { property: 'innerHTML' }, { property: 'outerHTML' }]
-  } }
+  } },
+  // Security tests submit hostile strings such as javascript: URLs on purpose.
+  { files: ['tests/**/*.mjs'], rules: { 'no-script-url': 'off' } }
 ];
