@@ -251,3 +251,18 @@ Stories US-801 to US-807. Slices `access-pages`, `access-actions`, `access-priva
 | D-E8-13 | US-802, US-804 | none | A slice with nothing to build gives backend and frontend one existing file each and lists `editable` without it (read-only assignment in `dark-factory/orchestrator/workflow.py`); `flow.json` cannot hold an empty builder list. | The factory demands non-empty owner lists for all three roles. | Y | Orchestrator |
 | D-E8-14 | US-802 | ROQ-21 | The header stand-in is a go-live blocker: until requirement 5 of `sign-in-seam.md` is met the tool must not be reachable by anyone it is not meant for. `ENABLE_TEST_API` and `SEED` must be unset in operation. | A header is spoofable (D-P03): anyone who reaches the port can claim `santa`. | Y | Pip |
 <!-- END E8 -->
+
+<!-- BEGIN BUILD -->
+## Decisions made while building (D-B##)
+
+These are about how the work was run, not about the product. Please review them too.
+
+- **D-B01 One branch and draft PR per epic.** E1 to E7 are independent and target `factory/station-cards-product`. E8 needs their pages for its tests, so it targets `factory/station-cards-epics-merged` (E1 to E7 merged without conflicts). Merge E1 to E7 first, then retarget E8 to `factory/station-cards-product`.
+- **D-B02 Haiku first, Codex as fallback.** Every slice was tried with the factory on Haiku. A slice that kept failing (wrong locked test, reviewer out of budget, 180 s call timeout) was completed by Codex gpt-6.2-sol and is marked `codex_completed` in `factory-metrics/`.
+- **D-B03 An open Haiku review did not block a slice.** Where all automated gates passed but the Haiku reviewers did not both return a pass, the slice is kept and marked `review_open`. It is not counted as reviewed; the PRs are drafts for a human to review.
+- **D-B04 Factory limits were raised for this product.** Input cap 130k characters and larger role budgets, in `factory-routing.json`. The factory code in `dark-factory/` and the benchmarks in `trials/` were not changed.
+- **D-B05 Contracts were tightened after failed runs.** Platform guarantees, the unit-test database API and test-writing rules were added to slice contracts, because Haiku roles cannot see locked platform code.
+- **D-B06 Held-out tests were corrected only where the test was wrong.** Each correction is recorded in `factory-metrics/oracle-E<n>.json`; product bugs they found were fixed in the product.
+- **D-B07 Cross-epic fixes live in the E8 PR.** The end-to-end journey found bugs that no single epic could see (guide redirects, missing-resource pages, note-page access, multilingual title editing, queue status chips). They are fixed in E8, including five E5 browser tests updated for E8's role rules. E1 to E7 alone do not contain these fixes.
+- **D-B08 Human-only checks stay open.** Real printing, screen reader, real Safari/Firefox, touch devices and a walk-through by someone from NPE are listed empty in `docs/go-live/pre-use-check-log.md`. One automated failure is left open: a CSP warning in Playwright WebKit (`[P-S7]`).
+<!-- END BUILD -->

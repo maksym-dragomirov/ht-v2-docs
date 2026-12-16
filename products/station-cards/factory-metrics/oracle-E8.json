@@ -1,0 +1,11 @@
+{
+ "tests": 28,
+ "passed_first_run": 27,
+ "findings": [
+  {
+   "id": "ORA-803-4",
+   "class": "oracle bug",
+   "detail": "It required the not-available section to contain only the contract sentence; the locked shell also renders the heading \"Not available\". Changed toHaveText to toContainText."
+  }
+ ]
+}
