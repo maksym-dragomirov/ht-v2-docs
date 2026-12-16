@@ -1,0 +1,43 @@
+{
+  "slice": "guide-answer",
+  "epic": "E6",
+  "attempts": [
+    {
+      "n": 1,
+      "exit": 1,
+      "minutes": 10.7,
+      "resumed": false,
+      "stop": "BLOCKED \u00b7 Exhausted budget for story output"
+    }
+  ],
+  "interventions": [],
+  "usage_cumulative": {
+    "input_tokens": 18,
+    "output_tokens": 128162,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 163041,
+    "cost_usd": 0.30498990000000004,
+    "elapsed_ms": 546953,
+    "calls": 9,
+    "role_calls": {
+      "qa-engineer": 1,
+      "backend-engineer": 3,
+      "frontend-engineer": 3,
+      "security-reviewer": 1,
+      "code-reviewer": 1
+    },
+    "role_output_tokens": {
+      "qa-engineer": 40046,
+      "backend-engineer": 25550,
+      "frontend-engineer": 32672,
+      "security-reviewer": 10785,
+      "code-reviewer": 19109
+    }
+  },
+  "regression": {
+    "lint": "pass",
+    "unit": 35,
+    "playwright": 85
+  },
+  "status": "review_open"
+}
