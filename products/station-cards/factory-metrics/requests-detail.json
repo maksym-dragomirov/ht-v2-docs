@@ -21,21 +21,21 @@
           "exit": 1,
           "minutes": 4.9,
           "resumed": false,
-          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 names R-1, and R-1 shows 0/2 progress and the list overlap note"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-3071] R-6 names R-1, and R-1 shows 0/2 progress and the list overlap note"
         },
         {
           "n": 2,
           "exit": 1,
           "minutes": 0.7,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 names R-1, and R-1 shows 0/2 progress and the list overlap note"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-3071] R-6 names R-1, and R-1 shows 0/2 progress and the list overlap note"
         },
         {
           "n": 3,
           "exit": 1,
           "minutes": 0.7,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 names R-1, and R-1 shows 0/2 progress and the list overlap note"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-3071] R-6 names R-1, and R-1 shows 0/2 progress and the list overlap note"
         }
       ],
       "usage": {
@@ -65,21 +65,21 @@
           "exit": 1,
           "minutes": 4.7,
           "resumed": false,
-          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 detail names R-1 and the list flags the overlap"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-3071] R-6 detail names R-1 and the list flags the overlap"
         },
         {
           "n": 2,
           "exit": 1,
           "minutes": 0.5,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 detail names R-1 and the list flags the overlap"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-3071] R-6 detail names R-1 and the list flags the overlap"
         },
         {
           "n": 3,
           "exit": 1,
           "minutes": 0.5,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-6 detail names R-1 and the list flags the overlap"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-3071] R-6 detail names R-1 and the list flags the overlap"
         }
       ],
       "usage": {
@@ -109,21 +109,21 @@
           "exit": 1,
           "minutes": 1.3,
           "resumed": false,
-          "stop": "BLOCKED · Model response must be an object. Check provider and quota."
+          "stop": "BLOCKED \u00b7 Model response must be an object. Check provider and quota."
         },
         {
           "n": 2,
           "exit": 1,
           "minutes": 4.7,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-1 and R-6 name each other and the list shows the overlap"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-3071] R-1 and R-6 name each other and the list shows the overlap"
         },
         {
           "n": 3,
           "exit": 1,
           "minutes": 0.5,
           "resumed": true,
-          "stop": "BLOCKED · Needs human review: ui: [AC-3071] R-1 and R-6 name each other and the list shows the overlap"
+          "stop": "BLOCKED \u00b7 Needs human review: ui: [AC-3071] R-1 and R-6 name each other and the list shows the overlap"
         }
       ],
       "usage": {
