@@ -11,7 +11,7 @@
   },
   "max_calls": 12,
   "max_repairs": 2,
-  "max_input_chars": 45000,
+  "max_input_chars": 130000,
   "story_calls": 16,
   "story_output_tokens": 65000,
   "role_output_tokens": {
