@@ -9,7 +9,7 @@ export default [
   { files: ['app/ui/**/*.mjs', 'app/shared/**/*.mjs'], languageOptions: { globals: browser } },
   { files: ['app/*.mjs', 'app/modules/**/*.mjs', 'scripts/**/*.mjs', 'tests/**/*.mjs', '*.mjs'], languageOptions: { globals: node } },
   // Playwright callbacks (page.evaluate) run in the browser.
-  { files: ['tests/**/*.mjs'], languageOptions: { globals: { ...read('document window sessionStorage localStorage getComputedStyle location') } } },
+  { files: ['tests/**/*.mjs'], languageOptions: { globals: { ...read('document window sessionStorage localStorage getComputedStyle location requestAnimationFrame CustomEvent Event HTMLElement Node navigator FormData matchMedia history') } } },
   { files: ['**/*.mjs'], rules: {
     'no-eval': 'error', 'no-implied-eval': 'error', 'no-new-func': 'error',
     'no-script-url': 'error', 'no-unsafe-finally': 'error',
